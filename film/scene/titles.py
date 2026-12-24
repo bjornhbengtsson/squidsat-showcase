@@ -8,14 +8,14 @@ TXT={'BATT':('BATTERY','2S3P Li-ion Battery Board',['Overcharge and overcurrent 
 'CONN':('CONN','Payload Connector Board',['Per-rail load switches cut a payload\'s','power on overcurrent'],['2.5 A trip per rail   8 A bus limit','TPS25983 eFuse   CAN bus']),
 'DANT':('DANT','Deployable Antenna Board',['UHF turnstile antenna, circularly polarized,','released by burn wire'],['433 MHz GMSK   1 W   19200 baud','SX1278   STM32F103   Zephyr RTOS']),
 # payload facts from the SQ-019 PDR; configuration immunity is from Microchip's RT PolarFire product overview, DS00005395
-'LUMO':('LUMO','Power Beaming Payload',['A reconfigurable metasurface steers RF','power from transmitter to receiver'],['Sweeps frequency, polarization, distance','Measures link efficiency']),
+'LUM':('LUMINOSITY','Power Beaming Payload',['A reconfigurable metasurface steers RF','power from transmitter to receiver'],['Sweeps frequency, polarization, distance','Measures link efficiency']),
 'PEEC':('PEEC','Power Electronics Payload',['Watches how space radiation degrades','SiC and GaN power switches'],['Leakage current monitor','Magnetic core B-H and loss test']),
 'NDANT':('NDANT','Non-Deployable Antenna',['A miniature patch antenna near 433 MHz','with nothing to unfold'],['8.4 x 8.4 cm   2.9 MHz bandwidth','Realized gain -11.85 dB']),
 'NEXT':('NEXTAGE','Flight Computer',['Runs parallel computing benchmarks','to earn flight heritage'],['Microchip RT PolarFire FPGA','Configuration immune to upsets'])}
-def draw(img,nm,cx,cy,ex):
-    H,W=img.shape[:2];k0=W/1280;g=np.linspace(0,1,W);m=1-.86*np.clip(1-g/.64,0,1)**.5;img=(img*m[None,:,None]).astype(np.uint8)
+def draw(img,nm,cx,cy,ex,dim=True,ty=None):
+    H,W=img.shape[:2];k0=W/1280;g=np.linspace(0,1,W);m=1-.86*np.clip(1-g/.64,0,1)**.5;img=(img*m[None,:,None]).astype(np.uint8) if dim else img
     b=cv2.cvtColor(img,cv2.COLOR_BGR2BGRA).copy();s=cairo.ImageSurface.create_for_data(memoryview(b).cast('B'),cairo.FORMAT_RGB24,W,H);k=cairo.Context(s);k.scale(k0,k0);y=cy*720;x0=72
-    y=min(max(y,120),720-196);D=TXT[nm]
+    y=min(max(y,120),720-196) if ty is None else ty;D=TXT[nm]
     L=[(D[0],-16,84,1,'Inter',1,(1,1,1)),(D[1],42,29,1,'Inter',1,(1,1,1)),(D[2][0],76,21,.86,'Inter',0,(1,1,1)),(D[2][1],103,21,.86,'Inter',0,(1,1,1)),(D[3][0],138,17,.95,'DejaVu Sans Mono',0,AMB),(D[3][1],162,17,.95,'DejaVu Sans Mono',0,AMB)]
     for tx,dy,sz,al,f,w,rgb in L:
         k.select_font_face(f,cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD if w else cairo.FONT_WEIGHT_NORMAL);k.set_font_size(sz);k.set_source_rgba(*rgb,al);k.move_to(x0,y+dy);k.show_text(tx)

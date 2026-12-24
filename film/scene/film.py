@@ -45,9 +45,11 @@ class Film:
         for o in list(bpy.data.objects):
             if o.animation_data:mb=o.matrix_basis.copy();o.animation_data_clear();o.matrix_basis=mb
         s.sat.matrix_world=Matrix.Scale(10,4);s.sat.hide_render=True;bpy.context.view_layer.update()
+        import luminosity;s.lum=luminosity.build(s.sat,sc.collection);bpy.context.view_layer.update()
         s.grp={k:[] for k in('base','rails','plates','payload','panels','dpanels','hinge')}
         for o in s.sat.children_recursive:
             if o.type!='MESH':continue
+            if o.name.startswith('LUM'):s.grp['payload'].append((o,o.matrix_world.copy(),sum(((o.matrix_world@Vector(b)) for b in o.bound_box),Vector())/8));continue
             n=o.name.lower();par=o.parent.name if o.parent else ''
             c=sum(((o.matrix_world@Vector(b)) for b in o.bound_box),Vector())/8
             if any(k in n for k in('board template','backplane','tfm','sfm','c-20','burn','inserts','ant ','antboard','face','door')) and 'lid' not in n:o.hide_render=True;continue
@@ -138,7 +140,7 @@ class Film:
         z=lambda mm_:(mm_-CEN[1])/10
         # (wire count, route). Ends are the real connector positions; which CONN header serves which payload is assumed
         R=[(6,[(-1.76,4.41,z(832)),(-2.9,4.6,z(838)),(-4.05,4.45,z(858)),(-4.15,4.45,z(960)),(-3.9,4.4,z(1040)),(-.25,3.83,z(1063))]),   # CONN -> DANT
-           (5,[(1.52,4.40,z(832)),(2.9,4.6,z(838)),(4.05,4.45,z(858)),(4.15,4.4,z(930)),(3.6,3.9,z(953)),(2.4,3.0,z(966))]),               # CONN -> Lumo
+           (5,[(1.52,4.40,z(832)),(2.9,4.6,z(838)),(4.05,4.45,z(858)),(4.15,4.4,z(930)),(3.6,3.9,z(953)),(2.4,3.0,z(966))]),               # CONN -> Luminosity
            (5,[(1.52,-4.39,z(832)),(2.9,-4.6,z(838)),(4.05,-4.4,z(856)),(4.1,-3.6,z(872)),(3.7,-2.5,z(884))]),                             # CONN -> Nextage
            (5,[(-1.75,-4.39,z(832)),(-2.9,-4.6,z(838)),(-4.05,-4.4,z(856)),(-4.25,-1.0,z(870)),(-4.2,1.8,z(878)),(-3.6,3.2,z(890))]),       # CONN -> PEEC (no CAD yet)
            (4,[(4.13,.08,z(832)),(4.75,.3,z(838)),(4.45,.9,z(858)),(4.1,1.5,z(872)),(3.7,1.72,z(886))]),                                      # CONN -> NDANT, upright in the middle unit

@@ -23,7 +23,7 @@ The YouTube links are track numbers in one playlist. The titles below come from 
 
 - Music builds through the assembly, fades, then cuts to silence at the blackout (0:45).
 - The deployment is majestic, from silence.
-- The final orbit (1:46 to 2:08) should carry awe and hope, with room to sit before the fade to black.
+- The final orbit (1:52 to 2:15) should carry awe and hope, with room to sit before the fade to black.
 
 ## Sound effects
 

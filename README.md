@@ -39,7 +39,7 @@ included here.
 
 ## Film
 
-A 128 second film: each board assembles and powers up, the stack closes into the
+A 135 second film: each board assembles and powers up, the stack closes into the
 satellite, then SquidSat deploys its antennas and panels and makes first contact.
 Storyboard frames are in `film/storyboard`.
 

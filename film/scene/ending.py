@@ -11,6 +11,9 @@ def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
 T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
+SHIFT=6.6                          # the release now keeps the original's wait, so everything here plays 6.6 s later in the film than this file's own clock
+IN,OUT=51.3,62.6                   # the first 3D view: one slow quarter-turn at most, no roll, easing to rest where the closing camera begins
+SPIN=((-.5351914,.0088469,.8446845),.0446396)      # SquidSat's slow tumble: axis, rad/s
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
 LAST=104.2                          # back to this view after the science: Luminosity's board is still out, one last pulse, then the final orbit
 # Final orbit: the camera swings left until the station is gone and Earth lies beneath, then sinks below SquidSat and looks up past
@@ -52,7 +55,11 @@ class Ending:
             me=bpy.data.meshes.new(n);me.from_pydata([(0,0,0)]*(a*b*k),[],[tuple(q+l*a*b for q in(x*b+y,x*b+y+1,(x+1)*b+y+1,(x+1)*b+y)) for l in range(k) for x in range(a-1) for y in range(b-1)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');me.materials.append(soft(n));o=bpy.data.objects.new(n,me);o.visible_shadow=False;sc.collection.objects.link(o);return o
         s.NT,s.NA,s.NB=1+sum(n for _,n in RINGS),170,9;s.line=grid('Downlink',s.NA,s.NB,s.NT);sc.cycles.transparent_max_bounces=64;s.spot=grid('Ground station',25,25)
         cam=s.cam0=sc.camera;cd=cam.data.copy();cd.animation_data_clear();s.cam=bpy.data.objects.new('Ending cam',cd);sc.collection.objects.link(s.cam);cd.shift_x=cd.shift_y=0;cd.dof.use_dof=False
-        cm=cam.matrix_world.copy();s.P0=cm.translation.copy();s.R0=cm.to_3x3();s.L0=cam.data.lens;s.F0=-(s.R0@Vector((0,0,1)))
+        # take over everything the old follow shot animated, so nothing changes hands part-way
+        s.Mf=s.sat.matrix_world.copy();s.sat.animation_data_clear();s.sat.rotation_mode='QUATERNION'
+        for n,v in(('Sun',4.92),('Footage fill',0)):l=bpy.data.objects[n].data;l.animation_data_clear();l.energy=v
+        s.mp=bpy.data.materials['Earth'].node_tree.nodes['Ground track'];s.map0=Vector(s.mp.inputs['Location'].default_value);bpy.data.materials['Earth'].node_tree.animation_data_clear()
+        cm=cam.matrix_world.copy();s.P0=cm.translation.copy();s.R0=cm.to_3x3();s.L0=cam.data.lens;s.F0=-(s.R0@Vector((0,0,1)));s.mid=s.Mf@Vector((0,0,-.3))
         s.src=s.sat.matrix_world@Vector((0,0,1.66));x,y=-.285,-.205                      # where the ground station sits in the closing frame (fractions of its width)
         s.c1=s._end(1);ray=(s.c1.to_3x3()@Vector((x*36/s.L0,y*36/s.L0,-1))).normalized();c=Vector((0,0,ZC));oc=s.c1.translation-c;b=oc.dot(ray)
         s.gnd=s.c1.translation+ray*(-b-math.sqrt(b*b-(oc.length_squared-RE*RE)));
@@ -108,6 +115,14 @@ class Ending:
             if j in(0,len(t)-1):return v[0]*0
             a,b=(v[j]-v[j-1])/(t[j]-t[j-1]),(v[j+1]-v[j])/(t[j+1]-t[j]);return Vector([0 if p*q<=0 else 2*p*q/(p+q) for p,q in zip(a,b)])
         return v[i]*(2*u**3-3*u*u+1)+tan(i)*h*(u**3-2*u*u+u)+v[i+1]*(3*u*u-2*u**3)+tan(i+1)*h*(u**3-u*u)
+    def _drift(s,t):        # SquidSat's tumble easing to a stop, and the ground sliding by underneath
+        a,b=61.0,65.0;x=min(max((t-a)/(b-a),0),1);left=(a-t+(b-a)/2) if t<a else (b-a)*(.5-x+x*x*x-x**4/2)       # integral of 1-smoothstep
+        s.sat.matrix_world=Matrix.Rotation(-SPIN[1]*left,4,Vector(SPIN[0]))@s.Mf
+        g=min(t,60)-63.6+(0 if t<60 else (min(t,66)-60)*.65+max(0,t-66)*.3);s.mp.inputs['Location'].default_value=s.map0+Vector((.0021,-.0042,0))*g
+    def _open(s,t):         # first 3D view. Starts already turning, because the window frame is still passing the lens
+        F=s.F0;mid=s.sat.matrix_world@Vector((0,0,-.9));Q=s.P0+F*((s.mid-s.P0).dot(F));r=(Q-s.P0).length;az1,el1=math.atan2(F.y,F.x),math.asin(F.z)
+        x=min(max((t-IN)/(OUT-IN),0),1);u=(1-x)**1.7;az=az1+math.radians(30)*u;el=el1+math.radians(5)*u;f=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)))
+        dl=F.to_track_quat('-Z','Y').inverted()@s.R0.to_quaternion();s.cam.matrix_world=Matrix.Translation(Q-f*r*(1+.10*u))@(f.to_track_quat('-Z','Y')@dl).to_matrix().to_4x4()
     def _final(s,t):
         sc=s.sc
         if not hasattr(s,'tw'):
@@ -116,7 +131,7 @@ class Ending:
             g=np.random.default_rng(11);n=420;az=np.radians(g.uniform(-5,110,n));el=np.radians(g.uniform(-22,60,n));D=np.stack([np.cos(el)*np.cos(az),np.cos(el)*np.sin(az),np.sin(el)],1);u=np.cross(D,[0,0,1]);u/=np.linalg.norm(u,axis=1)[:,None];v=np.cross(D,u);m=np.minimum(.30+g.pareto(2.0,n)*.22,1);k=(30+26*m)[:,None]
             q=np.array([(0,0)]+[(math.cos(a),math.sin(a)) for a in np.arange(8)*math.pi/4]);R=30000;V=(D[:,None]*R+(q[None,:,:1]*u[:,None]+q[None,:,1:]*v[:,None])*k[:,None]);me=bpy.data.meshes.new('Twinkle');me.from_pydata(V.reshape(-1,3).tolist(),[],[(i*9,i*9+1+j,i*9+1+(j+1)%8) for i in range(n) for j in range(8)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');tm=s.line.data.materials[0].copy();tm.cycles.emission_sampling='NONE';me.materials.append(tm);o=s.tw=bpy.data.objects.new('Twinkle',me);o.visible_shadow=False;sc.collection.objects.link(o)
             s.twp=(m,g.uniform(.5,1.35,n),g.uniform(0,6.28,n),g.uniform(1.6,3.1,n),np.where(g.random(n)[:,None]<.4,[.72,.82,1],np.where(g.random(n)[:,None]<.6,[1,1,1],[1,.84,.66])))
-        k=ramp(t,PAN+6,SET);s.tw.hide_render=s.shine.hide_render=k<=0;s.bg.inputs[1].default_value=1.15*k;s.shine.data.energy=1.1*k;bpy.data.objects['Sun'].data.energy=4.92*(1+.35*k);sc.view_settings.exposure=0 if t<FADE else max(-14,math.log2(max(1e-5,1-ramp(t,FADE,BLACK))))
+        k=ramp(t,PAN+6,SET);s.tw.hide_render=s.shine.hide_render=k<=0;s.bg.inputs[1].default_value=1.15*k;s.shine.data.energy=1.1*k;sc.view_settings.exposure=0 if t<FADE else max(-14,math.log2(max(1e-5,1-ramp(t,FADE,BLACK))))
         if k>0:                                                                          # barely there: about a tenth of each star's brightness, over 3 to 9 seconds
             m,w,p,w2,c=s.twp;a=m*k*(.66+.065*np.sin(2*math.pi*w*t*.22+p)+.03*np.sin(w2*t*.4+2.3*p));C=np.zeros((len(m),9,4),np.float32);C[:,:,:3]=c[:,None];C[:,0,3]=np.clip(a,0,1);s.tw.data.color_attributes['Col'].data.foreach_set('color',C.reshape(-1));s.tw.data.update()
         st=bpy.data.objects['Stars'];at=st.data.attributes['col']                          # the old point stars are thinner than a pixel and shimmer, so they hand over to the sky
@@ -132,10 +147,11 @@ class Ending:
         late=t>=100;tf=t
         if late:t=t-LAST+T['tx']
         if late!=s.out:LM.extend(s.lm,1 if late else 0);s.out=late
-        s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam0 if early else s.cam
+        s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam;s.cam.data.shift_x=0;s._drift(tf-0 if not late else tf)
+        if early:s._open(t);s.cam.data.lens=s.L0;s._final(0)
         # antennas: spring wire uncurls from a coil on the board edge to a straight quarter wave
         for k,sp in enumerate(s.ant):
-            x=(t-T['uncurl']-.10*k)/1.5;u=0 if x<=0 else 1-math.exp(-4.2*x)*math.cos(9.5*x);kap=4.6*(1-u);a0=k*math.pi/2;q=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));p=q.copy();n=len(sp.points);ds=QUARTER/(n-1)
+            x=(t-T['uncurl']-.10*k)/1.5;u=0 if x<=0 else 1-math.exp(-4.2*x)*math.cos(9.5*x);kap=13*(1-u);a0=k*math.pi/2;q=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));p=q.copy();n=len(sp.points);ds=QUARTER/(n-1)
             for i in range(n):
                 sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
         if not early:s.cam.matrix_world=s._end(1 if late else ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
@@ -166,4 +182,4 @@ class Ending:
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--stills');p.add_argument('--pct',type=int,default=50);p.add_argument('--samples',type=int,default=24);p.add_argument('--out',default='out');a=p.parse_args()
     E=Ending();sc=E.sc;sc.cycles.samples=a.samples;sc.render.resolution_percentage=a.pct;sc.render.image_settings.file_format='PNG';os.makedirs(a.out,exist_ok=True)
-    for t in map(float,a.stills.split(',')):E.pose(t);sc.render.filepath=os.path.abspath(f'{a.out}/end_{t:05.1f}.png');bpy.ops.render.render(write_still=True);print('STILL',t,flush=True)
+    for t in map(float,a.stills.split(',')):E.pose(t-SHIFT);sc.render.filepath=os.path.abspath(f'{a.out}/end_{t:05.1f}.png');bpy.ops.render.render(write_still=True);print('STILL',t,flush=True)

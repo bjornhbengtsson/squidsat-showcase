@@ -39,10 +39,12 @@ included here.
 
 ## Film
 
-A 64 second film: each board assembles and powers up, the stack closes into the
-satellite, then SquidSat deploys. Storyboard frames are in `film/storyboard`.
+A 73 second film: each board assembles and powers up, the stack closes into the
+satellite, then SquidSat deploys its antennas and panels and makes first contact.
+Storyboard frames are in `film/storyboard`.
 
-`film/scene` is the whole film as one function of time, so any moment can be a
+In `film/scene`, `film.py` covers the assembly and `ending.py` the deployment and
+downlink. Each is one function of time, so any moment can be a
 still. It needs Blender 5.3 or newer.
 
 ```

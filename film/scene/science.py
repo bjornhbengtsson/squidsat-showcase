@@ -99,13 +99,15 @@ class Science:
         # Reconfigurable reflector: each cell's phase cancels its path length, so every path arrives in step
         s.show(0,1,0,0,0);k=ramp(u,.3,3.1);LM.extend(s.lm,k)
         a=.10*(u/7-.5);s.look((-4.3*math.cos(a),1.40+4.3*math.sin(a),2.05),(0,1.03,1.02),44,0,.105)
-        M=11;g=(np.arange(M)-(M-1)/2)*.074;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];n=np.array([0,math.cos(LM.TILT),-math.sin(LM.TILT)]);up=np.array([0,math.sin(LM.TILT),math.cos(LM.TILT)]);P=np.array(LM.META)+X[:,None]*np.array([1,0,0])+Z[:,None]*up+.0285*n
-        yb=LM.BOARD_Y-.030+LM.STOWED*(1-k);tx=np.array([.20,yb,1.24]);rx=np.array([-.20,yb,.92]);lam=.17
-        rt,rr=np.linalg.norm(P-tx,axis=1),np.linalg.norm(P-rx,axis=1);ph=(rt+rr)/lam;s.tiles('Unit cells',P,np.array([.031,0,0]),.031*up,pal(ph),.08+.82*ramp(u,2.6,3.5),.9)
+        # 23.6 GHz (the team tunes 23.4 to 23.9): wavelength 12.7 mm, half-wave cells of 6.35 mm. The transmitter sits on the
+        # metasurface normal (incidence 0) and the receiver off it, so the surface has to bend the reflection.
+        lam=.127;M=13;g=(np.arange(M)-(M-1)/2)*lam/2;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];n=np.array([0,math.cos(LM.TILT),-math.sin(LM.TILT)]);up=np.array([0,math.sin(LM.TILT),math.cos(LM.TILT)]);P=np.array(LM.META)+X[:,None]*np.array([1,0,0])+Z[:,None]*up+.0285*n
+        yb=LM.BOARD_Y-.030+LM.STOWED*(1-k);zt=LM.META[2]-math.tan(LM.TILT)*(LM.BOARD_Y-LM.META[1]);tx=np.array([0,yb,zt]);rx=np.array([0,yb,zt+.33])
+        rt,rr=np.linalg.norm(P-tx,axis=1),np.linalg.norm(P-rx,axis=1);ph=(rt+rr)/lam;s.tiles('Unit cells',P,np.array([.0272,0,0]),.0272*up,pal(ph),.08+.82*ramp(u,2.6,3.5),.9)
         Q=np.linspace(-1,1,5);pt=np.array([(x,z) for x in Q for z in Q])*.055
         for nm,c,gl in(('TX patch',tx,.9*ramp(u,2.6,3.1)),('RX patch',rx,.95*ramp(u,4.2,5.2))):
             s.tiles(nm,np.stack([c[0]+pt[:,0],np.full(25,c[1]),c[2]+pt[:,1]],1),np.array([.0115,0,0]),np.array([0,0,.0115]),np.repeat(pal([.02 if nm[0]=='T' else .52]),25,0),.12+gl)
-        sel=np.arange(M*M).reshape(M,M)[1::4,1::4].ravel();f=np.linspace(0,1,90)[None,:,None];on=(ramp(u,2.9,3.5),ramp(u,3.7,4.4))
+        sel=np.arange(M*M).reshape(M,M)[2::4,2::4].ravel();f=np.linspace(0,1,90)[None,:,None];on=(ramp(u,2.9,3.5),ramp(u,3.7,4.4))
         for q,(nm,A,B,off,c) in enumerate((('Beam out',np.repeat(tx[None],len(sel),0),P[sel],0,.05),('Beam back',P[sel],np.repeat(rx[None],len(sel),0),1,.50))):
             L=A[:,None]*(1-f)+B[:,None]*f;r=np.linalg.norm(B-A,axis=1)[:,None]*f[...,0]/2.12;w=((r+off-u*.42)*2.0)%1;s.lines(nm,L,pal(np.full(L.shape[:2],c)),on[q]*(.09+.62*np.exp(-((w-.5)/.12)**2)),.0013)
     def _t_peec(s,t,u):                            # one heavy ion through silicon carbide: a permanent leakage path

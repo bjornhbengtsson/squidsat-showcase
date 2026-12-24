@@ -11,8 +11,10 @@ def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
 T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
-SHIFT=6.6                          # the release now keeps the original's wait, so everything here plays 6.6 s later in the film than this file's own clock
-IN,OUT=51.3,62.6                   # the first 3D view: one slow quarter-turn at most, no roll, easing to rest where the closing camera begins
+SHIFT=12.0                         # the release keeps the original's wait and ends in the dark, so everything here plays 12 s later in the film than this file's own clock
+# After the station's window frame has covered the lens: black, stars appear one by one, SquidSat glides in from the lower left and
+# the camera goes with it, tilting down until Earth rises. Then the antennas.
+DARK,GLIDE,SETTLE,OUT=48.4,50.3,57.9,62.6
 SPIN=((-.5351914,.0088469,.8446845),.0446396)      # SquidSat's slow tumble: axis, rad/s
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
 LAST=104.2                          # back to this view after the science: Luminosity's board is still out, one last pulse, then the final orbit
@@ -56,6 +58,7 @@ class Ending:
         s.NT,s.NA,s.NB=1+sum(n for _,n in RINGS),170,9;s.line=grid('Downlink',s.NA,s.NB,s.NT);sc.cycles.transparent_max_bounces=64;s.spot=grid('Ground station',25,25)
         cam=s.cam0=sc.camera;cd=cam.data.copy();cd.animation_data_clear();s.cam=bpy.data.objects.new('Ending cam',cd);sc.collection.objects.link(s.cam);cd.shift_x=cd.shift_y=0;cd.dof.use_dof=False
         # take over everything the old follow shot animated, so nothing changes hands part-way
+        for n in('Plate p','Plate q'):bpy.data.objects.remove(bpy.data.objects[n])       # the old footage backdrop
         s.Mf=s.sat.matrix_world.copy();s.sat.animation_data_clear();s.sat.rotation_mode='QUATERNION'
         for n,v in(('Sun',4.92),('Footage fill',0)):l=bpy.data.objects[n].data;l.animation_data_clear();l.energy=v
         s.mp=bpy.data.materials['Earth'].node_tree.nodes['Ground track'];s.map0=Vector(s.mp.inputs['Location'].default_value);bpy.data.materials['Earth'].node_tree.animation_data_clear()
@@ -119,11 +122,13 @@ class Ending:
         a,b=61.0,65.0;x=min(max((t-a)/(b-a),0),1);left=(a-t+(b-a)/2) if t<a else (b-a)*(.5-x+x*x*x-x**4/2)       # integral of 1-smoothstep
         s.sat.matrix_world=Matrix.Rotation(-SPIN[1]*left,4,Vector(SPIN[0]))@s.Mf
         g=min(t,60)-63.6+(0 if t<60 else (min(t,66)-60)*.65+max(0,t-66)*.3);s.mp.inputs['Location'].default_value=s.map0+Vector((.0021,-.0042,0))*g
-    def _open(s,t):         # first 3D view. Starts already turning, because the window frame is still passing the lens
-        F=s.F0;mid=s.sat.matrix_world@Vector((0,0,-.9));Q=s.P0+F*((s.mid-s.P0).dot(F));r=(Q-s.P0).length;az1,el1=math.atan2(F.y,F.x),math.asin(F.z)
-        x=min(max((t-IN)/(OUT-IN),0),1);u=(1-x)**1.7;az=az1+math.radians(30)*u;el=el1+math.radians(5)*u;f=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)))
-        dl=F.to_track_quat('-Z','Y').inverted()@s.R0.to_quaternion();s.cam.matrix_world=Matrix.Translation(Q-f*r*(1+.10*u))@(f.to_track_quat('-Z','Y')@dl).to_matrix().to_4x4()
-    def _final(s,t):
+    def _open(s,t):
+        F=s.F0;Q=s.P0+F*((s.mid-s.P0).dot(F));r=(Q-s.P0).length;az1,el1=math.atan2(F.y,F.x),math.asin(F.z);ez=lambda a,b:(lambda x:x*x*(3-2*x))(min(max((t-a)/(b-a),0),1))
+        az=az1+math.radians(26)*(1-ez(GLIDE,OUT));el=el1+math.radians(22)*(1-ez(GLIDE+.6,SETTLE+1.2));f=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)))
+        dl=F.to_track_quat('-Z','Y').inverted()@s.R0.to_quaternion();q=f.to_track_quat('-Z','Y')@dl
+        x=min(max((t-GLIDE)/(SETTLE-GLIDE),0),1);k=(1-x)**1.9;sx,sy=-1.02*k,-.30*k                 # where SquidSat sits on screen: steady glide in, then the camera matches it
+        s.cam.matrix_world=Matrix.Translation(Q-q@Vector((sx*r,sy*r,-r)))@q.to_matrix().to_4x4()
+    def _final(s,t,ti=None):
         sc=s.sc
         if not hasattr(s,'tw'):
             w=sc.world.node_tree;bg=w.nodes['Background'];im=w.nodes.new('ShaderNodeTexEnvironment');im.image=bpy.data.images.load(HERE+'/sky.png');s.bg0=(tuple(bg.inputs[0].default_value),bg.inputs[1].default_value);w.links.new(im.outputs[0],bg.inputs[0]);s.bg=bg;w_=sc.world;w_.cycles.sampling_method='NONE'      # the sky is a backdrop here, not a light
@@ -131,12 +136,14 @@ class Ending:
             g=np.random.default_rng(11);n=420;az=np.radians(g.uniform(-5,110,n));el=np.radians(g.uniform(-22,60,n));D=np.stack([np.cos(el)*np.cos(az),np.cos(el)*np.sin(az),np.sin(el)],1);u=np.cross(D,[0,0,1]);u/=np.linalg.norm(u,axis=1)[:,None];v=np.cross(D,u);m=np.minimum(.30+g.pareto(2.0,n)*.22,1);k=(30+26*m)[:,None]
             q=np.array([(0,0)]+[(math.cos(a),math.sin(a)) for a in np.arange(8)*math.pi/4]);R=30000;V=(D[:,None]*R+(q[None,:,:1]*u[:,None]+q[None,:,1:]*v[:,None])*k[:,None]);me=bpy.data.meshes.new('Twinkle');me.from_pydata(V.reshape(-1,3).tolist(),[],[(i*9,i*9+1+j,i*9+1+(j+1)%8) for i in range(n) for j in range(8)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');tm=s.line.data.materials[0].copy();tm.cycles.emission_sampling='NONE';me.materials.append(tm);o=s.tw=bpy.data.objects.new('Twinkle',me);o.visible_shadow=False;sc.collection.objects.link(o)
             s.twp=(m,g.uniform(.5,1.35,n),g.uniform(0,6.28,n),g.uniform(1.6,3.1,n),np.where(g.random(n)[:,None]<.4,[.72,.82,1],np.where(g.random(n)[:,None]<.6,[1,1,1],[1,.84,.66])))
-        k=ramp(t,PAN+6,SET);s.tw.hide_render=s.shine.hide_render=k<=0;s.bg.inputs[1].default_value=1.15*k;s.shine.data.energy=1.1*k;sc.view_settings.exposure=0 if t<FADE else max(-14,math.log2(max(1e-5,1-ramp(t,FADE,BLACK))))
-        if k>0:                                                                          # barely there: about a tenth of each star's brightness, over 3 to 9 seconds
-            m,w,p,w2,c=s.twp;a=m*k*(.66+.065*np.sin(2*math.pi*w*t*.22+p)+.03*np.sin(w2*t*.4+2.3*p));C=np.zeros((len(m),9,4),np.float32);C[:,:,:3]=c[:,None];C[:,0,3]=np.clip(a,0,1);s.tw.data.color_attributes['Col'].data.foreach_set('color',C.reshape(-1));s.tw.data.update()
-        st=bpy.data.objects['Stars'];at=st.data.attributes['col']                          # the old point stars are thinner than a pixel and shimmer, so they hand over to the sky
-        if not hasattr(s,'st0'):s.st0=np.zeros(len(at.data)*4,np.float32);at.data.foreach_get('color',s.st0)
-        if getattr(s,'stk',0)!=k:q=s.st0.reshape(-1,4).copy();q[:,:3]*=1-k;at.data.foreach_set('color',q.reshape(-1));st.data.update();s.stk=k
+        k=ramp(t,PAN+6,SET);pop=None
+        if ti is not None:                                                                # opening: each star pops on in its own moment, then they sink back as bright Earth rises
+            n=len(s.twp[0]);t0=DARK+.25+1.9*np.random.default_rng(5).random(n)**.8;x=np.clip((ti-t0)/.22,0,1);pop=x*x*(3-2*x)*(1+.35*np.exp(-np.clip(ti-t0,0,None)*5))*(1-.75*ramp(ti,GLIDE+2.6,SETTLE))
+        s.tw.hide_render=k<=0 and pop is None;sh=1.1*k if ti is None else 1.0*(1-ramp(ti,GLIDE+3.5,OUT));s.shine.hide_render=sh<=0;s.bg.inputs[1].default_value=1.15*k;s.shine.data.energy=sh;sc.view_settings.exposure=0 if t<FADE else max(-14,math.log2(max(1e-5,1-ramp(t,FADE,BLACK))))
+        if k>0 or pop is not None:                                                                          # barely there: about a tenth of each star's brightness, over 3 to 9 seconds
+            m,w,p,w2,c=s.twp;t_=ti if pop is not None else t;a=m*(k if pop is None else pop)*(.66+.065*np.sin(2*math.pi*w*t_*.22+p)+.03*np.sin(w2*t_*.4+2.3*p));C=np.zeros((len(m),9,4),np.float32);C[:,:,:3]=c[:,None];C[:,0,3]=np.clip(a,0,1);s.tw.data.color_attributes['Col'].data.foreach_set('color',C.reshape(-1));s.tw.data.update();s.tw.data.update_tag()
+        ks=1-k if ti is None else ramp(ti,GLIDE+2.6,SETTLE)                                # the old point stars are thinner than a pixel and shimmer, so they only show behind bright Earth
+        next(q for q in bpy.data.materials['Stars'].node_tree.nodes if q.type=='EMISSION').inputs[1].default_value=ks
         if t<PAN:return
         A=s._end(1);c0=A.translation;R0=A.to_3x3();F=-(R0@Vector((0,0,1)));mid=s.sat.matrix_world@Vector((0,0,-.9));Q0=c0+F*((mid-c0).dot(F));r0=(Q0-c0).length;az0,el0=math.atan2(F.y,F.x),math.asin(F.z)
         x=(t-PAN)/(SET-PAN);u=ease((t-PAN)/9.6);ue=ease((t-PAN-5.4)/(SET-PAN-4.6))                            # swing first, sink second
@@ -148,14 +155,14 @@ class Ending:
         if late:t=t-LAST+T['tx']
         if late!=s.out:LM.extend(s.lm,1 if late else 0);s.out=late
         s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam;s.cam.data.shift_x=0;s._drift(tf-0 if not late else tf)
-        if early:s._open(t);s.cam.data.lens=s.L0;s._final(0)
+        if early:s._open(t);s.cam.data.lens=s.L0;s._final(0,t)
         # antennas: spring wire uncurls from a coil on the board edge to a straight quarter wave
         for k,sp in enumerate(s.ant):
             x=(t-T['uncurl']-.10*k)/1.5;u=0 if x<=0 else 1-math.exp(-4.2*x)*math.cos(9.5*x);kap=13*(1-u);a0=k*math.pi/2;q=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));p=q.copy();n=len(sp.points);ds=QUARTER/(n-1)
             for i in range(n):
                 sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
         if not early:s.cam.matrix_world=s._end(1 if late else ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
-        s._final(tf if late else 0)
+        if not early:s._final(tf if late else 0)
         s.line.hide_render=s.spot.hide_render=t<T['tx']-.6 or not line
         if not line:return
         if t<T['tx']-.6:return

@@ -1,0 +1,6 @@
+*.PcbDoc binary
+*.SchDoc binary
+*.SLDPRT binary
+*.SLDASM binary
+*.step binary
+*.STEP binary

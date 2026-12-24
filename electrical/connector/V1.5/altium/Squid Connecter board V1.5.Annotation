@@ -1,0 +1,14 @@
+[DesignatorManager]
+LogicalDesignator0=CR23
+LogicalPartID0=1
+DocumentName0=Load switches.SchDoc
+ChannelName0=Load switches
+UniqueID0=\WAUOKMQQ
+PhysicalDesignator0=
+PhysicalDesignatorLocked0=0
+
+[SheetNumberManager]
+SheetNumberOrder=Display Order
+SheetNumberMethod=Increasing
+
+

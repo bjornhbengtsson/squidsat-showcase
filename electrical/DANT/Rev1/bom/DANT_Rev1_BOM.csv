@@ -1,0 +1,28 @@
+Line Item,Name,Designator,Description,Quantity,Manufacturer,Manufacturer Part #,Supplier,Supplier Part #
+1,Adafruit Jumper,"3.3V JUMPER, 5V-5VRF Jumper",Jumper to connect two nets in the style of Adafruit jumpers,2,,,,
+2,5015,"3.3V, 5V, 5V RF, BOOT0, RST, TP10",SMT Test Point- Micro Miniature-1000 pc Reels,6,,,,
+3,100nF,"C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C12, C13, C14, C15",Capacitor SMD 0603 - Generic,14,,,,
+4,10uF,,,,,,,
+5,4.7uF,,,,,,,
+6,8pF,,,,,,,
+7,LSM0603453V,D1,LSM0603453V LED SM 0603 3V -/1000/-mcd Green | VCC (Visual Communications Company) LSM0603453V,1,VCC,LSM0603453V,,
+8,G125-MH104M4-04AD000P,J1,Gecko-MT: 4+4 Pos Plug Right-Angle THT Connector Screw-Lok Board Mount,1,,,,
+9,TSW-103-14-G-S,J2,CONN HEADER VERT 3POS 2.54MM,1,Samtec,TSW-103-14-G-S,,
+10,MM8130-2600RA2,"J6, J8, J10",CONN SWF RCPT STR 50 OHM SMD,3,Murata,MM8130-2600RA2,DigiKey,490-4981-6-ND
+11,U.FL-R-SMT-1(60),"J17, J18, J19, J20",RF Connector u.FL 50 Ohms 6 GHz,4,,,,
+12,5015,"MISO, MOSI, NSS, SCK",SMT Test Point- Micro Miniature-1000 pc Reels,4,,,,
+13,TSW-106-07-L-D,P1,"Pin Header, Board-to-Board, 2.54 mm, 2 Rows, 12 Contacts, Through Hole, TSW Series",1,Samtec,TSW-106-07-L-D,,
+14,TSW-102-26-F-S,"P4, P5, SP1, SP2, SP3, SP4, SP5, SP6","0.025"" SQ Post Header, Through-hole, Vertical, -55 to 125 degC, 2.54 mm Pitch, 2-Pin, Male, RoHS",8,Samtec,TSW-102-26-F-S,,
+15,SSF2318E,"Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14, Q15, Q16","MOSFET, N-CH, SINGLE, 4A, 20V, S",16,,,,
+16,"10K, 120, 20K, 0.625","R1, R2, R3, R4, R5, R6, R7, R8, R9, R11, R14, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31",Resistor SMD 0603 - Generic,25,,,,
+17,50,R10,Resistor SMD 0402,1,,,,
+18,2.2k,R12,Resistor SMD 0603 - Generic,1,,,,
+19,2,"R14A, R14B, R15A, R15B, R16A, R16B, R17A, R17B",RES SMD 2 OHM 1% 1W 0805,8,,,,
+20,RFM98PW,RF1,Radio Module,1,,,,
+21,AV4624,"SW1, SW2, SW3, SW4",Switch Snap Action N.O./N.C. SPDT Hinge Lever PC Pins 0.5A 30VDC 0.25N Thru-Hole,4,Panasonic,AV4624,,
+22,CMP-0237-00169-4,U1,"ARM Cortex-M3 32-bit MCU, 128 KB Flash, 20 KB Internal RAM, 51 I/Os, 64-pin LQFP, -40 to 85 degC, Tape and Reel",1,,,,
+23,TCAN330GDCNR,U3,3.3-V CAN Transceivers with CAN FD (Flexible Data Rate) 8-SOT-23 -40 to 125,1,Texas Instruments,TCAN330GDCNR,DigiKey,296-TCAN330GDCNRDKR-ND
+24,C0409J5003AHF,U5,RF Couplers Coupling 3dB 0.4GHz to 0.9GHz 6-Pin T/R,1,TTM Technologies,C0409J5003AHF,DigiKey,1173-1165-1-ND
+25,LT3083IDF#PBF,U7,"3 A Single Resistor Low Dropout Regulator, 1.2 to 23 V Vin, Adjustable Vout, 12-pin SON (DF-12), -40 to 125 degC, Pb-Free",1,Analog Devices,LT3083IDF#PBF,DigiKey,LT3083IDF#PBF-ND
+26,NCS1-521+,"X1, X2",Signal Conditioning RF XFMR / SURF MT / RoHS,2,,,,
+27,ABM8AIG-19.6608MHZ-12-2Z-T3,Y1,Crystal 19.6608MHz ą20ppm (Tol) ą50ppm (Stability) 12pF FUND 70? Automotive 4-Pin Ultra Mini-CSMD T/R,1,Abracon,ABM8AIG-19.6608MHZ-12-2Z-T3,,

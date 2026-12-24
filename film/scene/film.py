@@ -1,0 +1,256 @@
+# SquidSat showcase: one continuous move. pose(t) places everything for time t, so any moment can be a still.
+#   blender -b -P film.py -- --stills 6.8,16.9 --look milky --pct 100 --samples 64          stills (Cycles)
+#   blender -b -P film.py -- --range 0 45 --fps 12 --look milky --engine eevee --pct 50      fast motion preview
+# looks: amber, milky, violet. Frames already in --out are skipped for --range, so a stopped run resumes.
+import bpy,sys,os,math,json,random,bisect,argparse
+from mathutils import Matrix,Vector
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+import board_scene as B
+if '--' in sys.argv:sys.argv=[__file__]+sys.argv[sys.argv.index('--')+1:]      # blender -b -P film.py -- args
+AMB=(1,.42,.06);HOT=(1,.93,.80)
+LOOKS={'amber':dict(mask=(.0065,.0066,.0072),sky=0,edge=(1,.62,.25),key=(.93,.96,1),rim=(1,.90,.78)),
+'milky':dict(mask=(.0060,.0060,.0075),sky=1.0,edge=(1,.80,.58),key=(.86,.90,1),rim=(1,.84,.70)),
+'violet':dict(mask=(.050,.016,.135),sky=1.0,edge=(.45,.80,1),key=(.82,.86,1),rim=(.74,.62,1))}
+LOOK=LOOKS[next((b.split('=')[1] if '=' in b else sys.argv[i+1] for i,b in enumerate(sys.argv) if b.split('=')[0]=='--look'),'milky')];MILKY=LOOK is LOOKS['milky'];VIOLET=LOOK is LOOKS['violet']
+def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
+def ramp(t,a,b):return ease((t-a)/(b-a))
+def lerp(a,b,u):return a+(b-a)*u
+# name, start (parts begin to land), arrive (title), end of its beat, final height in the CAD (mm), exploded lift (cm), hero chip in board mm
+HC=(-3.8,21.7)
+BO=[('BATT',2.2,5.0,7.6,798.6,0,(-20.4,2.8)),('EPS05',7.6,10.4,12.6,807.7,16,(22.4,-3.5)),('OBC2',12.6,15.4,17.6,816.8,32,(.3,10.4)),('CONN',17.6,20.4,22.6,825.9,48,HC),('DANT',22.6,25.4,27.6,1066.6,41,(2.4,2.8))]
+T=dict(back=27.6,stack=30.2,frame=32.8,wire=36.4,close=39.6,wake=42.8,black=45.0,deploy=46.6,end=63.6)
+CEN=(598.7774,906.5777,1352.7422)
+R2=Matrix.Rotation(math.pi/2,4,'Z')              # board x,y -> satellite: backplane edge faces -X
+class Keys:
+    def __init__(s,ks):s.t=[k[0] for k in ks];s.v=[Vector(k[1]) for k in ks]
+    def tan(s,i):
+        t,v=s.t,s.v
+        if i in(0,len(t)-1):return v[0]*0
+        a,b=(v[i]-v[i-1])/(t[i]-t[i-1]),(v[i+1]-v[i])/(t[i+1]-t[i]);return Vector([0 if p*q<=0 else 2*p*q/(p+q) for p,q in zip(a,b)])
+    def __call__(s,x):
+        t=s.t
+        if x<=t[0]:return s.v[0].copy()
+        if x>=t[-1]:return s.v[-1].copy()
+        i=bisect.bisect_right(t,x)-1;h=t[i+1]-t[i];u=(x-t[i])/h
+        return s.v[i]*(2*u**3-3*u*u+1)+s.tan(i)*h*(u**3-2*u*u+u)+s.v[i+1]*(3*u*u-2*u**3)+s.tan(i+1)*h*(u**3-u*u)
+class Film:
+    def __init__(s):
+        # satellite CAD from the deploy shot, 1 unit = 100 mm there, 1 cm here
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        with bpy.data.libraries.load(HERE+'/satellite.blend') as (src,dst):dst.collections=[c for c in src.collections if c.startswith('SquidSat')]
+        sc=s.sc=bpy.context.scene;sat=None
+        for c in dst.collections:sc.collection.children.link(c)
+        s.sat=next(o for o in bpy.data.objects if o.name.startswith('SquidSat') and o.type=='EMPTY')
+        sc.frame_set(250);bpy.context.view_layer.update()        # stowed panels
+        for o in list(bpy.data.objects):
+            if o.animation_data:mb=o.matrix_basis.copy();o.animation_data_clear();o.matrix_basis=mb
+        s.sat.matrix_world=Matrix.Scale(10,4);s.sat.hide_render=True;bpy.context.view_layer.update()
+        s.grp={k:[] for k in('base','rails','plates','payload','panels','dpanels','hinge')}
+        for o in s.sat.children_recursive:
+            if o.type!='MESH':continue
+            n=o.name.lower();par=o.parent.name if o.parent else ''
+            c=sum(((o.matrix_world@Vector(b)) for b in o.bound_box),Vector())/8
+            if any(k in n for k in('board template','backplane','tfm','sfm','c-20','burn','inserts','ant ','antboard','face','door')) and 'lid' not in n:o.hide_render=True;continue
+            if 'lid' in n:o.hide_render=True;continue
+            if par.startswith('Hinge pivot'):g='dpanels'
+            elif any(k in n for k in('lug','pt023','comp-','washer','20-5')) and c.z<-13:g='hinge'
+            elif 'solar panel' in n or any(k in n for k in('cell','busbar','bypass','interconnect','pcb 3')):g='panels'
+            elif 'rail 1' in n or 'rail 2' in n:g='rails'
+            elif 'baseplate_v5_2' in n or 'bp support' in n:g='base'
+            elif any(k in n for k in('topplate','baseplate','board support','standoff','rod')) and 'standoff_male' not in n:g='plates'
+            else:g='payload'
+            s.grp[g].append((o,o.matrix_world.copy(),c))
+        # boards
+        s.b={}
+        for nm,*_ in BO+[('BACK',)]:
+            root,comps=B.add_board(nm,LOOK['mask']);P=[]
+            for i,c in enumerate(comps):
+                if nm=='OBC2' and ' BT1' in c.name and abs(c.matrix_basis.translation.x-3.11)<.02:bpy.data.objects.remove(c);continue
+                m=c.matrix_basis.copy();bb=[m@Vector(q) for q in c.bound_box];z=sum(q.z for q in bb)/8;P.append((c,m,z<0,m.translation.x))
+            s.b[nm]=dict(root=root,parts=P)
+        s._style();s._extras()
+        w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(0,0,0,1)
+        if LOOK['sky']:
+            t=w.node_tree;e=t.nodes.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(HERE+'/sky.png');lp=t.nodes.new('ShaderNodeLightPath');mx=t.nodes.new('ShaderNodeMath');mx.operation='MULTIPLY_ADD';mx.inputs[1].default_value=.75;mx.inputs[2].default_value=.25
+            t.links.new(e.outputs[0],bg.inputs[0]);t.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]);s.skyv=mx;t.links.new(mx.outputs[0],bg.inputs[1])
+        s.L={}
+        for n in('key','rim','fill','sweep','strip'):
+            l=bpy.data.lights.new(n,'AREA');o=bpy.data.objects.new(n,l);sc.collection.objects.link(o);s.L[n]=o
+        s.L['key'].data.color=LOOK['key'];s.L['rim'].data.color=LOOK['rim']
+        cd=bpy.data.cameras.new('cam');s.cam=bpy.data.objects.new('cam',cd);sc.collection.objects.link(s.cam);sc.camera=s.cam;cd.clip_start=.05;cd.clip_end=5000
+        s._path()
+    def _style(s):
+        s.pulse={}
+        for m in bpy.data.materials:
+            if not m.use_nodes:continue
+            N=m.node_tree.nodes
+            if 'Current mm' in N:
+                for n in N:
+                    if n.type=='VALTORGB':s._ramp(m,n)
+                    if n.type=='BSDF_PRINCIPLED':n.inputs['Roughness'].default_value=.42;n.inputs['Coat Weight'].default_value=0
+                s.pulse[m.name]=(N['Current mm'].outputs[0],N['Current level'].outputs[0])
+            elif m.name.startswith('FR4'):
+                p=next(n for n in N if n.type=='BSDF_PRINCIPLED');p.inputs['Base Color'].default_value=(.007,.007,.008,1)
+            elif m.name.startswith('c('):
+                p=next((n for n in N if n.type=='BSDF_PRINCIPLED'),None)
+                if p:                                    # pull coloured plastics toward the reference film's dark greys, keep golds
+                    c=p.inputs['Base Color'].default_value;l=.3*c[0]+.6*c[1]+.1*c[2];gold=c[0]>c[2]*1.6 and p.inputs['Metallic'].default_value>.5
+                    if not gold:
+                        k=.22 if p.inputs['Metallic'].default_value<.5 else .55;p.inputs['Base Color'].default_value=(*[lerp(x,l,.75)*k+.004 for x in c[:3]],1)
+    def _ramp(s,m,n):
+        if VIOLET:n.color_ramp.elements[0].color=(.03,.22,1,1);n.color_ramp.elements[1].color=(.60,.92,1,1);return
+        if not MILKY:n.color_ramp.elements[0].color=(*AMB,1);n.color_ramp.elements[1].color=(*HOT,1);return
+        # Milky Way trace colour: a warped galactic band laid across the board in UV space. Core cream-gold, dust rose, arms violet, halo star blue
+        t=m.node_tree;N=t.nodes.new;L=t.links.new;tc=N('ShaderNodeTexCoord');mp=N('ShaderNodeMapping');mp.inputs['Rotation'].default_value=(0,0,.60);mp.inputs['Location'].default_value=(-.12,-.72,0);L(tc.outputs['UV'],mp.inputs[0])
+        nz=N('ShaderNodeTexNoise');nz.inputs['Scale'].default_value=3.2;nz.inputs['Detail'].default_value=5;L(tc.outputs['UV'],nz.inputs['Vector']);sp=N('ShaderNodeSeparateXYZ');L(mp.outputs[0],sp.inputs[0])
+        def M(op,a,b):
+            x=N('ShaderNodeMath');x.operation=op
+            for i,v in enumerate((a,b)):
+                if v is None:continue
+                if isinstance(v,(int,float)):x.inputs[i].default_value=v
+                else:L(v,x.inputs[i])
+            return x.outputs[0]
+        d=M('ABSOLUTE',M('ADD',sp.outputs[1],M('MULTIPLY',M('SUBTRACT',nz.outputs[0],.5),.75)),None);cr=N('ShaderNodeValToRGB');cr.color_ramp.interpolation='B_SPLINE'
+        E=cr.color_ramp.elements;E[0].position=0;E[0].color=(1,.62,.26,1);E[1].position=.62;E[1].color=(.05,.16,1,1)
+        for p,c in((.10,(1,.36,.13,1)),(.22,(.85,.14,.24,1)),(.36,(.36,.11,.85,1))):q=E.new(p);q.color=c
+        L(d,cr.inputs[0]);mx=N('ShaderNodeMix');mx.data_type='RGBA';tail=n.inputs[0].links[0].from_socket;L(M('POWER',tail,2.2),mx.inputs[0]);L(cr.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(1,.95,.90,1)
+        p=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED');L(mx.outputs[2],p.inputs['Emission Color'])
+    def _mat(s,name,c,metal=0,rough=.4,em=0):
+        m=bpy.data.materials.new(name);m.use_nodes=True;p=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough;p.inputs['Emission Color'].default_value=(*c,1);p.inputs['Emission Strength'].default_value=em;return m
+    def _extras(s):
+        # RP2350: the Altium footprint has no 3D body, so add its 10 x 10 mm QFN-80 package
+        blk=s._mat('qfn',(.006,.006,.007),0,.35);bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.name='RP2350';o.scale=(1,1,.085);o.data.materials.append(blk);o.parent=s.b['OBC2']['root'];m=Matrix.Translation((.03,1.04,.08+.0425))@Matrix.Diagonal((1,1,.085,1));o.matrix_basis=m;s.b['OBC2']['parts'].append((o,m,False,0))
+        # hero chip outlines
+        s.edge={};e=s._mat('edge',LOOK['edge'],0,.5,9);s.edgem=e
+        for nm,a,b,c,z,l,h in BO:
+            best=None
+            for q,m,bot,x in s.b[nm]['parts']:
+                bb=[m@Vector(v) for v in q.bound_box];lo=[min(v[i] for v in bb) for i in range(3)];hi=[max(v[i] for v in bb) for i in range(3)]
+                d=math.hypot((lo[0]+hi[0])/2-h[0]/10,(lo[1]+hi[1])/2-h[1]/10)
+                if not bot and hi[0]-lo[0]<2 and (best is None or d<best[0]):best=(d,lo,hi)
+            _,lo,hi=best;cu=bpy.data.curves.new('edge','CURVE');cu.dimensions='3D';cu.bevel_depth=.006
+            for zz in(hi[2]+.004,.09):
+                sp=cu.splines.new('POLY');sp.points.add(3);sp.use_cyclic_u=True
+                for p,(x,y) in zip(sp.points,((lo[0],lo[1]),(hi[0],lo[1]),(hi[0],hi[1]),(lo[0],hi[1]))):p.co=(x,y,zz,1)
+            cu.materials.append(e);q=bpy.data.objects.new('edge '+nm,cu);s.sc.collection.objects.link(q);q.parent=s.b[nm]['root'];s.edge[nm]=q;s.b[nm]['hero']=Vector(((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,hi[2]));s.b[nm]['half']=(hi[0]-lo[0])/2
+        # wiring (routes are a proposal, there is no harness in the CAD), satellite cm
+        cols=[(.75,.03,.02),(.03,.03,.034),(.85,.55,.03),(.04,.2,.75),(.75,.75,.75)];W=[s._mat('wire%d'%i,c,0,.35) for i,c in enumerate(cols)]
+        z=lambda mm_:(mm_-CEN[1])/10
+        # (wire count, route). Ends are the real connector positions; which CONN header serves which payload is assumed
+        R=[(6,[(-1.76,4.41,z(832)),(-2.9,4.6,z(838)),(-4.05,4.45,z(858)),(-4.15,4.45,z(960)),(-3.9,4.4,z(1040)),(-.25,3.83,z(1063))]),   # CONN -> DANT
+           (5,[(1.52,4.40,z(832)),(2.9,4.6,z(838)),(4.05,4.45,z(858)),(4.15,4.4,z(930)),(3.6,3.9,z(953)),(2.4,3.0,z(966))]),               # CONN -> Lumo
+           (5,[(1.52,-4.39,z(832)),(2.9,-4.6,z(838)),(4.05,-4.4,z(856)),(4.1,-3.6,z(872)),(3.7,-2.5,z(884))]),                             # CONN -> Nextage
+           (5,[(-1.75,-4.39,z(832)),(-2.9,-4.6,z(838)),(-4.05,-4.4,z(856)),(-4.1,-3.4,z(876)),(-3.6,-1.2,z(890))]),                        # CONN -> PEEC
+           (4,[(4.13,.08,z(832)),(4.75,.3,z(834)),(4.75,.7,z(837)),(4.1,1.1,z(838.5))]),                                                  # CONN -> NDANT
+           (3,[(2.09,4.24,z(816)),(3.4,4.7,z(806)),(4.45,4.45,z(780)),(3.9,4.75,z(760))]),(3,[(-.15,4.24,z(816)),(-3.0,4.7,z(808)),(-4.45,4.45,z(780)),(-4.75,3.9,z(760))]),   # solar panels -> EPS
+           (2,[(.85,-4.24,z(814)),(3.4,-4.7,z(804)),(4.45,-4.5,z(780)),(4.4,-4.4,z(760))]),(2,[(.16,-4.24,z(814)),(-3.4,-4.7,z(804)),(-4.45,-4.5,z(780)),(-4.4,-4.4,z(760))])] # foot switches -> EPS
+        # NDANT patch radio board: no layout exists yet, so a bare board in its slot
+        import pickle
+        P=pickle.load(open(HERE+'/bd/OBC2/board.pkl','rb'))['outline'];n=len(P);V=[(x*.1,y*.1,q) for q in(-.08,.08) for x,y in P];me=bpy.data.meshes.new('NDANT');me.from_pydata(V,[],[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)])
+        me.materials.append(s._mat('ndant',LOOK['mask'],0,.42));me.materials.append(s._mat('ndant edge',(.32,.28,.14)))
+        for q in me.polygons[2:]:q.material_index=1
+        s.nd=bpy.data.objects.new('NDANT',me);s.sc.collection.objects.link(s.nd)
+        s.wires=[]
+        for ri,(nw,r) in enumerate(R):
+            for j in range(nw):
+                cu=bpy.data.curves.new('wire','CURVE');cu.dimensions='3D';cu.bevel_depth=.055;cu.bevel_resolution=3;cu.resolution_u=12;sp=cu.splines.new('BEZIER');sp.bezier_points.add(len(r)-1)
+                for p,q in zip(sp.bezier_points,r):
+                    a=j*2*math.pi/nw;p.co=(q[0]+.028*nw*math.cos(a),q[1]+.028*nw*math.sin(a),q[2]);p.handle_left_type=p.handle_right_type='AUTO'
+                cu.materials.append(W[(j+ri)%5]);o=bpy.data.objects.new('wire',cu);s.sc.collection.objects.link(o);s.wires.append((o,cu,ri*.24+j*.04))
+    def bz(s,nm,t):                                     # board height, cm
+        r=next(b for b in BO if b[0]==nm);u=.55*ramp(t,T['back'],T['back']+1.7)+.45*ramp(t,T['stack'],T['frame']-.3) if nm!='DANT' else .72*ramp(t,T['back'],T['back']+1.7)+.28*ramp(t,T['close']-.6,T['close']+1.4)
+        return (r[4]-CEN[1])/10+.08+r[5]*(1-u)
+    def _path(s):
+        P=[];G=[];Lz=[];F=[];z0=s.bz('BATT',0);c=R2@Vector((.10,-.36,0))                 # SDSL logo on the battery board
+        # opening macro: camera "up" on the logo is board +y = satellite -X
+        P+=[(0,(c.x+1.2,c.y,z0+3.75)),(1.8,(c.x+1.35,c.y+.06,z0+3.4))];G+=[(0,(c.x+.12,c.y,z0)),(1.8,(c.x+.12,c.y,z0))];Lz+=[(0,(62,0,0)),(1.8,(62,0,0))];F+=[(0,(2.8,0,0)),(1.8,(2.8,0,0))]
+        az=math.radians(0);s.az={}
+        for i,(nm,a,b,e,z,l,h) in enumerate(BO):
+            zc=s.bz(nm,0)
+            for tt,da,d,el in((a+(1.0 if i else 1.5),-26,23,22),(b,0,18.4 if nm!='DANT' else 19.8,38),(e-.35,16,17.0 if nm!='DANT' else 18.4,42)):
+                A=math.radians(12+i*62+da);E=math.radians(el);o=Vector((math.cos(E)*math.cos(A),math.cos(E)*math.sin(A),math.sin(E)));r=Vector((-math.sin(A),math.cos(A),0));g=Vector((0,0,zc))-r*1.9
+                P.append((tt,g+o*d));G.append((tt,g));Lz.append((tt,(45,0,0)));F.append((tt,(2.6,0,0)))
+        def orb(tt,A,E,d,g,l=45,f=6):A,E=math.radians(A),math.radians(E);g=Vector(g);P.append((tt,g+Vector((math.cos(E)*math.cos(A),math.cos(E)*math.sin(A),math.sin(E)))*d));G.append((tt,g));Lz.append((tt,(l,0,0)));F.append((tt,(f,0,0)))
+        orb(29.4,318,18,78,(0,0,-1),45,8);orb(31.9,356,24,37,(0,0,-5.6));orb(34.6,392,15,86,(0,0,0),45,11);orb(36.4,412,12,60,(0,0,-3));orb(37.7,420,17,31,(0,0,-4.5))
+        orb(39.2,440,10,40,(0,0,-1));orb(41.6,476,13,88,(0,0,0),45,11);orb(44.0,500,9,82,(0,0,0),45,11);orb(45.0,504,9,81,(0,0,0),45,11)
+        s.P,s.G,s.Lz,s.F=Keys(P),Keys(G),Keys(Lz),Keys(F)
+    def _light(s,n,loc,tg,p,sz):
+        o=s.L[n];loc,tg=Vector(loc),Vector(tg);o.data.energy=p;o.data.size=sz;o.hide_render=p<=.01;o.matrix_world=Matrix.Translation(loc)@(tg-loc).to_track_quat('-Z','Y').to_matrix().to_4x4()
+    def pose(s,t):
+        up=Vector((0,0,1));p,g=s.P(t),s.G(t)
+        # camera
+        u=(Vector((-1,0,0)).lerp(up,ramp(t,1.9,3.6))).normalized();f=(g-p).normalized();r=f.cross(u).normalized();u=r.cross(f);s.cam.matrix_world=Matrix.Translation(p)@Matrix((r,u,-f)).transposed().to_4x4()
+        d=s.cam.data;d.lens=s.Lz(t)[0];d.dof.use_dof=True;d.dof.focus_distance=(g-p).length;d.dof.aperture_fstop=s.F(t)[0]
+        cur=None
+        for nm,a,b,e,z,l,h in BO:
+            bd=s.b[nm];vis=t>=(0 if nm=='BATT' else a-.1);zb=s.bz(nm,t);bd['root'].matrix_world=Matrix.Translation((0,0,zb))@R2
+            for o in bd['root'].children_recursive:o.hide_render=not vis
+            rnd=random.Random(nm)
+            for c,m,bot,x in bd['parts']:
+                q=rnd.random();td=a+1.15+(b-a-1.35)*(.55*(x/10+.5)+.45*q);k=1-ramp(t,td-.8,td+.35);dz=(5+7*q)*k*(-1 if bot else 1);c.matrix_basis=Matrix.Translation((0,0,dz))@m
+                if nm=='BATT' and t<1.95:c.hide_render=True
+            on=ramp(t,b-.1,b+.25)*(1-ramp(t,e-.3,e+.15));w=max(ramp(t,T['wake'],T['wake']+.5)*(1-ramp(t,T['black']-.4,T['black']-.05)),.8*ramp(t,T['back']+.4,T['back']+1.4)*(1-ramp(t,T['frame']-.6,T['frame'])))
+            mm_,lv=s.pulse[nm+' top'];mm2,lv2=s.pulse[nm+' bottom'];mm_.default_value=mm2.default_value=max(0,t-b)*55;lv.default_value=lv2.default_value=.55*max(on,w)
+            s.edge[nm].hide_render=on<.02 or not vis
+            if on>.02:cur=(nm,on)
+        s.nd.hide_render=t<T['stack']-.1;s.nd.matrix_world=Matrix.Translation((0,0,(835-CEN[1])/10+.08+26*(1-ramp(t,T['stack'],T['frame']-.2))))@R2
+        # backplane swings in beside the stack
+        k=1-ramp(t,T['back'],T['stack']);kk=ramp(t,T['back']-.2,T['back']+.6);bk=s.b['BACK'];x=(556.0-CEN[0])/10;z=(799.6-CEN[1])/10
+        M=Matrix(((0,0,1,x-26*k),(1,0,0,0),(0,1,0,z+22*k),(0,0,0,1)));bk['root'].matrix_world=M
+        for o in bk['root'].children_recursive:o.hide_render=t<T['back']-.2
+        for q in(' top',' bottom'):s.pulse['BACK'+q][0].default_value=max(0,t-T['back'])*55;s.pulse['BACK'+q][1].default_value=.55*ramp(t,T['back']+.5,T['back']+1)*(1-ramp(t,T['frame']-.5,T['frame']))
+        # structure
+        for g_,items in s.grp.items():
+            for o,m,c in items:
+                rad=Vector((c.x,c.y,0));n=rad.normalized() if rad.length>.5 else Vector((1,0,0))
+                t0,dv={'base':(T['frame']-.6,up*-30),'rails':(T['frame'],rad*3.2),'plates':(T['frame']+1.0,up*34 if c.z>2 else (n*30)),'payload':(T['close']-1.3,up*38),'hinge':(T['close']-.2,n*22),'panels':(T['close']+.1,n*26),'dpanels':(T['close']+.9,n*30)}[g_]
+                j=(hash(o.name)%7)*.04 if g_ in('plates',) else 0
+                if g_=='panels':                      # panel and its cells move as one: use the face, not the part
+                    ax=0 if abs(c.x)>abs(c.y) else 1;n=Vector((math.copysign(1,c.x),0,0)) if ax==0 else Vector((0,math.copysign(1,c.y),0));dv=n*26;j=.12*(ax*2+(c[ax]>0))
+                if g_ in('dpanels','hinge'):
+                    ax=0 if abs(c.x)>abs(c.y) else 1;n=Vector((math.copysign(1,c.x),0,0)) if ax==0 else Vector((0,math.copysign(1,c.y),0));dv=n*28;j=.12*(ax*2+(c[ax]>0))
+                k=1-ramp(t,t0+j,t0+j+1.5);o.matrix_world=Matrix.Translation(dv*k)@m;o.hide_render=t<t0+j-.02
+        for o,cu,dl in s.wires:
+            a=T['wire']-.2+dl;v=ramp(t,a,a+1.3);cu.bevel_factor_end=v;o.hide_render=v<.002
+        # light rides with the subject
+        z=g.z;lg=1-ramp(t,1.7,2.6);bo=ramp(t,1.9,3.0)*(1-ramp(t,27.8,29.6));dim=1
+        for nm,a,b,e,*_ in BO:dim=min(dim,1-.58*ramp(t,b-.2,b+.4)*(1-ramp(t,e-.4,e+.3)))
+        rr=r;ff=Vector((f.x,f.y,0)).normalized()
+        s._light('sweep',Vector((1.4,lerp(-6.5,2.2,min(t/2.0,1)),z+1.6)),(-.1,lerp(-2.5,.8,min(t/2,1)),z),34*ramp(t,.1,.5)*lg,.6)
+        c=Vector((0,0,z));s._light('key',c-rr*8+ff*9+up*12,c,1500*bo*dim,7);s._light('rim',c+rr*9+ff*8+up*4,c,420*bo*dim,1.6)
+        s._light('fill',c-ff*13+up*7-rr*2,c,300*bo*dim,9)
+        big=ramp(t,27.8,29.6);dd=(g-p).length;kb=min(1.05,(dd/80)**1.4)*(1+1.1*ramp(t,28.2,29.2)*(1-ramp(t,30.6,32))+1.2*ramp(t,35.6,36.8)*(1-ramp(t,39,40.2)))
+        if big>0:
+            s._light('key',c-rr*42+ff*10+up*34,c,lerp(1500*bo*dim,82000*kb,big),16);s._light('rim',c+rr*40+ff*30+up*14,c,lerp(420*bo*dim,60000*kb,big),7);s._light('fill',c-ff*50+up*6+rr*12,c,lerp(300*bo,21000*kb,big),30)
+        fade=1-ramp(t,T['black']-.12,T['black'])
+        if t>T['black']-.12:
+            for o in s.L.values():o.data.energy*=fade
+        if LOOK['sky']:s.skyv.inputs[1].default_value=.75*fade;s.skyv.inputs[2].default_value=.25*fade
+        bpy.context.view_layer.update();return cur
+def gpu():
+    try:
+        p=bpy.context.preferences.addons['cycles'].preferences
+        for k in('OPTIX','CUDA'):
+            try:p.compute_device_type=k
+            except TypeError:continue
+            p.refresh_devices();g=[d for d in p.devices if d.type==k]
+            if g:
+                for d in p.devices:d.use=d.type==k
+                bpy.context.scene.cycles.device='GPU';print('GPU',k,g[0].name);return
+    except Exception as e:print('GPU setup skipped',e)
+    print('No RTX found, using CPU')
+if __name__=='__main__':
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    p=argparse.ArgumentParser();p.add_argument('--stills');p.add_argument('--range',nargs=2,type=float);p.add_argument('--fps',type=int,default=30);p.add_argument('--pct',type=int,default=50);p.add_argument('--samples',type=int,default=24);p.add_argument('--out',default='out');p.add_argument('--look');p.add_argument('--engine',default='cycles');a=p.parse_args()
+    F=Film();sc=F.sc;sc.render.engine='CYCLES' if a.engine=='cycles' else next(e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items if 'EEVEE' in e.identifier) if len(bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items) else 'BLENDER_EEVEE';gpu();cy=sc.cycles;cy.samples=a.samples;cy.use_denoising=True;cy.max_bounces=5;cy.sample_clamp_indirect=4;sc.render.use_persistent_data=True
+    sc.render.resolution_x,sc.render.resolution_y=1280,720;sc.render.resolution_percentage=a.pct;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';os.makedirs(a.out,exist_ok=True);J={}
+    jf=a.out+'/labels.json'
+    if os.path.exists(jf):J=json.load(open(jf))
+    jobs=[(t,f'{t:05.1f}') for t in map(float,a.stills.split(','))] if a.stills else [(a.range[0]+i/a.fps,f'{i:05d}') for i in range(round((a.range[1]-a.range[0])*a.fps))]
+    for t,n in jobs:
+        if a.range and os.path.exists(f'{a.out}/{n}.png'):continue
+        cur=F.pose(t)
+        if cur:
+            nm=cur[0];b=F.b[nm];M=b['root'].matrix_world;v=w2c(sc,F.cam,M@b['hero']);e=min(w2c(sc,F.cam,M@(b['hero']+Vector((x*b['half'],y*b['half'],0)))).x for x in(-1,1) for y in(-1,1));J[n]=[nm,v.x,1-v.y,e]
+        sc.render.filepath=os.path.abspath(f'{a.out}/{n}.png');bpy.ops.render.render(write_still=True);print('STILL',n,cur,flush=True)
+        json.dump(J,open(jf,'w'))

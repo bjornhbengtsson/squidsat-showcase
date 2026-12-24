@@ -33,23 +33,22 @@ class Ending:
         niti=mat('nitinol',(.95,.88,.78),.7,.28,.10);s.ant=[]
         for k in range(4):
             cu=bpy.data.curves.new('antenna','CURVE');cu.dimensions='3D';cu.bevel_depth=.015;cu.bevel_resolution=4;sp=cu.splines.new('POLY');sp.points.add(63);cu.materials.append(niti);o=bpy.data.objects.new('Antenna %d'%(k+1),cu);sc.collection.objects.link(o);o.parent=s.sat;s.ant.append(sp)
-        # downlink: ring wavefronts travelling from the antennas to the ground station
-        s.src=s.M@Vector((0,0,1.66));d=Vector((.80,.30,-.52)).normalized();c=Vector((0,0,ZC));oc=s.src-c;b=oc.dot(d);s.L=-b-math.sqrt(b*b-(oc.length_squared-RE*RE));s.d=d;s.gnd=s.src+d*s.L
-        s.rings=[]
-        for k in range(16):
-            cu=bpy.data.curves.new('wave','CURVE');cu.dimensions='3D';cu.bevel_resolution=2;sp=cu.splines.new('POLY');sp.points.add(127);sp.use_cyclic_u=True
-            for i,p in enumerate(sp.points):a=i/128*2*math.pi;p.co=(math.cos(a),math.sin(a),0,1)
-            m=bpy.data.materials.new('wave');m.use_nodes=True;t=m.node_tree;t.nodes.clear();e=t.nodes.new('ShaderNodeEmission');tr=t.nodes.new('ShaderNodeBsdfTransparent');mx=t.nodes.new('ShaderNodeMixShader');ou=t.nodes.new('ShaderNodeOutputMaterial');t.links.new(tr.outputs[0],mx.inputs[1]);t.links.new(e.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0]);cu.materials.append(m)
-            o=bpy.data.objects.new('wave',cu);sc.collection.objects.link(o);o.visible_shadow=False;s.rings.append((o,cu,e,mx))
-        s.glow=[]
-        n=(s.gnd-c).normalized();Q=n.to_track_quat('Z','Y').to_matrix().to_4x4()
-        for k in range(4):
-            cu=bpy.data.curves.new('ground','CURVE');cu.dimensions='3D';cu.bevel_depth=.045;sp=cu.splines.new('POLY');sp.points.add(95);sp.use_cyclic_u=True
-            for i,p in enumerate(sp.points):a=i/96*2*math.pi;p.co=(math.cos(a),math.sin(a),0,1)
-            m=mat('ground',(1,.62,.26),0,.5,0);cu.materials.append(m);o=bpy.data.objects.new('ground',cu);sc.collection.objects.link(o);s.glow.append((o,m,Matrix.Translation(s.gnd+n*.6)@Q))
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=24,ring_count=12);o=bpy.context.object;o.visible_shadow=False;s.dotm=mat('station',(1,.62,.24),0,.5,0);o.data.materials.append(s.dotm);o.matrix_world=Matrix.Translation(s.gnd+n*1.);s.dot=o
+        # downlink: a faint line from the antennas to the ground, with soft pulses along it. Both are camera-facing
+        # meshes rebuilt each frame, with colour and opacity stored per vertex so every edge fades out.
+        def soft(n):
+            m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;at=N('ShaderNodeVertexColor');at.layer_name='Col';e=N('ShaderNodeEmission');e.inputs[1].default_value=1.25;tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');ou=N('ShaderNodeOutputMaterial')
+            t.links.new(at.outputs['Color'],e.inputs[0]);t.links.new(at.outputs['Alpha'],mx.inputs[0]);t.links.new(tr.outputs[0],mx.inputs[1]);t.links.new(e.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0]);m.surface_render_method='BLENDED' if hasattr(m,'surface_render_method') else None;return m
+        def grid(n,a,b):
+            me=bpy.data.meshes.new(n);me.from_pydata([(0,0,0)]*(a*b),[],[(x*b+y,x*b+y+1,(x+1)*b+y+1,(x+1)*b+y) for x in range(a-1) for y in range(b-1)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');me.materials.append(soft(n));o=bpy.data.objects.new(n,me);o.visible_shadow=False;sc.collection.objects.link(o);return o
+        s.NA,s.NB=220,13;s.line=grid('Downlink',s.NA,s.NB);s.spot=grid('Ground station',25,25)
         cam=s.cam0=sc.camera;cd=cam.data.copy();cd.animation_data_clear();s.cam=bpy.data.objects.new('Ending cam',cd);sc.collection.objects.link(s.cam);cd.shift_x=cd.shift_y=0;cd.dof.use_dof=False
-        s.P0=cam.matrix_world.translation.copy();s.L0=cam.data.lens;s.F0=-(cam.matrix_world.to_3x3()@Vector((0,0,1)));s.U0=cam.matrix_world.to_3x3()@Vector((0,1,0))
+        cm=cam.matrix_world.copy();s.P0=cm.translation.copy();s.R0=cm.to_3x3();s.L0=cam.data.lens;s.F0=-(s.R0@Vector((0,0,1)))
+        s.src=s.sat.matrix_world@Vector((0,0,1.66));x,y=-.285,-.205                      # where the ground station sits in the closing frame (fractions of its width)
+        s.c1=s._end(1);ray=(s.c1.to_3x3()@Vector((x*36/s.L0,y*36/s.L0,-1))).normalized();c=Vector((0,0,ZC));oc=s.c1.translation-c;b=oc.dot(ray)
+        s.gnd=s.c1.translation+ray*(-b-math.sqrt(b*b-(oc.length_squared-RE*RE)));s.d=(s.gnd-s.src).normalized();s.L=(s.gnd-s.src).length
+    def _end(s,u):          # closing camera: the deploy shot's last frame, easing back a little so SquidSat stays whole
+        mid=s.sat.matrix_world@Vector((0,0,-.3));r=s.R0@Vector((1,0,0));back=s.P0-s.F0*2.2*u+r*.9*u
+        R=s.R0.copy();return Matrix.Translation(back)@R.to_4x4()
     def _hermite(s,ks,x):
         t=[k[0] for k in ks];v=[Vector(k[1]) for k in ks]
         if x<=t[0]:return v[0]
@@ -66,26 +65,25 @@ class Ending:
             x=(t-T['uncurl']-.10*k)/1.5;u=0 if x<=0 else 1-math.exp(-4.2*x)*math.cos(9.5*x);kap=4.6*(1-u);a0=k*math.pi/2;q=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));p=q.copy();n=len(sp.points);ds=QUARTER/(n-1)
             for i in range(n):
                 sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
-        top=s.M@Vector((0,0,1.55));mid=s.M@Vector((0,0,.4));V=lambda *a:Vector(a);R=s.M.to_3x3();side=R@V(1,0,0);fr=R@V(0,1,0);up=R@V(0,0,1)
-        c2=top+V(-6.4,-3.2,2.4);b=s.d
-        c3=s.src-b*7.4+V(0,0,1)*1.75+b.cross(V(0,0,1)).normalized()*-1.55
-        pos=s._hermite([(62.6,s.P0),(64.6,c2),(66.8,c3),(72.6,c3-b*1.8)],t)
-        tg0=s.P0+s.F0*(s.P0-mid).length;tgt=s._hermite([(62.6,tg0),(64.6,s.M@Vector((0,0,.55))),(66.8,s.src+b*9+V(0,0,-.35)),(72.6,s.src+b*9+V(0,0,-.35))],t)
-        f=(tgt-pos).normalized();u=s.U0.lerp(V(0,0,1),ramp(t,62.6,65.5));r=f.cross(u).normalized();u=r.cross(f);s.cam.matrix_world=Matrix.Translation(pos)@Matrix((r,u,-f)).transposed().to_4x4();s.cam.data.lens=s._hermite([(62.6,(s.L0,0,0)),(64.6,(34,0,0)),(66.8,(31,0,0))],t)[0]
-        # wavefronts, spaced evenly in log distance so they nest cleanly on screen
-        Q=s.d.to_track_quat('Z','Y').to_matrix().to_4x4();on=t-T['tx'];LG=math.log(s.L/.5);PER=T['ground']-T['tx']
-        for k,(o,cu,e,mx) in enumerate(s.rings):
-            x=(on-k*.27)
-            if x<=0:o.hide_render=True;continue
-            w=(x/PER)%(16*.27/PER) if 16*.27>PER else x/PER
-            if w>=1:o.hide_render=True;continue
-            o.hide_render=False;z=.5*math.exp(LG*w);rad=.34*z**.80;o.matrix_world=Matrix.Translation(s.src+s.d*z)@Q@Matrix.Scale(rad,4);cu.bevel_depth=.0085
-            C=[(1,.62,.22),(1,.34,.10),(.85,.10,.32),(.42,.08,.95),(.30,.14,1)];y=w*4;i=min(int(y),3);c=[C[i][j]*(1-(y-i))+C[i+1][j]*(y-i) for j in range(3)];e.inputs[0].default_value=(*c,1);e.inputs[1].default_value=1.5;mx.inputs[0].default_value=min(1,w*9)*(1-.35*w)
-        g=t-T['ground'];s.dot.hide_render=g<0
-        if g>=0:s.dotm.node_tree.nodes[0].inputs;p=next(q for q in s.dotm.node_tree.nodes if q.type=='BSDF_PRINCIPLED');p.inputs['Emission Strength'].default_value=2.6*(.6+.4*math.exp(-(g%.52)*5));W=s.dot.matrix_world.translation.copy();s.dot.matrix_world=Matrix.Translation(W)@Matrix.Scale(2.3*ramp(g,0,.25)+.01,4)
-        for k,(o,m,M) in enumerate(s.glow):
-            x=g-k*.52;x=(x%2.08)/2.08 if x>0 else -1;o.hide_render=x<0
-            if x>=0:o.matrix_world=M@Matrix.Scale(4+46*x,4);next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED').inputs['Emission Strength'].default_value=2.2*(1-x)**1.2
+        if not early:s.cam.matrix_world=s._end(ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
+        s.line.hide_render=s.spot.hide_render=t<T['tx']-.6
+        if t<T['tx']-.6:return
+        cam=s.cam.matrix_world.translation;D0=(s.src-cam).length;cs=(s.d.dot((s.src-cam).normalized()));K=s.L/(D0+cs*s.L);N=(s.src-cam).cross(s.d).normalized()
+        f=np.linspace(0,1,s.NA);z=np.clip(f*K*D0/np.maximum(1-f*K*cs,1e-6),0,s.L);z[-1]=s.L
+        P=np.array(s.src)+z[:,None]*np.array(s.d);dep=np.linalg.norm(P-np.array(cam),axis=1);near=np.minimum(dep,D0+2*f);P=np.array(cam)+(P-np.array(cam))*(near/dep)[:,None];dep=near      # same place on screen, but drawn in front of the atmosphere
+        y=np.linspace(-1,1,s.NB)
+        W=dep*.0052;V=P[:,None]+(y[None,:]*W[:,None])[...,None]*np.array(N)
+        base=.24*ramp(t,T['tx']-.6,T['tx']+.4)*(1-ramp(t,T['fade']-.8,T['fade']+.2))*np.minimum(1,f*14);amp=np.zeros_like(f)
+        for t0,dr in((T['tx'],1),(T['tx']+1.25,1),(T['tx']+2.5,1),(T['ack']+.2,-1)):       # three Vitals beacons down, one acknowledgement up
+            h=(t-t0)/1.9
+            if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((f-q)*dr>0,.018,.10);amp+=.95*np.exp(-((f-q)/w)**2)*min(1,max(0,h*8))
+        core=np.exp(-(y/.20)**2);halo=np.exp(-(y/.55)**2)*np.clip(1-abs(y),0,1);A=np.clip(base[:,None]*core+amp[:,None]*(.85*core+.32*halo),0,1)
+        C=np.array([(1,.72,.36),(1,.50,.24),(.96,.30,.24),(.86,.20,.42)]);g=f*3;i=np.minimum(g.astype(int),2);col=C[i]*(1-(g-i))[:,None]+C[i+1]*(g-i)[:,None];hot=np.clip(amp,0,1)[:,None]*.55;col=col*(1-hot)+np.array([1,.93,.84])*hot
+        def put(o,V,col,A):
+            me=o.data;me.vertices.foreach_set('co',V.reshape(-1));me.color_attributes['Col'].data.foreach_set('color',np.concatenate([col,A[...,None]],-1).astype(np.float32).reshape(-1));me.update()
+        put(s.line,V,np.repeat(col[:,None],s.NB,1),A)
+        hit=sum(math.exp(-(t-t0-1.9)*2.2)*min(1,(t-t0-1.9)*10) for t0 in(T['tx'],T['tx']+1.25,T['tx']+2.5) if t>t0+1.9);R3=np.array(s.cam.matrix_world.to_3x3());g=np.linspace(-1,1,25);X,Y=np.meshgrid(g,g,indexing='ij');r2=X*X+Y*Y;size=dep[-1]*.034;c=P[-1]
+        put(s.spot,c+size*(X[...,None]*R3[:,0]+Y[...,None]*R3[:,1]),np.broadcast_to(np.array([1,.50,.16]),(25,25,3)),np.clip((.85*np.exp(-r2/.012)+.30*np.exp(-r2/.12))*np.clip(1-r2,0,1)*(.0+min(1,hit)),0,1))
         bpy.context.view_layer.update()
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--stills');p.add_argument('--pct',type=int,default=50);p.add_argument('--samples',type=int,default=24);p.add_argument('--out',default='out');a=p.parse_args()

@@ -7,7 +7,7 @@ Audio starts once the picture is locked. Nothing here is in the film yet.
 For mood only. This is commercial music, so it can't be used in the film or added to this repo. The score will be original.
 
 The YouTube links are track numbers in one playlist. The titles below come from matching those numbers to the 38-track
-*Project Hail Mary* score by Daniel Pemberton. They have not been checked against the videos.
+*Project Hail Mary* score by Daniel Pemberton. Only the one marked confirmed has been checked against its video.
 
 | Use | Playlist no. | Probable title | Link |
 |---|---|---|---|
@@ -16,7 +16,7 @@ The YouTube links are track numbers in one playlist. The titles below come from 
 | Assembly and science | 18 | Clock Numbers | https://www.youtube.com/watch?v=eSw1KTtEUFU |
 | Assembly and science | 19 | Learning To Communicate | https://www.youtube.com/watch?v=MwUuS1TuYmU |
 | Assembly and science | 20 | Finding Rocky Voice | https://www.youtube.com/watch?v=3A97rv-b69w |
-| Favourite overall | none | not identified | https://youtu.be/Mgok3J01wJk |
+| Favourite overall | none | Tau Amoeba (confirmed) | https://youtu.be/Mgok3J01wJk |
 | Favourite overall | 34 | Amaze Amaze Amaze (Fist My Bump) | https://www.youtube.com/watch?v=SZ-HS04eC6c |
 
 ## Shape already agreed

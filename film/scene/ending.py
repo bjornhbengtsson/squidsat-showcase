@@ -12,7 +12,12 @@ def ramp(t,a,b):return ease((t-a)/(b-a))
 T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=68.0,ack=69.6,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
-RE,ZC=6371,-6791
+RE,ZC=6371,-6791                   # Earth, 1 unit = 1 km here: SquidSat is 421 km up
+# Downlink geometry. Four quarter-wave arms fed 90 degrees apart (a turnstile) radiate almost everywhere, so there is no beam:
+# the cone is the part of that sphere that reaches ground which can see SquidSat at least MASK degrees above its horizon.
+#   half-angle at the satellite  eta = asin(cos(MASK) RE/(RE+h)) = 67.5 deg;  footprint radius = RE (90-MASK-eta) = 1390 km
+MASK=10
+RINGS=((MASK,40),(38,14))          # traces: (elevation at which they reach the ground, how many)
 class Ending:
     def __init__(s):
         bpy.ops.wm.open_mainfile(filepath=HERE+'/satellite.blend');sc=s.sc=bpy.context.scene;sc.frame_set(582);bpy.context.view_layer.update()
@@ -33,19 +38,26 @@ class Ending:
         niti=mat('nitinol',(.95,.88,.78),.7,.28,.10);s.ant=[]
         for k in range(4):
             cu=bpy.data.curves.new('antenna','CURVE');cu.dimensions='3D';cu.bevel_depth=.015;cu.bevel_resolution=4;sp=cu.splines.new('POLY');sp.points.add(63);cu.materials.append(niti);o=bpy.data.objects.new('Antenna %d'%(k+1),cu);sc.collection.objects.link(o);o.parent=s.sat;s.ant.append(sp)
-        # downlink: a faint line from the antennas to the ground, with soft pulses along it. Both are camera-facing
+        # downlink: faint traces filling the coverage cone, soft pulses leaving as one spherical front. Camera-facing
         # meshes rebuilt each frame, with colour and opacity stored per vertex so every edge fades out.
         def soft(n):
             m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;at=N('ShaderNodeVertexColor');at.layer_name='Col';e=N('ShaderNodeEmission');e.inputs[1].default_value=1.25;tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');ou=N('ShaderNodeOutputMaterial')
             t.links.new(at.outputs['Color'],e.inputs[0]);t.links.new(at.outputs['Alpha'],mx.inputs[0]);t.links.new(tr.outputs[0],mx.inputs[1]);t.links.new(e.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0]);m.surface_render_method='BLENDED' if hasattr(m,'surface_render_method') else None;return m
-        def grid(n,a,b):
-            me=bpy.data.meshes.new(n);me.from_pydata([(0,0,0)]*(a*b),[],[(x*b+y,x*b+y+1,(x+1)*b+y+1,(x+1)*b+y) for x in range(a-1) for y in range(b-1)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');me.materials.append(soft(n));o=bpy.data.objects.new(n,me);o.visible_shadow=False;sc.collection.objects.link(o);return o
-        s.NA,s.NB=220,13;s.line=grid('Downlink',s.NA,s.NB);s.spot=grid('Ground station',25,25)
+        def grid(n,a,b,k=1):
+            me=bpy.data.meshes.new(n);me.from_pydata([(0,0,0)]*(a*b*k),[],[tuple(q+l*a*b for q in(x*b+y,x*b+y+1,(x+1)*b+y+1,(x+1)*b+y)) for l in range(k) for x in range(a-1) for y in range(b-1)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');me.materials.append(soft(n));o=bpy.data.objects.new(n,me);o.visible_shadow=False;sc.collection.objects.link(o);return o
+        s.NT,s.NA,s.NB=1+sum(n for _,n in RINGS),170,9;s.line=grid('Downlink',s.NA,s.NB,s.NT);sc.cycles.transparent_max_bounces=64;s.spot=grid('Ground station',25,25)
         cam=s.cam0=sc.camera;cd=cam.data.copy();cd.animation_data_clear();s.cam=bpy.data.objects.new('Ending cam',cd);sc.collection.objects.link(s.cam);cd.shift_x=cd.shift_y=0;cd.dof.use_dof=False
         cm=cam.matrix_world.copy();s.P0=cm.translation.copy();s.R0=cm.to_3x3();s.L0=cam.data.lens;s.F0=-(s.R0@Vector((0,0,1)))
         s.src=s.sat.matrix_world@Vector((0,0,1.66));x,y=-.285,-.205                      # where the ground station sits in the closing frame (fractions of its width)
         s.c1=s._end(1);ray=(s.c1.to_3x3()@Vector((x*36/s.L0,y*36/s.L0,-1))).normalized();c=Vector((0,0,ZC));oc=s.c1.translation-c;b=oc.dot(ray)
-        s.gnd=s.c1.translation+ray*(-b-math.sqrt(b*b-(oc.length_squared-RE*RE)));s.d=(s.gnd-s.src).normalized();s.L=(s.gnd-s.src).length
+        s.gnd=s.c1.translation+ray*(-b-math.sqrt(b*b-(oc.length_squared-RE*RE)));
+        o=np.array(s.src);C=np.array([0,0,ZC],float);up=o-C;H=np.linalg.norm(up);up/=H;a=np.cross(up,[0,1,0]);a/=np.linalg.norm(a);bb=np.cross(up,a);G=[np.array(s.gnd)]
+        for k,(el,n) in enumerate(RINGS):
+            e=math.radians(el);lam=math.pi/2-e-math.asin(math.cos(e)*RE/H)
+            for p in(np.arange(n)+.5*k)/n*2*math.pi:G.append(C+RE*(math.cos(lam)*up+math.sin(lam)*(math.cos(p)*a+math.sin(p)*bb)))
+        G=np.array(G)-o;s.R=np.linalg.norm(G,axis=1);s.D=G/s.R[:,None]                 # trace 0 goes to the ground station
+        ax=np.array(s.M.to_3x3()@Vector((0,0,1)));ax/=np.linalg.norm(ax);s.gain=np.sqrt((1+(s.D@ax)**2)/2)      # field of an ideal turnstile about SquidSat's long axis
+        s.gain[7]=0                                                                    # this one passes in front of a solar panel and reads as a scratch
     def _end(s,u):          # closing camera: the deploy shot's last frame, easing back a little so SquidSat stays whole
         mid=s.sat.matrix_world@Vector((0,0,-.3));r=s.R0@Vector((1,0,0));back=s.P0-s.F0*2.2*u+r*.9*u
         R=s.R0.copy();return Matrix.Translation(back)@R.to_4x4()
@@ -68,21 +80,24 @@ class Ending:
         if not early:s.cam.matrix_world=s._end(ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
         s.line.hide_render=s.spot.hide_render=t<T['tx']-.6
         if t<T['tx']-.6:return
-        cam=s.cam.matrix_world.translation;D0=(s.src-cam).length;cs=(s.d.dot((s.src-cam).normalized()));K=s.L/(D0+cs*s.L);N=(s.src-cam).cross(s.d).normalized()
-        f=np.linspace(0,1,s.NA);z=np.clip(f*K*D0/np.maximum(1-f*K*cs,1e-6),0,s.L);z[-1]=s.L
-        P=np.array(s.src)+z[:,None]*np.array(s.d);dep=np.linalg.norm(P-np.array(cam),axis=1);near=np.minimum(dep,D0+2*f);P=np.array(cam)+(P-np.array(cam))*(near/dep)[:,None];dep=near      # same place on screen, but drawn in front of the atmosphere
-        y=np.linspace(-1,1,s.NB)
-        W=dep*.0052;V=P[:,None]+(y[None,:]*W[:,None])[...,None]*np.array(N)
-        base=.24*ramp(t,T['tx']-.6,T['tx']+.4)*(1-ramp(t,T['fade']-.8,T['fade']+.2))*np.minimum(1,f*14);amp=np.zeros_like(f)
-        for t0,dr in((T['tx'],1),(T['tx']+1.25,1),(T['tx']+2.5,1),(T['ack']+.2,-1)):       # three Vitals beacons down, one acknowledgement up
+        cam=np.array(s.cam.matrix_world.translation);R3=np.array(s.cam.matrix_world.to_3x3());o=np.array(s.src);D0=np.linalg.norm(o-cam)
+        # g = r/(r+D0) runs evenly on screen. It depends only on range r, so a pulse at one g is a sphere centred on the antennas
+        ge=s.R/(s.R+D0);f=np.linspace(0,1,s.NA);g=f[None]*ge[:,None];z=D0*g/(1-g);P=o+z[...,None]*s.D[:,None]
+        v=P-cam;dep=np.maximum(np.linalg.norm(v,axis=2),1e-3);fwd=-(v@R3[:,2]);near=np.minimum(dep,60+2*g);P=cam+v*(near/dep)[...,None];N=np.cross(v,s.D[:,None]);N/=np.maximum(np.linalg.norm(N,axis=2),1e-6)[...,None]
+        u=v/dep[...,None];oc=cam-np.array([0,0,ZC]);b_=u@oc;over=np.clip((RE*RE-(oc@oc-b_*b_))/(RE*60),0,1)*(b_<0)      # 1 where the trace is seen against the ground: needs more colour there to show on cloud
+        main=np.zeros(s.NT);main[0]=1;vis=np.clip((fwd-1.5)/5,0,1);vis=vis*vis*(3-2*vis)*np.clip((g-.012)/.10,0,1)           # fades near the lens and at the feed point
+        y=np.linspace(-1,1,s.NB);W=near*(.0028+.0018*main)[:,None]*(1+.35*over);V=P[:,:,None]+(y[None,None]*W[...,None])[...,None]*N[:,:,None]
+        out=1-ramp(t,T['fade']-.8,T['fade']+.2);base=(.055+.07*main)[:,None]*ramp(t,T['tx']-.6,T['tx']+.4)*out*np.ones_like(g);amp=np.zeros_like(g)
+        for t0,dr in((T['tx'],1),(T['tx']+1.25,1),(T['tx']+2.5,1),(T['ack']+.2,-1)):       # three Vitals beacons down the whole cone, one acknowledgement up a single line (the ground Yagi is narrow)
             h=(t-t0)/1.9
-            if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((f-q)*dr>0,.018,.10);amp+=.95*np.exp(-((f-q)/w)**2)*min(1,max(0,h*8))
-        core=np.exp(-(y/.20)**2);halo=np.exp(-(y/.55)**2)*np.clip(1-abs(y),0,1);A=np.clip(base[:,None]*core+amp[:,None]*(.85*core+.32*halo),0,1)
-        C=np.array([(1,.72,.36),(1,.50,.24),(.96,.30,.24),(.86,.20,.42)]);g=f*3;i=np.minimum(g.astype(int),2);col=C[i]*(1-(g-i))[:,None]+C[i+1]*(g-i)[:,None];hot=np.clip(amp,0,1)[:,None]*.55;col=col*(1-hot)+np.array([1,.93,.84])*hot
+            if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((g-q)*dr>0,.016,.075);amp+=(.95*main+(.85*(1-main) if dr>0 else 0))[:,None]*np.exp(-((g-q)/w)**2)*min(1,max(0,h*8))
+        k=s.gain[:,None]*vis;base*=k;amp*=k;base*=1+3.2*over
+        core=np.exp(-(y/.24)**2);halo=np.exp(-(y/.55)**2)*np.clip(1-abs(y),0,1);A=np.clip(base[...,None]*core+amp[...,None]*(.85*core+.32*halo),0,1)
+        C=np.array([(1,.72,.36),(1,.50,.24),(.96,.30,.24),(.86,.20,.42)]);x=g*3;i=np.minimum(x.astype(int),2);x=(x-i)[...,None];col=C[i]*(1-x)+C[i+1]*x;ov=over[...,None];col=col*(1-ov)+np.array([.90,.10,.26])*ov;hot=np.clip(amp,0,1)[...,None]*(.55-.45*ov);col=col*(1-hot)+np.array([1,.93,.84])*hot
         def put(o,V,col,A):
-            me=o.data;me.vertices.foreach_set('co',V.reshape(-1));me.color_attributes['Col'].data.foreach_set('color',np.concatenate([col,A[...,None]],-1).astype(np.float32).reshape(-1));me.update()
-        put(s.line,V,np.repeat(col[:,None],s.NB,1),A)
-        hit=sum(math.exp(-(t-t0-1.9)*2.2)*min(1,(t-t0-1.9)*10) for t0 in(T['tx'],T['tx']+1.25,T['tx']+2.5) if t>t0+1.9);R3=np.array(s.cam.matrix_world.to_3x3());g=np.linspace(-1,1,25);X,Y=np.meshgrid(g,g,indexing='ij');r2=X*X+Y*Y;size=dep[-1]*.034;c=P[-1]
+            me=o.data;me.vertices.foreach_set('co',V.astype(np.float32).reshape(-1));me.color_attributes['Col'].data.foreach_set('color',np.concatenate([col,A[...,None]],-1).astype(np.float32).reshape(-1));me.update()
+        put(s.line,V,np.repeat(col[:,:,None],s.NB,2),A)
+        hit=sum(math.exp(-(t-t0-1.9)*2.2)*min(1,(t-t0-1.9)*10) for t0 in(T['tx'],T['tx']+1.25,T['tx']+2.5) if t>t0+1.9);g=np.linspace(-1,1,25);X,Y=np.meshgrid(g,g,indexing='ij');r2=X*X+Y*Y;size=near[0,-1]*.034;c=P[0,-1]
         put(s.spot,c+size*(X[...,None]*R3[:,0]+Y[...,None]*R3[:,1]),np.broadcast_to(np.array([1,.50,.16]),(25,25,3)),np.clip((.85*np.exp(-r2/.012)+.30*np.exp(-r2/.12))*np.clip(1-r2,0,1)*(.0+min(1,hit)),0,1))
         bpy.context.view_layer.update()
 if __name__=='__main__':

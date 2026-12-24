@@ -11,7 +11,7 @@ TXT={'BATT':('BATTERY','2S3P Li-ion Battery Board',['Overcharge and overcurrent 
 'LUM':('LUMINOSITY','Power Beaming Payload',['A reconfigurable metasurface steers RF','power from transmitter to receiver'],['Tuned 23.4 to 23.9 GHz   5 degree tilt','Measures transmit to receive efficiency']),
 'PEEC':('PEEC','Power Electronics Payload',['Watches how space radiation degrades','SiC and GaN power switches'],['Leakage current monitor','Magnetic core B-H and loss test']),
 'NDANT':('NDANT','Non-Deployable Antenna',['A miniature patch antenna near 433 MHz',''],['8.4 x 8.4 cm   2.9 MHz bandwidth','Realized gain -11.85 dB']),
-'NEXT':('NEXTAGE','Flight Computer',['Runs parallel computing benchmarks','to earn flight heritage'],['Microchip RT PolarFire FPGA','Configuration immune to upsets'])}
+'NEXT':('NEXTAGE','Flight Computer',['Runs parallel computing benchmarks',''],['Microchip RT PolarFire FPGA','Configuration immune to upsets'])}
 def draw(img,nm,cx,cy,ex,dim=True,ty=None):
     H,W=img.shape[:2];k0=W/1280;g=np.linspace(0,1,W);m=1-.86*np.clip(1-g/.64,0,1)**.5;img=(img*m[None,:,None]).astype(np.uint8) if dim else img
     b=cv2.cvtColor(img,cv2.COLOR_BGR2BGRA).copy();s=cairo.ImageSurface.create_for_data(memoryview(b).cast('B'),cairo.FORMAT_RGB24,W,H);k=cairo.Context(s);k.scale(k0,k0);y=cy*720;x0=72

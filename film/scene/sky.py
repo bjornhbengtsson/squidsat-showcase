@@ -19,13 +19,13 @@ warp=(fbm(D*3+5)-.5)*.35;d=D@n+warp*.5;c=np.clip(D@core,0,1)
 band=np.exp(-(d/(.13+.09*c**3))**2);rid=1-np.abs(2*fbm(D*9+31+.6*warp[...,None],8)-1);dust=np.clip(np.clip((fbm(D*6+31,8)-.47)*6,0,1)+np.clip((rid-.80)*4,0,.7),0,1)*np.exp(-((d-.012)/.085)**2);cl=np.clip(fbm(D*14+3,8)*2.0-.5,0,1.4)
 lum=band*(.22+.95*c**4)*cl*(1-.88*dust);warm=np.clip(c**2*1.1*np.exp(-(d/.11)**2)+.15,0,1)[...,None]
 col=(1-warm)*np.array([.46,.46,.78])+warm*np.array([1.,.66,.42]);img=lum[...,None]*col+(band*dust*.05)[...,None]*np.array([.55,.24,.30])
-img+=np.clip(fbm(D*2+60)-.42,0,1)[...,None]*np.array([.05,.035,.12])+np.array([.004,.004,.010])
-big=cv2.resize((img*.27).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC);big=np.clip(big,0,4)
-N=520000;v=rng.normal(size=(N,3));v/=np.linalg.norm(v,axis=1)[:,None];dd=np.abs(v@n);keep=rng.random(N)<.30+.70*np.exp(-(dd/.22)**2);v=v[keep]
-m=rng.pareto(1.5,len(v))*.020+.014;m=np.minimum(m,1.6);hue=rng.random(len(v));C=np.where(hue[:,None]<.45,[.66,.76,1.],np.where(hue[:,None]<.8,[1,1,1],[1,.80,.60]))
+img+=np.clip(fbm(D*2+60)-.42,0,1)[...,None]*np.array([.05,.035,.12])+np.array([.0010,.0010,.0022])*8
+big=cv2.resize((img*.045).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC);big=np.clip(big,0,4)
+N=330000;v=rng.normal(size=(N,3));v/=np.linalg.norm(v,axis=1)[:,None];dd=np.abs(v@n);keep=rng.random(N)<.30+.70*np.exp(-(dd/.22)**2);v=v[keep]
+m=rng.pareto(1.5,len(v))*.0075+.0045;m=np.minimum(m,.55);hue=rng.random(len(v));C=np.where(hue[:,None]<.45,[.66,.76,1.],np.where(hue[:,None]<.8,[1,1,1],[1,.80,.60]))
 lo=np.arctan2(v[:,1],v[:,0]);la=np.arcsin(v[:,2]);x=((lo+np.pi)/(2*np.pi)*W).astype(int)%W;y=((np.pi/2-la)/np.pi*H).astype(int).clip(3,H-4);st=1/np.maximum(np.cos(la),.12)
 for i in range(len(v)):
-    r=.45+1.25*min(m[i],1)**.7;R=int(np.ceil(r*2));Rx=int(np.ceil(R*st[i]));xs=np.arange(-Rx,Rx+1);ys=np.arange(-R,R+1);g=np.exp(-((xs/st[i])**2+ys[:,None]**2)/(r*r))*min(m[i]*1.5,1.6)
+    r=.42+.95*min(m[i],1)**.7;R=int(np.ceil(r*2));Rx=int(np.ceil(R*st[i]));xs=np.arange(-Rx,Rx+1);ys=np.arange(-R,R+1);g=np.exp(-((xs/st[i])**2+ys[:,None]**2)/(r*r))*min(m[i]*1.5,1.6)
     yy=(y[i]+ys).clip(0,H-1);big[np.ix_(yy,(x[i]+xs)%W)]+=g[...,None]*C[i]
 big=np.clip(big,0,1);s=np.where(big<=.0031308,big*12.92,1.055*big**(1/2.4)-.055);s=s[:,::-1]  # MIRROR: Blender's equirect longitude runs the other way
 cv2.imwrite('sky.png',(s[...,::-1]*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,3])

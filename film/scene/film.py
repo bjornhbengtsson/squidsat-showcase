@@ -140,16 +140,10 @@ class Film:
         R=[(6,[(-1.76,4.41,z(832)),(-2.9,4.6,z(838)),(-4.05,4.45,z(858)),(-4.15,4.45,z(960)),(-3.9,4.4,z(1040)),(-.25,3.83,z(1063))]),   # CONN -> DANT
            (5,[(1.52,4.40,z(832)),(2.9,4.6,z(838)),(4.05,4.45,z(858)),(4.15,4.4,z(930)),(3.6,3.9,z(953)),(2.4,3.0,z(966))]),               # CONN -> Lumo
            (5,[(1.52,-4.39,z(832)),(2.9,-4.6,z(838)),(4.05,-4.4,z(856)),(4.1,-3.6,z(872)),(3.7,-2.5,z(884))]),                             # CONN -> Nextage
-           (5,[(-1.75,-4.39,z(832)),(-2.9,-4.6,z(838)),(-4.05,-4.4,z(856)),(-4.1,-3.4,z(876)),(-3.6,-1.2,z(890))]),                        # CONN -> PEEC
-           (4,[(4.13,.08,z(832)),(4.75,.3,z(834)),(4.75,.7,z(837)),(4.1,1.1,z(838.5))]),                                                  # CONN -> NDANT
+           (5,[(-1.75,-4.39,z(832)),(-2.9,-4.6,z(838)),(-4.05,-4.4,z(856)),(-4.25,-1.0,z(870)),(-4.2,1.8,z(878)),(-3.6,3.2,z(890))]),       # CONN -> PEEC (no CAD yet)
+           (4,[(4.13,.08,z(832)),(4.75,.3,z(838)),(4.45,.9,z(858)),(4.1,1.5,z(872)),(3.7,1.72,z(886))]),                                      # CONN -> NDANT, upright in the middle unit
            (3,[(2.09,4.24,z(816)),(3.4,4.7,z(806)),(4.45,4.45,z(780)),(3.9,4.75,z(760))]),(3,[(-.15,4.24,z(816)),(-3.0,4.7,z(808)),(-4.45,4.45,z(780)),(-4.75,3.9,z(760))]),   # solar panels -> EPS
            (2,[(.85,-4.24,z(814)),(3.4,-4.7,z(804)),(4.45,-4.5,z(780)),(4.4,-4.4,z(760))]),(2,[(.16,-4.24,z(814)),(-3.4,-4.7,z(804)),(-4.45,-4.5,z(780)),(-4.4,-4.4,z(760))])] # foot switches -> EPS
-        # NDANT patch radio board: no layout exists yet, so a bare board in its slot
-        import pickle
-        P=pickle.load(open(HERE+'/bd/OBC2/board.pkl','rb'))['outline'];n=len(P);V=[(x*.1,y*.1,q) for q in(-.08,.08) for x,y in P];me=bpy.data.meshes.new('NDANT');me.from_pydata(V,[],[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)])
-        me.materials.append(s._mat('ndant',LOOK['mask'],0,.42));me.materials.append(s._mat('ndant edge',(.32,.28,.14)))
-        for q in me.polygons[2:]:q.material_index=1
-        s.nd=bpy.data.objects.new('NDANT',me);s.sc.collection.objects.link(s.nd)
         s.wires=[]
         for ri,(nw,r) in enumerate(R):
             for j in range(nw):
@@ -193,7 +187,6 @@ class Film:
             mm_,lv=s.pulse[nm+' top'];mm2,lv2=s.pulse[nm+' bottom'];mm_.default_value=mm2.default_value=max(0,t-b)*55;lv.default_value=lv2.default_value=.55*max(on,w)
             s.edge[nm].hide_render=on<.02 or not vis
             if on>.02:cur=(nm,on)
-        s.nd.hide_render=t<T['stack']-.1;s.nd.matrix_world=Matrix.Translation((0,0,(835-CEN[1])/10+.08+26*(1-ramp(t,T['stack'],T['frame']-.2))))@R2
         # backplane swings in beside the stack
         k=1-ramp(t,T['back'],T['stack']);kk=ramp(t,T['back']-.2,T['back']+.6);bk=s.b['BACK'];x=(556.0-CEN[0])/10;z=(799.6-CEN[1])/10
         M=Matrix(((0,0,1,x-26*k),(1,0,0,0),(0,1,0,z+22*k),(0,0,0,1)));bk['root'].matrix_world=M

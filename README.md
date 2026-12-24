@@ -59,5 +59,5 @@ Titles are drawn afterwards by `titles.py`.
 textures and parts) and `step_export.py` (PcbDoc to STEP).
 
 The light on the traces shows where nets run. It is not a circuit simulation.
-Wire paths are inferred, because the CAD has no harness. NDANT is shown as a
-blank board, because its layout does not exist yet.
+Wire paths are inferred, because the CAD has no harness. NDANT is shown as
+a plain board, because its layout does not exist yet.

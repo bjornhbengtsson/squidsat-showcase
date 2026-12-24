@@ -9,7 +9,7 @@ import board_scene as B
 from bisect import bisect_right
 def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
-T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=68.0,ack=69.6,fade=71.6,end=72.6)
+T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
 RE,ZC=6371,-6791                   # Earth, 1 unit = 1 km here: SquidSat is 421 km up
@@ -17,7 +17,7 @@ RE,ZC=6371,-6791                   # Earth, 1 unit = 1 km here: SquidSat is 421 
 # the cone is the part of that sphere that reaches ground which can see SquidSat at least MASK degrees above its horizon.
 #   half-angle at the satellite  eta = asin(cos(MASK) RE/(RE+h)) = 67.5 deg;  footprint radius = RE (90-MASK-eta) = 1390 km
 MASK=10
-RINGS=((MASK,40),(38,14))          # traces: (elevation at which they reach the ground, how many)
+RINGS=((MASK,18),(36,7))          # traces: (elevation at which they reach the ground, how many)
 class Ending:
     def __init__(s):
         bpy.ops.wm.open_mainfile(filepath=HERE+'/satellite.blend');sc=s.sc=bpy.context.scene;sc.frame_set(582);bpy.context.view_layer.update()
@@ -55,12 +55,45 @@ class Ending:
         for k,(el,n) in enumerate(RINGS):
             e=math.radians(el);lam=math.pi/2-e-math.asin(math.cos(e)*RE/H)
             for p in(np.arange(n)+.5*k)/n*2*math.pi:G.append(C+RE*(math.cos(lam)*up+math.sin(lam)*(math.cos(p)*a+math.sin(p)*bb)))
-        G=np.array(G)-o;s.R=np.linalg.norm(G,axis=1);s.D=G/s.R[:,None]                 # trace 0 goes to the ground station
+        G=np.array(G)-o;s.R=np.linalg.norm(G,axis=1);s.D=G/s.R[:,None];s.O=np.repeat(o[None],len(G),0)                 # trace 0 goes to the ground station
         ax=np.array(s.M.to_3x3()@Vector((0,0,1)));ax/=np.linalg.norm(ax);s.gain=np.sqrt((1+(s.D@ax)**2)/2)      # field of an ideal turnstile about SquidSat's long axis
-        s.gain[7]=0                                                                    # this one passes in front of a solar panel and reads as a scratch
+        s._clear()
     def _end(s,u):          # closing camera: the deploy shot's last frame, easing back a little so SquidSat stays whole
         mid=s.sat.matrix_world@Vector((0,0,-.3));r=s.R0@Vector((1,0,0));back=s.P0-s.F0*2.2*u+r*.9*u
         R=s.R0.copy();return Matrix.Translation(back)@R.to_4x4()
+    def _clear(s):
+        # The body shadows part of the pattern. Start each trace on whichever antenna arm gives it a path that never touches
+        # SquidSat, on screen or in space; a direction with no such path is in shadow and is left out.
+        import cv2
+        s.pose(72,line=False);M=np.array(s.M);arms=[]
+        hid=[o for o in s.sc.objects if o.name.startswith('Antenna') and o.type=='CURVE']
+        for o in hid:o.hide_viewport=True
+        for o in s.sc.objects:                                                   # backdrop planes and the signal itself are not obstacles
+            if o.type=='MESH' and o.name.startswith(('Plate','Downlink','Ground station')):o.hide_viewport=True;hid.append(o)
+        bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();W,Hh=320,180;masks=[]
+        cams=[np.array(s._end(u)) for u in(.05,1)]
+        for m in cams:
+            k=np.zeros((Hh,W),np.uint8)
+            for y in range(Hh):
+                for x in range(W):
+                    d=m[:3,:3]@np.array([(x+.5-W/2)/W*36/s.L0,-(y+.5-Hh/2)/W*36/s.L0,-1]);h=s.sc.ray_cast(dg,Vector(m[:3,3]),Vector(d).normalized(),distance=30)
+                    k[y,x]=h[0]
+            masks.append(cv2.dilate(k,np.ones((5,5),np.uint8)))
+        for o in hid:o.hide_viewport=False
+        cand=[(M@np.array([math.cos(a)*q,math.sin(a)*q,1.655,1]))[:3] for a in(0,1.5*math.pi) for q in(2.15,1.9,1.65,1.4,1.15)]          # the two arms on the Earth side
+        keep=[]
+        for j in range(s.NT):
+            tgt=s.O[j]+s.D[j]*s.R[j];best=None
+            for c in cand:
+                v=tgt-c;R=np.linalg.norm(v);v/=R;bad=0
+                for m,k in zip(cams,masks):
+                    o=m[:3,3];D0=np.linalg.norm(c-o);g=np.linspace(0,1,300)*R/(R+D0);P=c+(D0*g/(1-g))[:,None]*v;q=(P-o)@m[:3,:3];z=-q[:,2];ok=z>.5
+                    X=((q[:,0]/np.where(ok,z,1)*s.L0/36+.5)*W).astype(int);Y=(Hh/2-q[:,1]/np.where(ok,z,1)*s.L0/36*W).astype(int);inn=ok&(X>=0)&(X<W)&(Y>=0)&(Y<Hh);bad+=k[Y[inn],X[inn]].sum()
+                if bad==0:best=(c,v,R);use=len([1 for x in keep if np.allclose(x,c)]);keep.append(c) if use<2 else None
+                if best is not None and use<2:break
+            if best is None:s.gain[j]=0
+            else:s.O[j],s.D[j],s.R[j]=best
+        print('traces kept',int((s.gain>0).sum()),'of',s.NT,'ground station',s.gain[0]>0)
     def _hermite(s,ks,x):
         t=[k[0] for k in ks];v=[Vector(k[1]) for k in ks]
         if x<=t[0]:return v[0]
@@ -70,7 +103,7 @@ class Ending:
             if j in(0,len(t)-1):return v[0]*0
             a,b=(v[j]-v[j-1])/(t[j]-t[j-1]),(v[j+1]-v[j])/(t[j+1]-t[j]);return Vector([0 if p*q<=0 else 2*p*q/(p+q) for p,q in zip(a,b)])
         return v[i]*(2*u**3-3*u*u+1)+tan(i)*h*(u**3-2*u*u+u)+v[i+1]*(3*u*u-2*u**3)+tan(i+1)*h*(u**3-u*u)
-    def pose(s,t):
+    def pose(s,t,line=True):
         s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam0 if early else s.cam
         # antennas: spring wire uncurls from a coil on the board edge to a straight quarter wave
         for k,sp in enumerate(s.ant):
@@ -78,27 +111,28 @@ class Ending:
             for i in range(n):
                 sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
         if not early:s.cam.matrix_world=s._end(ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
-        s.line.hide_render=s.spot.hide_render=t<T['tx']-.6
+        s.line.hide_render=s.spot.hide_render=t<T['tx']-.6 or not line
+        if not line:return
         if t<T['tx']-.6:return
-        cam=np.array(s.cam.matrix_world.translation);R3=np.array(s.cam.matrix_world.to_3x3());o=np.array(s.src);D0=np.linalg.norm(o-cam)
+        cam=np.array(s.cam.matrix_world.translation);R3=np.array(s.cam.matrix_world.to_3x3());o=s.O[:,None];D0=np.linalg.norm(np.array(s.src)-cam)
         # g = r/(r+D0) runs evenly on screen. It depends only on range r, so a pulse at one g is a sphere centred on the antennas
         ge=s.R/(s.R+D0);f=np.linspace(0,1,s.NA);g=f[None]*ge[:,None];z=D0*g/(1-g);P=o+z[...,None]*s.D[:,None]
         v=P-cam;dep=np.maximum(np.linalg.norm(v,axis=2),1e-3);fwd=-(v@R3[:,2]);near=np.minimum(dep,60+2*g);P=cam+v*(near/dep)[...,None];N=np.cross(v,s.D[:,None]);N/=np.maximum(np.linalg.norm(N,axis=2),1e-6)[...,None]
         u=v/dep[...,None];oc=cam-np.array([0,0,ZC]);b_=u@oc;over=np.clip((RE*RE-(oc@oc-b_*b_))/(RE*60),0,1)*(b_<0)      # 1 where the trace is seen against the ground: needs more colour there to show on cloud
         main=np.zeros(s.NT);main[0]=1;vis=np.clip((fwd-1.5)/5,0,1);vis=vis*vis*(3-2*vis)*np.clip((g-.012)/.10,0,1)           # fades near the lens and at the feed point
         y=np.linspace(-1,1,s.NB);W=near*(.0028+.0018*main)[:,None]*(1+.35*over);V=P[:,:,None]+(y[None,None]*W[...,None])[...,None]*N[:,:,None]
-        out=1-ramp(t,T['fade']-.8,T['fade']+.2);base=(.055+.07*main)[:,None]*ramp(t,T['tx']-.6,T['tx']+.4)*out*np.ones_like(g);amp=np.zeros_like(g)
-        for t0,dr in((T['tx'],1),(T['tx']+1.25,1),(T['tx']+2.5,1),(T['ack']+.2,-1)):       # three Vitals beacons down the whole cone, one acknowledgement up a single line (the ground Yagi is narrow)
+        out=1-ramp(t,T['ack']+1.9,T['ack']+2.9);base=(.015+.022*main)[:,None]*ramp(t,T['tx']-.6,T['tx']+.4)*out*np.ones_like(g);amp=np.zeros_like(g)
+        for t0,dr in((T['tx'],1),(T['ack'],-1)):       # one Vitals beacon down the whole cone, one acknowledgement up a single line (the ground Yagi is narrow)
             h=(t-t0)/1.9
-            if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((g-q)*dr>0,.016,.075);amp+=(.95*main+(.85*(1-main) if dr>0 else 0))[:,None]*np.exp(-((g-q)/w)**2)*min(1,max(0,h*8))
-        k=s.gain[:,None]*vis;base*=k;amp*=k;base*=1+3.2*over
+            if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((g-q)*dr>0,.016,.075);amp+=(.55*main+(.30*(1-main) if dr>0 else 0))[:,None]*np.exp(-((g-q)/w)**2)*min(1,max(0,h*8))
+        k=s.gain[:,None]*vis;base*=k;amp*=k;base*=1+2.2*over
         core=np.exp(-(y/.24)**2);halo=np.exp(-(y/.55)**2)*np.clip(1-abs(y),0,1);A=np.clip(base[...,None]*core+amp[...,None]*(.85*core+.32*halo),0,1)
         C=np.array([(1,.72,.36),(1,.50,.24),(.96,.30,.24),(.86,.20,.42)]);x=g*3;i=np.minimum(x.astype(int),2);x=(x-i)[...,None];col=C[i]*(1-x)+C[i+1]*x;ov=over[...,None];col=col*(1-ov)+np.array([.90,.10,.26])*ov;hot=np.clip(amp,0,1)[...,None]*(.55-.45*ov);col=col*(1-hot)+np.array([1,.93,.84])*hot
         def put(o,V,col,A):
             me=o.data;me.vertices.foreach_set('co',V.astype(np.float32).reshape(-1));me.color_attributes['Col'].data.foreach_set('color',np.concatenate([col,A[...,None]],-1).astype(np.float32).reshape(-1));me.update()
         put(s.line,V,np.repeat(col[:,:,None],s.NB,2),A)
-        hit=sum(math.exp(-(t-t0-1.9)*2.2)*min(1,(t-t0-1.9)*10) for t0 in(T['tx'],T['tx']+1.25,T['tx']+2.5) if t>t0+1.9);g=np.linspace(-1,1,25);X,Y=np.meshgrid(g,g,indexing='ij');r2=X*X+Y*Y;size=near[0,-1]*.034;c=P[0,-1]
-        put(s.spot,c+size*(X[...,None]*R3[:,0]+Y[...,None]*R3[:,1]),np.broadcast_to(np.array([1,.50,.16]),(25,25,3)),np.clip((.85*np.exp(-r2/.012)+.30*np.exp(-r2/.12))*np.clip(1-r2,0,1)*(.0+min(1,hit)),0,1))
+        hit=sum(math.exp(-(t-t0-1.9)*2.2)*min(1,(t-t0-1.9)*10) for t0 in(T['tx'],) if t>t0+1.9);g=np.linspace(-1,1,25);X,Y=np.meshgrid(g,g,indexing='ij');r2=X*X+Y*Y;size=near[0,-1]*.034;c=P[0,-1]
+        put(s.spot,c+size*(X[...,None]*R3[:,0]+Y[...,None]*R3[:,1]),np.broadcast_to(np.array([1,.50,.16]),(25,25,3)),np.clip((.85*np.exp(-r2/.012)+.30*np.exp(-r2/.12))*np.clip(1-r2,0,1)*.8*min(1,hit),0,1))
         bpy.context.view_layer.update()
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--stills');p.add_argument('--pct',type=int,default=50);p.add_argument('--samples',type=int,default=24);p.add_argument('--out',default='out');a=p.parse_args()

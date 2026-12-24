@@ -1,0 +1,153 @@
+# Science mission: SquidSat turns to glass and each payload runs its experiment. pose(t), t in film seconds.
+#   python3 science.py -- --stills 73.5,79.5 --pct 75 --samples 32 --out out
+# Real: positions, Lumo hardware and rail, NDANT size and band. Drawn, not simulated: fields, crystal, FPGA activity. PEEC and
+# Nextage have no detailed CAD, so PEEC is shown as the crystal it studies and Nextage as a plain board with its FPGA.
+import bpy,sys,os,math,argparse,numpy as np
+from mathutils import Matrix,Vector
+HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
+if '--' in sys.argv:sys.argv=[__file__]+sys.argv[sys.argv.index('--')+1:]
+def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
+def ramp(t,a,b):return ease((t-a)/(b-a))
+T=dict(open=71.0,lumo=75.5,peec=82.5,ndant=89.0,next=95.0,home=101.0,end=107.0)
+PAL=np.array([(1,.62,.20),(1,.28,.30),(.52,.24,1),(.16,.42,1),(1,.62,.20)])         # gold, rose, violet, blue, cyclic so it can show phase
+def pal(p,cyc=True):
+    x=(np.asarray(p)%1 if cyc else np.clip(p,0,.9999)*.75)*4;i=x.astype(int);f=(x-i)[...,None];return PAL[i]*(1-f)+PAL[i+1]*f
+class Science:
+    def __init__(s):
+        bpy.ops.wm.open_mainfile(filepath=HERE+'/satellite.blend');sc=s.sc=bpy.context.scene;sc.frame_set(582);sat=s.sat=bpy.data.objects['SquidSat'];sat.animation_data_clear()
+        for c in list(sat.constraints):sat.constraints.remove(c)
+        sat.matrix_world=Matrix.Identity(4);bpy.context.view_layer.update()
+        for o in bpy.data.objects:
+            if o.name in('Earth cap','Atmosphere shell') or o.name.startswith('Plate') or(o.parent and o.parent.name=='ISS') or o.type=='LIGHT':o.hide_render=True
+        g=s.ghost=bpy.data.materials.new('Glass outline');g.use_nodes=True;t=g.node_tree;t.nodes.clear();N=t.nodes.new;lw=N('ShaderNodeLayerWeight');lw.inputs[0].default_value=.18;e=N('ShaderNodeEmission');e.inputs[0].default_value=(.26,.34,1,1);e.inputs[1].default_value=.42;tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');ou=N('ShaderNodeOutputMaterial');mu=N('ShaderNodeMath');mu.operation='MULTIPLY_ADD';mu.inputs[1].default_value=.30;mu.inputs[2].default_value=.012
+        t.links.new(lw.outputs['Facing'],mu.inputs[0]);t.links.new(mu.outputs[0],mx.inputs[0]);t.links.new(tr.outputs[0],mx.inputs[1]);t.links.new(e.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0])
+        s.boom=[];s.spr=[];s.shell=[];s.lumo=[];s.mid=[];s.bus=[]
+        for o in sat.children_recursive:
+            if o.type!='MESH':continue
+            n=o.name;b=np.array([o.matrix_world@Vector(v) for v in o.bound_box]);lo,hi=b.min(0),b.max(0);c=(lo+hi)/2
+            if n.startswith(('Cell','Busbar','Bypass','Interconnect')):o.hide_render=True;continue
+            if n.startswith(('3U ND','2U ND','D Solar','Squid Rail','Squid_','2U Board','Rod 2nd')) or c[2]>1.53:
+                o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(g);s.shell.append(o);continue
+            if n.startswith(('Straight Back','RX-TX','Rail Carr','BEARING')) or(n.startswith(('PHS','NUT','STANDOFF')) and .55<c[2]<1.45 and abs(c[0])<.34 and(c[1]>.3 or c[1]<-.28)):s.boom.append((o,o.matrix_world.copy()))
+            elif n.startswith('SPRING'):s.spr.append((o,o.matrix_world.copy()))
+            if c[2]>.5 and(n.startswith(('PCB 3','NUT_THIN','SHCS','2.5')) or 'washer' in n.lower() or(n.startswith(('NUT','PHS')) and o not in [q[0] for q in s.boom])):o.hide_render=True;continue
+            (s.lumo if c[2]>.55 else s.mid if c[2]>-.6 else s.bus).append(o)
+        def mat(n,c,metal,rough):
+            m=bpy.data.materials.new(n);m.use_nodes=True;p=next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough;return m
+        s.mat=mat
+        cd=bpy.data.cameras.new('Science cam');s.cam=bpy.data.objects.new('Science cam',cd);sc.collection.objects.link(s.cam);sc.camera=s.cam;cd.clip_end=1e5;cd.clip_start=.01
+        for p,en,sz in(((3,-4,3.4),120,2),((-4,-2,1),55,2),((1.5,5,3),110,2),((3,3,-2),25,3)):
+            l=bpy.data.lights.new('Science light','AREA');l.energy=en;l.size=sz;o=bpy.data.objects.new('Science light',l);sc.collection.objects.link(o);o.location=p;o.rotation_euler=(-Vector(p)).to_track_quat('-Z','Y').to_euler()
+        sc.cycles.transparent_max_bounces=64
+        # black boards, matching the assembly half of the film
+        blk=mat('Black board',(.012,.012,.016),.1,.32)
+        for o in s.lumo+s.mid+s.bus:
+            if any(m and m.name=='FR4 board' for m in o.data.materials):o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(blk)
+        s.objs={};s._ndant();s._next();s._peec()
+    # ---- glowing geometry: quads with colour and opacity per vertex
+    def _soft(s,n,k=1.3):
+        m=bpy.data.materials.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear();N=t.nodes.new;at=N('ShaderNodeVertexColor');at.layer_name='Col';e=N('ShaderNodeEmission');e.inputs[1].default_value=k;tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');ou=N('ShaderNodeOutputMaterial')
+        t.links.new(at.outputs['Color'],e.inputs[0]);t.links.new(at.outputs['Alpha'],mx.inputs[0]);t.links.new(tr.outputs[0],mx.inputs[1]);t.links.new(e.outputs[0],mx.inputs[2]);t.links.new(mx.outputs[0],ou.inputs[0]);return m
+    def mesh(s,n,V,F,C,A,k=1.3):
+        V=np.asarray(V,float).reshape(-1,3);C=np.broadcast_to(C,(len(V),3));A=np.broadcast_to(A,(len(V),));o=s.objs.get(n)
+        if o is None:
+            me=bpy.data.meshes.new(n);me.materials.append(s._soft(n,k));o=s.objs[n]=bpy.data.objects.new(n,me);o.visible_shadow=False;s.sc.collection.objects.link(o)
+        me=o.data
+        if len(me.vertices)!=len(V):me.clear_geometry();me.from_pydata([(0,0,0)]*len(V),[],F);me.color_attributes.new('Col','FLOAT_COLOR','POINT')
+        me.vertices.foreach_set('co',V.astype(np.float32).reshape(-1));me.color_attributes['Col'].data.foreach_set('color',np.c_[C,np.clip(A,0,1)].astype(np.float32).reshape(-1));me.update();o.hide_render=False
+    def tiles(s,n,P,u,v,C,A,k=1.3):              # P (m,3) centres; u,v half edges
+        P=np.asarray(P);V=np.stack([P-u-v,P+u-v,P+u+v,P-u+v],1);m=len(P);s.mesh(n,V,[tuple(range(4*i,4*i+4)) for i in range(m)],np.repeat(C,4,0),np.repeat(np.broadcast_to(A,(m,)),4),k)
+    def lines(s,n,L,C,A,w,k=1.3):                # L (m,q,3) polylines facing the camera, C (m,q,3), A (m,q)
+        L=np.asarray(L,float);m,q,_=L.shape;c=np.array(s.cam.matrix_world.translation);d=np.gradient(L,axis=1);v=L-c;N=np.cross(v,d);N/=np.maximum(np.linalg.norm(N,axis=2),1e-9)[...,None];y=np.linspace(-1,1,7);dep=np.linalg.norm(v,axis=2)
+        V=L[:,:,None]+(y[None,None]*w*dep[...,None])[...,None]*N[:,:,None];a=np.exp(-(y/.30)**2)*.85+np.exp(-(y/.6)**2)*(1-abs(y))*.3;AA=np.broadcast_to(A,(m,q))[...,None]*a
+        F=[(l*q*7+i*7+j,l*q*7+i*7+j+1,l*q*7+i*7+j+8,l*q*7+i*7+j+7) for l in range(m) for i in range(q-1) for j in range(6)];s.mesh(n,V,F,np.repeat(np.broadcast_to(C,(m,q,3)).reshape(-1,3),7,0),AA.reshape(-1),k)
+    def box(s,n,c,d,m,rot=None):
+        bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.name=n;o.scale=d;o.location=c;o.data.materials.append(m);b=o.modifiers.new('b','BEVEL');b.width=.004;b.segments=2;return o
+    def look(s,p,q,l,sh=0,sy=0):
+        s.cam.matrix_world=Matrix.Translation(p)@(Vector(q)-Vector(p)).to_track_quat('-Z','Y').to_matrix().to_4x4();s.cam.data.lens=l;s.cam.data.shift_x=sh;s.cam.data.shift_y=sy
+    # ---- payload models without CAD detail
+    def _ndant(s):s.patch=s.box('NDANT patch',(0,-.247,-.05),(.84,.006,.84),s.mat('Patch copper',(.72,.36,.18),1,.34));s.mid.append(s.patch)
+    def _next(s):
+        s.fpga=[s.box('FPGA package',(0,.215,-.05),(.36,.035,.36),s.mat('Ceramic package',(.055,.055,.065),.2,.42)),s.box('FPGA lid',(0,.236,-.05),(.25,.008,.25),s.mat('Lid',(.03,.03,.04),.8,.28))]
+        for x,z in((-.33,.24),(-.33,.08),(-.33,-.08),(-.33,-.24),(.33,.2),(.33,0),(.33,-.2)):s.fpga.append(s.box('Memory',(x,.202,z-.05),(.12,.02,.09),bpy.data.materials['Ceramic package']))
+        s.mid+=s.fpga
+    def _peec(s):                                 # silicon carbide: each Si bonded to four C. Zinc-blende stacking, drawn far larger than life at (0,0,40)
+        a=.36;B=np.array([(0,0,0),(0,.5,.5),(.5,0,.5),(.5,.5,0)]);G=np.array([(i,j,k) for i in range(-6,7) for j in range(-4,5) for k in range(-4,5)]);S=((G[:,None]+B[None]).reshape(-1,3))*a;C=S+a/4
+        box=lambda P:P[(abs(P[:,0])<1.45)&(abs(P[:,1])<.40)&(abs(P[:,2])<.95)];S,C=box(S),box(C);s.Si,s.Cc=S,C
+        def balls(n,P,r,m):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=r,location=(0,0,-500));b=bpy.context.object;b.name=n+' ball';b.data.materials.append(m);[setattr(p,'use_smooth',True) for p in b.data.polygons]
+            obs=[]
+            for q in P:o=bpy.data.objects.new(n,b.data);s.sc.collection.objects.link(o);o.location=q+np.array([0,0,40]);obs.append(o)
+            return obs
+        s.si=balls('Silicon',S,.058,s.mat('Silicon atom',(.80,.50,.22),.55,.30));s.cc=balls('Carbon',C,.036,s.mat('Carbon atom',(.16,.12,.34),.4,.32))
+        E=[(p,q) for p in S for q in C if np.linalg.norm(p-q)<a*.4331];s.bond=np.array(E);s.peec=s.si+s.cc
+        for p,en in(((2.5,-4,43),130),((-3,-3,41),45),((0,4,42),90)):
+            l=bpy.data.lights.new('Crystal light','AREA');l.energy=en;l.size=2;o=bpy.data.objects.new('Crystal light',l);s.sc.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector((0,0,40))-Vector(p)).to_track_quat('-Z','Y').to_euler()
+    def show(s,shell,lumo,mid,bus,peec):
+        for L,v in((s.shell,shell),(s.lumo,lumo),(s.mid,mid),(s.bus,bus),(s.peec,peec)):
+            for o in L:o.hide_render=not v
+        for o in s.objs.values():o.hide_render=True
+    def slide(s,d):                               # Lumo boom: transmit/receive board runs out along +y on its rail
+        for o,m in s.boom:o.matrix_world=Matrix.Translation((0,d,0))@m
+        for o,m in s.spr:k=1+d/.26;o.matrix_world=Matrix.Translation((0,.19,0))@Matrix.Scale(k,4,(0,1,0))@Matrix.Translation((0,-.19,0))@m
+    def pose(s,t):
+        i=[k for k in('open','lumo','peec','ndant','next','home') if t>=T[k]][-1:] or['open'];getattr(s,'_t_'+i[0])(t,t-T[i[0]])
+    def _t_open(s,t,u,back=False):                            # the acknowledgement runs down the harness and wakes each payload in turn
+        s.show(1,1,1,1,0);s.slide(0);a=.95-.05*u;s.look((7.4*math.sin(a),-7.4*math.cos(a),2.6),(0,0,.06),46,-.15)
+        P=np.array([(.30,.30,1.62),(.45,.30,1.5),(.455,.05,1.2),(.455,.0,.55),(.455,0,-.5),(.44,0,-.70),(-.30,0,-.70),(-.43,0,-.75),(-.43,0,-1.4)]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];x=np.linspace(0,d[-1],160);L=np.stack([np.interp(x,d,P[:,k]) for k in range(3)],1);g=x/d[-1];h=(u-.3)/1.7
+        if back:g=1-g;h=(back-.2)/1.9;u=4
+        s.lines('Command',L[None],pal(g[None],False),(.16*((g<h)|bool(back))+.95*np.exp(-((g-h)/np.where(g>h,.012,.07))**2))[None],.0032)
+        for n,y,z,wx,wz,t0 in(('Lumo glow',.16,1.10,.42,.40,2.2),('Nextage glow',.175,-.05,.47,.47,2.6),('NDANT glow',-.255,-.05,.47,.47,3.0)):
+            f=ramp(u,t0-.1,t0+.4);e=np.array([(-wx,-wz),(wx,-wz),(wx,wz),(-wx,wz),(-wx,-wz)]);q=np.concatenate([np.linspace(e[j],e[j+1],24) for j in range(4)]);L=np.stack([q[:,0],np.full(len(q),y),z+q[:,1]],1);s.lines(n,L[None],pal(np.array([[{'Lu':.03,'Ne':.50,'ND':.25}[n[:2]]]])*np.ones((1,len(q)))),.75*f,.0026)
+    def _t_lumo(s,t,u):                            # reconfigurable reflector: cell phase cancels the path length, so every path arrives in step
+        s.show(1,1,0,0,0);d=.62*ramp(u,.6,3.4);s.slide(d)
+        for o in s.shell:o.hide_render=True
+        a=.12*(u/7-.5);s.look((2.5*math.cos(a),.62+2.5*math.sin(a),1.78),(0,.52,1.09),46,-.17)
+        for o in s.lumo:
+            if o.name.startswith('STANDOFF') and sum((o.matrix_world@Vector(v)).x for v in o.bound_box)/8>.35:o.hide_render=True      # the two posts nearest the lens
+        M=11;g=(np.arange(M)-(M-1)/2)*.074;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];tl=math.radians(5);P=np.stack([X,.196-(Z)*math.tan(tl)*.98-.0,1.12+Z],1);yb=.386+d;tx=np.array([-.20,yb,1.24]);rx=np.array([.20,yb,.92]);lam=.17
+        rt,rr=np.linalg.norm(P-tx,axis=1),np.linalg.norm(P-rx,axis=1);ph=(rt+rr)/lam;on=ramp(u,2.0,3.2);uu=np.array([.031,0,0]);vv=np.array([0,-.031*math.sin(tl),.031*math.cos(tl)]);s.tiles('Unit cells',P,uu,vv,pal(ph),.10+.80*on,.9)
+        Q=np.linspace(-1,1,5);pt=np.array([(x,z) for x in Q for z in Q])*.055
+        for n,c,gl in(('TX patch',tx,.9*ramp(u,1.6,2.2)),('RX patch',rx,.95*ramp(u,3.4,4.6))):
+            s.tiles(n,np.stack([c[0]+pt[:,0],np.full(25,c[1]-.004),c[2]+pt[:,1]],1),np.array([.0115,0,0]),np.array([0,0,.0115]),np.repeat(pal([.02 if n[0]=='T' else .52]),25,0),.12+gl)
+        sel=np.arange(M*M).reshape(M,M)[1::3,1::3].ravel();f=np.linspace(0,1,40)[None,:,None];on=ramp(u,2.2,3.0)
+        for n,A,B,off,c in(('Beam out',np.repeat(tx[None],len(sel),0),P[sel],0,.05),('Beam back',P[sel],np.repeat(rx[None],len(sel),0),1,.50)):
+            L=A[:,None]*(1-f)+B[:,None]*f;r=np.linalg.norm(B-A,axis=1)[:,None]*f[...,0]/.75;w=((r+off-u*.55)*2.0)%1;s.lines(n,L,pal(np.full(L.shape[:2],c)),on*(.10+.62*np.exp(-((w-.5)/.13)**2)),.0016)
+    def _t_peec(s,t,u):                            # one heavy ion through silicon carbide: a permanent leakage path
+        s.show(0,0,0,0,1);a=.20+.03*u;c=np.array([0,0,40.]);s.look((6.4*math.sin(a),-6.4*math.cos(a),40.9),(0,0,40),45,-.19)
+        p0,dr=np.array([-.30,-.40,1.9]),np.array([.22,.0,-1.]);dr/=np.linalg.norm(dr);hit=1.6;prog=(u-hit)/.25;dmg=ramp(u,hit,hit+.5);rng=np.random.RandomState(4)
+        for obs,P in((s.si,s.Si),(s.cc,s.Cc)):
+            v=P-p0;al=v@dr;rad=v-al[:,None]*dr;rn=np.linalg.norm(rad,axis=1);k=np.exp(-(rn/.26)**2)*dmg;J=rng.normal(0,1,P.shape)*.085;N=P+(rad/np.maximum(rn,.03)[:,None]*.16+J)*k[:,None]+c
+            for o,q in zip(obs,N):o.location=q
+        v=s.bond.mean(1)-p0;rad=np.linalg.norm(v-(v@dr)[:,None]*dr,axis=1);k=1-dmg*(rad<.32);s.lines('Bonds',s.bond+c,np.array([.42,.36,.62]),k[:,None]*.34,.0011,.7)
+        x=np.linspace(0,3.9,160);L=p0+c+x[:,None]*dr;g=x/3.9;fl=np.exp(-max(0,u-hit)*3.2)*(u>hit)
+        s.lines('Ion',L[None],pal(np.full((1,160),.02)),((g<prog)*(.95*fl)+.95*np.exp(-((g-prog)/.02)**2)*(prog<1.1)*(u>hit-.1))[None],.0045,2.2)
+        ins=(L[:,2]<40.95)&(L[:,2]>39.05);w=(g*7-u*.8)%1;s.lines('Leakage',L[None],pal(np.full((1,160),.30)),(ins*dmg*(.40+.60*np.exp(-((w-.5)/.13)**2)))[None],.0062,2.0)
+    def _t_ndant(s,t,u):                           # half-wave standing wave on the patch: strong at two edges, zero across the middle
+        s.show(1,0,1,0,0);a=-.50+.03*u;s.look((2.9*math.sin(a),-.24-2.9*math.cos(a),.62),(0,-.24,-.04),52,-.15)
+        for o in s.shell+s.fpga:o.hide_render=True
+        M=21;g=(np.arange(M)-(M-1)/2)*.0395;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];ph=math.cos(2*math.pi*.55*u-.6);E=np.sin(math.pi*Z/.84)*ph;on=ramp(u,.4,1.2);A=on*np.abs(E)**.8*.85
+        s.tiles('Patch field',np.stack([X,np.full(M*M,-.252),-.05+Z],1),np.array([.0175,0,0]),np.array([0,0,.0175]),np.where((E>0)[:,None],PAL[0],PAL[2]),A,1.0)
+        xs=np.linspace(-.40,.40,12);q=np.linspace(0,1,40);L=[];C=[];AA=[]
+        for x in xs:
+            for sg in(1,-1):
+                for R in(.055,.10,.16):
+                    th=q*math.pi;L.append(np.stack([np.full(40,x),-.250-R*.95*np.sin(th),-.05+sg*(.42+R*.0-R*np.cos(th)*.8)],1));C.append(np.repeat((PAL[0] if sg*ph>0 else PAL[2])[None],40,0));AA.append(on*abs(ph)*(.50 if R<.06 else .34 if R<.12 else .2)*np.sin(np.clip(q,.03,.97)*math.pi)**.3)
+        s.lines('Fringing field',L,np.array(C),np.array(AA),.0011)
+    def _t_next(s,t,u):                            # parallel benchmark on the FPGA; a particle passes through and the configuration holds
+        s.show(1,0,1,0,0);a=math.pi+.52-.03*u;s.look((1.75*math.sin(a)*1,.24-1.75*math.cos(a),.62),(0,.24,-.06),50,-.17)
+        for o in s.shell+[s.patch]:o.hide_render=True
+        M=16;g=(np.arange(M)-(M-1)/2)*.0148;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];rng=np.random.RandomState(2);w=(X+Z)*3.2+rng.rand(M*M)*.18-u*.55;on=ramp(u,.3,1.1);A=on*(.16+.80*np.exp(-(((w%1)-.5)/.16)**2));P=np.stack([X,np.full(M*M,.2425),-.05+Z],1);C=pal(.12+.62*(X+Z+.23)/.46,False)
+        hit=3.0;r=np.hypot(X-.03,Z-.02);f=math.exp(-max(0,u-hit)*2.6)*(u>hit);A=np.maximum(A,f*np.exp(-(r/.026)**2));C=C*(1-(f*np.exp(-(r/.026)**2))[:,None])+f*np.exp(-(r/.026)**2)[:,None]
+        s.tiles('Logic fabric',P,np.array([.0060,0,0]),np.array([0,0,.0060]),C,A,1.2)
+        q=np.linspace(0,1,60);L=[];AA=[]
+        for x,z in((-.33,.24),(-.33,.08),(-.33,-.08),(-.33,-.24),(.33,.2),(.33,0),(.33,-.2)):
+            for k in range(4):
+                o=(k-1.5)*.016;sg=np.sign(x);p=np.array([(x-sg*.06,z+o),(x-sg*.09-sg*abs(o),z+o),(sg*.21,z*.55+o),(sg*.18,z*.55+o)]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];y=q*d[-1];L.append(np.stack([np.interp(y,d,p[:,0]),np.full(60,.1955),-.05+np.interp(y,d,p[:,1])],1));AA.append(on*(.22+.7*np.exp(-((((q*1.3+k*.23+z*2-u*.7)%1)-.5)/.10)**2)))
+        s.lines('Data lanes',L,pal(np.linspace(.70,.15,60)[None]*np.ones((len(L),1)),False),np.array(AA),.0014)
+        d=np.array([.35,-1.,-.55]);d/=np.linalg.norm(d);x=np.linspace(-1.2,.5,90);h=(u-hit)*9;s.lines('Particle',(np.array([.03,.2425,-.03])+x[:,None]*d)[None],np.ones((1,90,3)),(.85*np.exp(-((x-h)/np.where(x>h,.01,.22))**2)*(abs(h)<2)+.35*f*(x<0)*np.exp(x*2.5))[None],.0016,1.8)
+    def _t_home(s,t,u):s._t_open(t,u,back=max(u,.01))
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--stills');p.add_argument('--pct',type=int,default=50);p.add_argument('--samples',type=int,default=24);p.add_argument('--out',default='out');a=p.parse_args()
+    E=Science();sc=E.sc;sc.cycles.samples=a.samples;sc.render.resolution_percentage=a.pct;sc.render.image_settings.file_format='PNG';os.makedirs(a.out,exist_ok=True)
+    for t in map(float,a.stills.split(',')):E.pose(t);sc.render.filepath=os.path.abspath(f'{a.out}/sci_{t:05.1f}.png');bpy.ops.render.render(write_still=True);print('STILL',t,flush=True)

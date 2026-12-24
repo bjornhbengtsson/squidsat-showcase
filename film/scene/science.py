@@ -42,6 +42,12 @@ class Science:
         blk=mat('Black board',(.012,.012,.016),.1,.32)
         for o in s.lum+s.mid+s.bus:
             if any(m and m.name=='FR4 board' for m in o.data.materials):o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(blk)
+        import json;s.oc=json.load(open(HERE+'/orbit_camera.json'));s.ag=[]
+        am=bpy.data.materials.new('Glass antenna');am.use_nodes=True;tt=am.node_tree;tt.nodes.clear();em=tt.nodes.new('ShaderNodeEmission');em.inputs[0].default_value=(.42,.50,1,1);em.inputs[1].default_value=.55;oo=tt.nodes.new('ShaderNodeOutputMaterial');tt.links.new(em.outputs[0],oo.inputs[0])
+        for k in range(4):
+            cu=bpy.data.curves.new('Glass antenna','CURVE');cu.dimensions='3D';cu.bevel_depth=.010;sp=cu.splines.new('POLY');sp.points.add(1);a=k*math.pi/2
+            for p,q in zip(sp.points,(.5,2.23)):p.co=(q*math.cos(a),q*math.sin(a),1.655,1)
+            cu.materials.append(am);o=bpy.data.objects.new('Glass antenna',cu);sc.collection.objects.link(o);s.ag.append(o)
         s.objs={};s._ndant();s._next();s._peec()
     # ---- glowing geometry: quads with colour and opacity per vertex
     def _soft(s,n,k=1.3):
@@ -62,6 +68,14 @@ class Science:
         F=[(l*q*7+i*7+j,l*q*7+i*7+j+1,l*q*7+i*7+j+8,l*q*7+i*7+j+7) for l in range(m) for i in range(q-1) for j in range(6)];s.mesh(n,V,F,np.repeat(np.broadcast_to(C,(m,q,3)).reshape(-1,3),7,0),AA.reshape(-1),k)
     def box(s,n,c,d,m,rot=None):
         bpy.ops.mesh.primitive_cube_add(size=1);o=bpy.context.object;o.name=n;o.scale=d;o.location=c;o.data.materials.append(m);b=o.modifiers.new('b','BEVEL');b.width=.004;b.segments=2;return o
+    # ---- joins with the orbit shots: the same camera, expressed in SquidSat's own frame
+    def orbit_cam(s,t):
+        j=s.oc;x=min(max((t-62.6)/9.5,0),1);u=x*x*x*(x*(6*x-15)+10) if t<72.1 else 1;P,F,R=Vector(j['P0']),Vector(j['F0']),Matrix(j['R0']);return Matrix(j['M']).inverted()@(Matrix.Translation(P-F*2.2*u+(R@Vector((1,0,0)))*.9*u)@R.to_4x4())
+    def blend_cam(s,t,k):                          # k=0: this shot's own view, k=1: the orbit camera. SquidSat's place on screen, its distance, the lens and the attitude all ease together
+        if k<=0:return
+        A=s.cam.matrix_world.copy();d=s.cam.data;B=s.orbit_cam(t);c=Vector((0,0,0));pa,pb=A.inverted()@c,B.inverted()@c;la,lb=d.lens,s.oc['L0'];xa,ya=pa.x/-pa.z*la-d.shift_x*36,pa.y/-pa.z*la-d.shift_y*36;xb,yb=pb.x/-pb.z*lb,pb.y/-pb.z*lb
+        q=A.to_quaternion().slerp(B.to_quaternion(),k);l=math.exp(math.log(la)*(1-k)+math.log(lb)*k);D_=math.exp(math.log(-pa.z)*(1-k)+math.log(-pb.z)*k);x,y=(xa*(1-k)+xb*k)/l*D_,(ya*(1-k)+yb*k)/l*D_
+        s.cam.matrix_world=Matrix.Translation(c-q@Vector((x,y,-D_)))@q.to_matrix().to_4x4();d.lens=l;d.shift_x=d.shift_y=0
     def look(s,p,q,l,sh=0,sy=0):
         s.cam.matrix_world=Matrix.Translation(p)@(Vector(q)-Vector(p)).to_track_quat('-Z','Y').to_matrix().to_4x4();s.cam.data.lens=l;s.cam.data.shift_x=sh;s.cam.data.shift_y=sy
     # ---- payload models without CAD detail
@@ -83,13 +97,15 @@ class Science:
         for p,en in(((2.5,-4,43),130),((-3,-3,41),45),((0,4,42),90)):
             l=bpy.data.lights.new('Crystal light','AREA');l.energy=en;l.size=2;o=bpy.data.objects.new('Crystal light',l);s.sc.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector((0,0,40))-Vector(p)).to_track_quat('-Z','Y').to_euler()
     def show(s,shell,lumo,mid,bus,peec):
-        for L,v in((s.shell,shell),(s.lum,lumo),(s.mid,mid),(s.bus,bus),(s.peec,peec)):
+        for L,v in((s.ag,shell and bus),(s.shell,shell),(s.lum,lumo),(s.mid,mid),(s.bus,bus),(s.peec,peec)):
             for o in L:o.hide_render=not v
         for o in s.objs.values():o.hide_render=True
-    def pose(s,t):
+    def pose(s,t,shot=None):                       # shot: force one, for the dissolves, which need two at once
+        if shot:return getattr(s,'_t_'+shot)(t,t-T[shot])
         i=[k for k in('open','luminosity','peec','ndant','next','home') if t>=T[k]][-1:] or['open'];getattr(s,'_t_'+i[0])(t,t-T[i[0]])
     def _t_open(s,t,u,back=False):                            # the acknowledgement runs down the harness and wakes each payload in turn
         s.show(1,1,1,1,0);LM.extend(s.lm,1 if back else 0);a=.95-.05*u;s.look((7.4*math.sin(a),-7.4*math.cos(a),2.6),(0,0,.06),46,-.15)
+        sm=lambda a,b:(lambda x:x*x*(3-2*x))(min(max((t-a)/(b-a),0),1));s.blend_cam(t,1-sm(70.7,74.9) if not back else sm(T['home']+.1,T['home']+3.4))
         P=np.array([(.30,.30,1.62),(.45,.30,1.5),(.455,.05,1.2),(.455,.0,.55),(.455,0,-.5),(.44,0,-.70),(-.30,0,-.70),(-.43,0,-.75),(-.43,0,-1.4)]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];x=np.linspace(0,d[-1],160);L=np.stack([np.interp(x,d,P[:,k]) for k in range(3)],1);g=x/d[-1];h=(u-.3)/1.7
         if back:g=1-g;h=(back-.2)/1.9;u=4
         s.lines('Command',L[None],pal(g[None],False),(.16*((g<h)|bool(back))+.95*np.exp(-((g-h)/np.where(g>h,.012,.07))**2))[None],.0032)

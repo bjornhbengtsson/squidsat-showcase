@@ -71,6 +71,7 @@ class Film:
             s.b[nm]=dict(root=root,parts=P)
         s._style();s._extras()
         w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(0,0,0,1)
+        w.cycles.sampling_method='NONE'                                                 # the sky lights almost nothing, and mapping 12K of stars cost 9 s a frame
         if LOOK['sky']:
             t=w.node_tree;e=t.nodes.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(HERE+'/sky.png');lp=t.nodes.new('ShaderNodeLightPath');mx=t.nodes.new('ShaderNodeMath');mx.operation='MULTIPLY_ADD';mx.inputs[1].default_value=.75;mx.inputs[2].default_value=.25
             t.links.new(e.outputs[0],bg.inputs[0]);t.links.new(lp.outputs['Is Camera Ray'],mx.inputs[0]);s.skyv=mx;t.links.new(mx.outputs[0],bg.inputs[1])
@@ -162,7 +163,7 @@ class Film:
         az=math.radians(0);s.az={}
         for i,(nm,a,b,e,z,l,h) in enumerate(BO):
             zc=s.bz(nm,0)
-            for tt,da,d,el in((a+(1.0 if i else 1.5),-26,23,22),(b,0,18.4 if nm!='DANT' else 19.8,38),(e-.35,16,17.0 if nm!='DANT' else 18.4,42)):
+            for tt,da,d,el in((a+(1.3 if i else 1.5),-26,23,22),(b,0,18.4 if nm!='DANT' else 19.8,38),(e-.55,16,17.0 if nm!='DANT' else 18.4,42)):
                 A=math.radians(12+i*62+da);E=math.radians(el);o=Vector((math.cos(E)*math.cos(A),math.cos(E)*math.sin(A),math.sin(E)));r=Vector((-math.sin(A),math.cos(A),0));g=Vector((0,0,zc))-r*1.9
                 P.append((tt,g+o*d));G.append((tt,g));Lz.append((tt,(45,0,0)));F.append((tt,(2.6,0,0)))
         def orb(tt,A,E,d,g,l=45,f=6):A,E=math.radians(A),math.radians(E);g=Vector(g);P.append((tt,g+Vector((math.cos(E)*math.cos(A),math.cos(E)*math.sin(A),math.sin(E)))*d));G.append((tt,g));Lz.append((tt,(l,0,0)));F.append((tt,(f,0,0)))

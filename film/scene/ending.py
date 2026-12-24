@@ -12,7 +12,10 @@ def ramp(t,a,b):return ease((t-a)/(b-a))
 T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
-LAST=104.2                          # back to this view after the science: Luminosity's board is still out, one last pulse, fade
+LAST=104.2                          # back to this view after the science: Luminosity's board is still out, one last pulse, then the final orbit
+# Final orbit: the camera swings left until the station is gone and Earth lies beneath, then sinks below SquidSat and looks up past
+# it, so only deep space is left. It holds, still drifting, and fades to black.
+PAN,SET,FADE,BLACK=105.8,120.0,124.4,128.0
 RE,ZC=6371,-6791                   # Earth, 1 unit = 1 km here: SquidSat is 421 km up
 # Downlink geometry. Four quarter-wave arms fed 90 degrees apart (a turnstile) radiate almost everywhere, so there is no beam:
 # the cone is the part of that sphere that reaches ground which can see SquidSat at least MASK degrees above its horizon.
@@ -105,8 +108,25 @@ class Ending:
             if j in(0,len(t)-1):return v[0]*0
             a,b=(v[j]-v[j-1])/(t[j]-t[j-1]),(v[j+1]-v[j])/(t[j+1]-t[j]);return Vector([0 if p*q<=0 else 2*p*q/(p+q) for p,q in zip(a,b)])
         return v[i]*(2*u**3-3*u*u+1)+tan(i)*h*(u**3-2*u*u+u)+v[i+1]*(3*u*u-2*u**3)+tan(i+1)*h*(u**3-u*u)
+    def _final(s,t):
+        sc=s.sc
+        if not hasattr(s,'tw'):
+            w=sc.world.node_tree;bg=w.nodes['Background'];im=w.nodes.new('ShaderNodeTexEnvironment');im.image=bpy.data.images.load(HERE+'/sky.png');s.bg0=(tuple(bg.inputs[0].default_value),bg.inputs[1].default_value);w.links.new(im.outputs[0],bg.inputs[0]);s.bg=bg;w_=sc.world;w_.cycles.sampling_method='NONE'      # the sky is a backdrop here, not a light
+            l=bpy.data.lights.new('Earthshine','SUN');l.color=(.45,.65,1);l.angle=1.6;s.shine=bpy.data.objects.new('Earthshine',l);sc.collection.objects.link(s.shine);s.shine.rotation_euler=(math.pi,0,0)      # light from the lit Earth below
+            g=np.random.default_rng(11);n=420;az=np.radians(g.uniform(-5,110,n));el=np.radians(g.uniform(-22,60,n));D=np.stack([np.cos(el)*np.cos(az),np.cos(el)*np.sin(az),np.sin(el)],1);u=np.cross(D,[0,0,1]);u/=np.linalg.norm(u,axis=1)[:,None];v=np.cross(D,u);m=np.minimum(.30+g.pareto(2.0,n)*.22,1);k=(17+26*m)[:,None]
+            q=np.array([(0,0)]+[(math.cos(a),math.sin(a)) for a in np.arange(8)*math.pi/4]);R=30000;V=(D[:,None]*R+(q[None,:,:1]*u[:,None]+q[None,:,1:]*v[:,None])*k[:,None]);me=bpy.data.meshes.new('Twinkle');me.from_pydata(V.reshape(-1,3).tolist(),[],[(i*9,i*9+1+j,i*9+1+(j+1)%8) for i in range(n) for j in range(8)]);me.color_attributes.new('Col','FLOAT_COLOR','POINT');tm=s.line.data.materials[0].copy();tm.cycles.emission_sampling='NONE';me.materials.append(tm);o=s.tw=bpy.data.objects.new('Twinkle',me);o.visible_shadow=False;sc.collection.objects.link(o)
+            s.twp=(m,g.uniform(.5,1.35,n),g.uniform(0,6.28,n),g.uniform(1.6,3.1,n),np.where(g.random(n)[:,None]<.4,[.72,.82,1],np.where(g.random(n)[:,None]<.6,[1,1,1],[1,.84,.66])))
+        k=ramp(t,PAN+6,SET);s.tw.hide_render=s.shine.hide_render=k<=0;s.bg.inputs[1].default_value=1.15*k;s.shine.data.energy=1.1*k;bpy.data.objects['Sun'].data.energy=4.92*(1+.35*k);sc.view_settings.exposure=0 if t<FADE else max(-14,math.log2(max(1e-5,1-ramp(t,FADE,BLACK))))
+        if k>0:                                                                          # slow, uneven, faint: two sines per star that never line up
+            m,w,p,w2,c=s.twp;a=m*k*(.62+.26*np.sin(2*math.pi*w*t*.5+p)+.12*np.sin(w2*t+2.3*p));C=np.zeros((len(m),9,4),np.float32);C[:,:,:3]=c[:,None];C[:,0,3]=np.clip(a,0,1);s.tw.data.color_attributes['Col'].data.foreach_set('color',C.reshape(-1));s.tw.data.update()
+        if t<PAN:return
+        A=s._end(1);c0=A.translation;R0=A.to_3x3();F=-(R0@Vector((0,0,1)));mid=s.sat.matrix_world@Vector((0,0,-.9));Q0=c0+F*((mid-c0).dot(F));r0=(Q0-c0).length;az0,el0=math.atan2(F.y,F.x),math.asin(F.z)
+        x=(t-PAN)/(SET-PAN);u=ease((t-PAN)/9.6);ue=ease((t-PAN-5.4)/(SET-PAN-4.6))                            # swing first, sink second
+        az=az0+(math.radians(47)-az0)*u+math.radians(.55)*max(0,t-SET);el=el0+(math.radians(17)-el0)*(.20*u+.80*ue);d=r0+.9*u+.16*max(0,t-SET);f=Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)));rt=Vector((math.sin(az),-math.cos(az),0));Q=Q0.lerp(mid-rt*1.5+Vector((0,0,.75)),u)      # leaves open space ahead of SquidSat, up and to the left
+        tr=lambda f:f.to_track_quat('-Z','Y');q0=F.to_track_quat('-Z','Y');dl=q0.inverted()@R0.to_quaternion();q=tr(f)@dl.slerp(Matrix.Identity(3).to_quaternion(),u)
+        s.cam.matrix_world=Matrix.Translation(Q-f*d)@q.to_matrix().to_4x4()
     def pose(s,t,line=True):
-        late=t>=100
+        late=t>=100;tf=t
         if late:t=t-LAST+T['tx']
         if late!=s.out:LM.extend(s.lm,1 if late else 0);s.out=late
         s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam0 if early else s.cam
@@ -116,6 +136,7 @@ class Ending:
             for i in range(n):
                 sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
         if not early:s.cam.matrix_world=s._end(1 if late else ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
+        s._final(tf if late else 0)
         s.line.hide_render=s.spot.hide_render=t<T['tx']-.6 or not line
         if not line:return
         if t<T['tx']-.6:return
@@ -126,7 +147,7 @@ class Ending:
         u=v/dep[...,None];oc=cam-np.array([0,0,ZC]);b_=u@oc;over=np.clip((RE*RE-(oc@oc-b_*b_))/(RE*60),0,1)*(b_<0)      # 1 where the trace is seen against the ground: needs more colour there to show on cloud
         main=np.zeros(s.NT);main[0]=1;vis=np.clip((fwd-1.5)/5,0,1);vis=vis*vis*(3-2*vis)*np.clip((g-.012)/.10,0,1)           # fades near the lens and at the feed point
         y=np.linspace(-1,1,s.NB);W=near*(.0028+.0018*main)[:,None]*(1+.35*over);V=P[:,:,None]+(y[None,None]*W[...,None])[...,None]*N[:,:,None]
-        out=1-ramp(t,T['ack']+1.9,T['ack']+2.9);base=(.015+.022*main)[:,None]*ramp(t,T['tx']-.6,T['tx']+.4)*out*np.ones_like(g);amp=np.zeros_like(g)
+        out=1-(ramp(t,T['tx']+1.7,T['tx']+2.6) if late else ramp(t,T['ack']+1.9,T['ack']+2.9));base=(.015+.022*main)[:,None]*ramp(t,T['tx']-.6,T['tx']+.4)*out*np.ones_like(g);amp=np.zeros_like(g)
         for t0,dr in((T['tx'],1),)+(((T['ack'],-1),) if not late else ()):       # one Vitals beacon down the whole cone, one acknowledgement up a single line (the ground Yagi is narrow)
             h=(t-t0)/1.9
             if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((g-q)*dr>0,.016,.075);amp+=(.55*main+(.30*(1-main) if dr>0 else 0))[:,None]*np.exp(-((g-q)/w)**2)*min(1,max(0,h*8))

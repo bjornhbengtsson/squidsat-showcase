@@ -5,13 +5,14 @@ import bpy,sys,os,math,argparse,numpy as np
 from mathutils import Matrix,Vector
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 if '--' in sys.argv:sys.argv=[__file__]+sys.argv[sys.argv.index('--')+1:]
-import board_scene as B
+import board_scene as B,luminosity as LM
 from bisect import bisect_right
 def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
 T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
+LAST=104.2                          # back to this view after the science: Luminosity's board is still out, one last pulse, fade
 RE,ZC=6371,-6791                   # Earth, 1 unit = 1 km here: SquidSat is 421 km up
 # Downlink geometry. Four quarter-wave arms fed 90 degrees apart (a turnstile) radiate almost everywhere, so there is no beam:
 # the cone is the part of that sphere that reaches ground which can see SquidSat at least MASK degrees above its horizon.
@@ -24,6 +25,7 @@ class Ending:
         for im in bpy.data.images:
             if 'earth' in im.name:im.filepath=HERE+'/tex/earth_patch.jpg';im.reload()
         s.sat=next(o for o in bpy.data.objects if o.name.startswith('SquidSat') and o.type=='EMPTY');s.M=s.sat.matrix_world.copy()
+        s.lm=LM.setup(s.sat);LM.extend(s.lm,0);s.out=False
         for o in s.sat.children_recursive:
             n=o.name.lower()
             if any(k in n for k in('burn','inserts','ant ','antboard','face','door','lid -')) and 'pcb 3' not in n:o.hide_render=True
@@ -104,13 +106,16 @@ class Ending:
             a,b=(v[j]-v[j-1])/(t[j]-t[j-1]),(v[j+1]-v[j])/(t[j+1]-t[j]);return Vector([0 if p*q<=0 else 2*p*q/(p+q) for p,q in zip(a,b)])
         return v[i]*(2*u**3-3*u*u+1)+tan(i)*h*(u**3-2*u*u+u)+v[i+1]*(3*u*u-2*u**3)+tan(i+1)*h*(u**3-u*u)
     def pose(s,t,line=True):
+        late=t>=100
+        if late:t=t-LAST+T['tx']
+        if late!=s.out:LM.extend(s.lm,1 if late else 0);s.out=late
         s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam0 if early else s.cam
         # antennas: spring wire uncurls from a coil on the board edge to a straight quarter wave
         for k,sp in enumerate(s.ant):
             x=(t-T['uncurl']-.10*k)/1.5;u=0 if x<=0 else 1-math.exp(-4.2*x)*math.cos(9.5*x);kap=4.6*(1-u);a0=k*math.pi/2;q=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));p=q.copy();n=len(sp.points);ds=QUARTER/(n-1)
             for i in range(n):
                 sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
-        if not early:s.cam.matrix_world=s._end(ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
+        if not early:s.cam.matrix_world=s._end(1 if late else ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
         s.line.hide_render=s.spot.hide_render=t<T['tx']-.6 or not line
         if not line:return
         if t<T['tx']-.6:return
@@ -122,7 +127,7 @@ class Ending:
         main=np.zeros(s.NT);main[0]=1;vis=np.clip((fwd-1.5)/5,0,1);vis=vis*vis*(3-2*vis)*np.clip((g-.012)/.10,0,1)           # fades near the lens and at the feed point
         y=np.linspace(-1,1,s.NB);W=near*(.0028+.0018*main)[:,None]*(1+.35*over);V=P[:,:,None]+(y[None,None]*W[...,None])[...,None]*N[:,:,None]
         out=1-ramp(t,T['ack']+1.9,T['ack']+2.9);base=(.015+.022*main)[:,None]*ramp(t,T['tx']-.6,T['tx']+.4)*out*np.ones_like(g);amp=np.zeros_like(g)
-        for t0,dr in((T['tx'],1),(T['ack'],-1)):       # one Vitals beacon down the whole cone, one acknowledgement up a single line (the ground Yagi is narrow)
+        for t0,dr in((T['tx'],1),)+(((T['ack'],-1),) if not late else ()):       # one Vitals beacon down the whole cone, one acknowledgement up a single line (the ground Yagi is narrow)
             h=(t-t0)/1.9
             if -.1<h<1.15:q=h if dr>0 else 1-h;w=np.where((g-q)*dr>0,.016,.075);amp+=(.55*main+(.30*(1-main) if dr>0 else 0))[:,None]*np.exp(-((g-q)/w)**2)*min(1,max(0,h*8))
         k=s.gain[:,None]*vis;base*=k;amp*=k;base*=1+2.2*over

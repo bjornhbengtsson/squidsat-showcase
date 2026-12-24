@@ -89,7 +89,7 @@ class Science:
     def pose(s,t):
         i=[k for k in('open','luminosity','peec','ndant','next','home') if t>=T[k]][-1:] or['open'];getattr(s,'_t_'+i[0])(t,t-T[i[0]])
     def _t_open(s,t,u,back=False):                            # the acknowledgement runs down the harness and wakes each payload in turn
-        s.show(1,1,1,1,0);LM.extend(s.lm,0);a=.95-.05*u;s.look((7.4*math.sin(a),-7.4*math.cos(a),2.6),(0,0,.06),46,-.15)
+        s.show(1,1,1,1,0);LM.extend(s.lm,1 if back else 0);a=.95-.05*u;s.look((7.4*math.sin(a),-7.4*math.cos(a),2.6),(0,0,.06),46,-.15)
         P=np.array([(.30,.30,1.62),(.45,.30,1.5),(.455,.05,1.2),(.455,.0,.55),(.455,0,-.5),(.44,0,-.70),(-.30,0,-.70),(-.43,0,-.75),(-.43,0,-1.4)]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];x=np.linspace(0,d[-1],160);L=np.stack([np.interp(x,d,P[:,k]) for k in range(3)],1);g=x/d[-1];h=(u-.3)/1.7
         if back:g=1-g;h=(back-.2)/1.9;u=4
         s.lines('Command',L[None],pal(g[None],False),(.16*((g<h)|bool(back))+.95*np.exp(-((g-h)/np.where(g>h,.012,.07))**2))[None],.0032)

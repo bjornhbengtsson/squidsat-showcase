@@ -45,11 +45,10 @@ class Film:
         for o in list(bpy.data.objects):
             if o.animation_data:mb=o.matrix_basis.copy();o.animation_data_clear();o.matrix_basis=mb
         s.sat.matrix_world=Matrix.Scale(10,4);s.sat.hide_render=True;bpy.context.view_layer.update()
-        import luminosity;s.lum=luminosity.build(s.sat,sc.collection);bpy.context.view_layer.update()
+        import luminosity;luminosity.extend(luminosity.setup(s.sat),0);bpy.context.view_layer.update()
         s.grp={k:[] for k in('base','rails','plates','payload','panels','dpanels','hinge')}
         for o in s.sat.children_recursive:
             if o.type!='MESH':continue
-            if o.name.startswith('LUM'):s.grp['payload'].append((o,o.matrix_world.copy(),sum(((o.matrix_world@Vector(b)) for b in o.bound_box),Vector())/8));continue
             n=o.name.lower();par=o.parent.name if o.parent else ''
             c=sum(((o.matrix_world@Vector(b)) for b in o.bound_box),Vector())/8
             if any(k in n for k in('board template','backplane','tfm','sfm','c-20','burn','inserts','ant ','antboard','face','door')) and 'lid' not in n:o.hide_render=True;continue

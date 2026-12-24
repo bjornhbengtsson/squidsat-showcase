@@ -1,6 +1,6 @@
 # Science mission: SquidSat turns to glass and each payload runs its experiment. pose(t), t in film seconds.
 #   python3 science.py -- --stills 73.5,79.5 --pct 75 --samples 32 --out out
-# Real: positions, Luminosity layout (from the team's side view), NDANT size and band. Drawn, not simulated: fields, crystal, FPGA activity. PEEC and
+# Real: positions, Luminosity layout (CAD and motion), NDANT size and band. Drawn, not simulated: fields, crystal, FPGA activity. PEEC and
 # Nextage have no detailed CAD, so PEEC is shown as the crystal it studies and Nextage as a plain board with its FPGA.
 import bpy,sys,os,math,argparse,numpy as np
 from mathutils import Matrix,Vector
@@ -18,7 +18,7 @@ class Science:
         bpy.ops.wm.open_mainfile(filepath=HERE+'/satellite.blend');sc=s.sc=bpy.context.scene;sc.frame_set(582);sat=s.sat=bpy.data.objects['SquidSat'];sat.animation_data_clear()
         for c in list(sat.constraints):sat.constraints.remove(c)
         sat.matrix_world=Matrix.Identity(4);bpy.context.view_layer.update()
-        s.lm=LM.build(sat,sc.collection)
+        s.lm=LM.setup(sat)
         for o in bpy.data.objects:
             if o.name in('Earth cap','Atmosphere shell') or o.name.startswith('Plate') or(o.parent and o.parent.name=='ISS') or o.type=='LIGHT':o.hide_render=True
         g=s.ghost=bpy.data.materials.new('Glass outline');g.use_nodes=True;t=g.node_tree;t.nodes.clear();N=t.nodes.new;lw=N('ShaderNodeLayerWeight');lw.inputs[0].default_value=.18;e=N('ShaderNodeEmission');e.inputs[0].default_value=(.26,.34,1,1);e.inputs[1].default_value=.42;tr=N('ShaderNodeBsdfTransparent');mx=N('ShaderNodeMixShader');ou=N('ShaderNodeOutputMaterial');mu=N('ShaderNodeMath');mu.operation='MULTIPLY_ADD';mu.inputs[1].default_value=.30;mu.inputs[2].default_value=.012
@@ -28,9 +28,9 @@ class Science:
             if o.type!='MESH':continue
             n=o.name;b=np.array([o.matrix_world@Vector(v) for v in o.bound_box]);lo,hi=b.min(0),b.max(0);c=(lo+hi)/2
             if n.startswith(('Cell','Busbar','Bypass','Interconnect')):o.hide_render=True;continue
-            if n.startswith(('3U ND','2U ND','D Solar','Squid Rail','Squid_','2U Board','Rod 2nd')) or(c[2]>1.53 and not n.startswith('LUM')):
+            if n.startswith(('3U ND','2U ND','D Solar','Squid Rail','Squid_','2U Board','Rod 2nd')) or c[2]>1.53:
                 o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(g);s.shell.append(o);continue
-            (s.lum if n.startswith('LUM') else s.mid if c[2]>-.6 else s.bus).append(o)
+            (s.lum if c[2]>.5 else s.mid if c[2]>-.6 else s.bus).append(o)
         def mat(n,c,metal,rough):
             m=bpy.data.materials.new(n);m.use_nodes=True;p=next(q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough;return m
         s.mat=mat
@@ -95,21 +95,23 @@ class Science:
         s.lines('Command',L[None],pal(g[None],False),(.16*((g<h)|bool(back))+.95*np.exp(-((g-h)/np.where(g>h,.012,.07))**2))[None],.0032)
         for n,y,z,wx,wz,t0 in(('Luminosity glow',.36,1.13,.42,.42,2.2),('Nextage glow',.175,-.05,.47,.47,2.6),('NDANT glow',-.255,-.05,.47,.47,3.0)):
             f=ramp(u,t0-.1,t0+.4);e=np.array([(-wx,-wz),(wx,-wz),(wx,wz),(-wx,wz),(-wx,-wz)]);q=np.concatenate([np.linspace(e[j],e[j+1],24) for j in range(4)]);L=np.stack([q[:,0],np.full(len(q),y),z+q[:,1]],1);s.lines(n,L[None],pal(np.array([[{'Lu':.03,'Ne':.50,'ND':.25}[n[:2]]]])*np.ones((1,len(q)))),.75*f,.0026)
-    def _t_luminosity(s,t,u):                      # the board rides out on its boom, then power beams across the gap and back.
+    def _t_luminosity(s,t,u):                      # the board slides out on its rail, then power beams across the gap and back.
         # Reconfigurable reflector: each cell's phase cancels its path length, so every path arrives in step
-        s.show(0,1,0,0,0);k=ramp(u,.3,3.1);LM.extend(s.lm,k)
-        a=.10*(u/7-.5);s.look((-4.3*math.cos(a),1.40+4.3*math.sin(a),2.05),(0,1.03,1.02),44,0,.105)
+        s.show(0,1,0,0,0);k=ramp(u,.3,2.6);LM.extend(s.lm,k)
+        for o in s.lum:
+            if o.name.startswith('PCB 3'):o.hide_render=True                      # panel release boards, not part of the payload
+        a=.10*(u/7-.5);s.look((-3.3*math.cos(a),.75+3.3*math.sin(a),1.95),(0,.33,1.02),41,-.11,.085)
         # 23.6 GHz (the team tunes 23.4 to 23.9): wavelength 12.7 mm, half-wave cells of 6.35 mm. The transmitter sits on the
         # metasurface normal (incidence 0) and the receiver off it, so the surface has to bend the reflection.
-        lam=.127;M=13;g=(np.arange(M)-(M-1)/2)*lam/2;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];n=np.array([0,math.cos(LM.TILT),-math.sin(LM.TILT)]);up=np.array([0,math.sin(LM.TILT),math.cos(LM.TILT)]);P=np.array(LM.META)+X[:,None]*np.array([1,0,0])+Z[:,None]*up+.0285*n
-        yb=LM.BOARD_Y-.030+LM.STOWED*(1-k);zt=LM.META[2]-math.tan(LM.TILT)*(LM.BOARD_Y-LM.META[1]);tx=np.array([0,yb,zt]);rx=np.array([0,yb,zt+.33])
+        ce,n,up=LM.surface(s.lm);lam=.127;M=12;g=(np.arange(M)-(M-1)/2)*lam/2;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];P=ce+X[:,None]*np.array([1,0,0])+Z[:,None]*up+.004*n
+        yb=LM.BOARD_Y+LM.TRAVEL*k;ye=LM.BOARD_Y+LM.TRAVEL;zt=ce[2]+n[2]/n[1]*(ye-ce[1]);tx=np.array([0,yb,zt]);rx=np.array([0,yb,zt-.32])
         rt,rr=np.linalg.norm(P-tx,axis=1),np.linalg.norm(P-rx,axis=1);ph=(rt+rr)/lam;s.tiles('Unit cells',P,np.array([.0272,0,0]),.0272*up,pal(ph),.08+.82*ramp(u,2.6,3.5),.9)
         Q=np.linspace(-1,1,5);pt=np.array([(x,z) for x in Q for z in Q])*.055
         for nm,c,gl in(('TX patch',tx,.9*ramp(u,2.6,3.1)),('RX patch',rx,.95*ramp(u,4.2,5.2))):
             s.tiles(nm,np.stack([c[0]+pt[:,0],np.full(25,c[1]),c[2]+pt[:,1]],1),np.array([.0115,0,0]),np.array([0,0,.0115]),np.repeat(pal([.02 if nm[0]=='T' else .52]),25,0),.12+gl)
-        sel=np.arange(M*M).reshape(M,M)[2::4,2::4].ravel();f=np.linspace(0,1,90)[None,:,None];on=(ramp(u,2.9,3.5),ramp(u,3.7,4.4))
+        sel=np.arange(M*M).reshape(M,M)[2::4,1::3].ravel();f=np.linspace(0,1,90)[None,:,None];on=(ramp(u,2.9,3.5),ramp(u,3.7,4.4))
         for q,(nm,A,B,off,c) in enumerate((('Beam out',np.repeat(tx[None],len(sel),0),P[sel],0,.05),('Beam back',P[sel],np.repeat(rx[None],len(sel),0),1,.50))):
-            L=A[:,None]*(1-f)+B[:,None]*f;r=np.linalg.norm(B-A,axis=1)[:,None]*f[...,0]/2.12;w=((r+off-u*.42)*2.0)%1;s.lines(nm,L,pal(np.full(L.shape[:2],c)),on[q]*(.09+.62*np.exp(-((w-.5)/.12)**2)),.0013)
+            L=A[:,None]*(1-f)+B[:,None]*f;r=np.linalg.norm(B-A,axis=1)[:,None]*f[...,0]/.90;w=((r+off-u*.50)*2.0)%1;s.lines(nm,L,pal(np.full(L.shape[:2],c)),on[q]*(.09+.62*np.exp(-((w-.5)/.12)**2)),.0013)
     def _t_peec(s,t,u):                            # one heavy ion through silicon carbide: a permanent leakage path
         s.show(0,0,0,0,1);a=.20+.03*u;c=np.array([0,0,40.]);s.look((6.4*math.sin(a),-6.4*math.cos(a),40.9),(0,0,40),45,-.19)
         p0,dr=np.array([-.30,-.40,1.9]),np.array([.22,.0,-1.]);dr/=np.linalg.norm(dr);hit=1.6;prog=(u-hit)/.25;dmg=ramp(u,hit,hit+.5);rng=np.random.RandomState(4)

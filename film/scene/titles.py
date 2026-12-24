@@ -7,8 +7,8 @@ TXT={'BATT':('BATTERY','2S3P Li-ion Battery Board',['Overcharge and overcurrent 
 'OBC2':('OBC','On-Board Computer',['Payload operations, spacecraft health','and commissioning over CAN'],['RP2350 Cortex-M33   9-axis IMU','32 Mbit MRAM   external CAN controller']),
 'CONN':('CONN','Payload Connector Board',['Per-rail load switches cut a payload\'s','power on overcurrent'],['2.5 A trip per rail   8 A bus limit','TPS25983 eFuse   CAN bus']),
 'DANT':('DANT','Deployable Antenna Board',['UHF turnstile antenna, circularly polarized,','released by burn wire'],['433 MHz GMSK   1 W   19200 baud','SX1278   STM32F103   Zephyr RTOS']),
-# payload facts from the SQ-019 PDR; Luminosity band and boom from the team's tuning plot and CAD view; configuration immunity is from Microchip's RT PolarFire product overview, DS00005395
-'LUM':('LUMINOSITY','Power Beaming Payload',['A reconfigurable metasurface steers RF','power from transmitter to receiver'],['Tuned 23.4 to 23.9 GHz   21 cm boom','Measures transmit to receive efficiency']),
+# payload facts from the SQ-019 PDR; Luminosity band and tilt from the team's tuning plot and CAD; configuration immunity is from Microchip's RT PolarFire product overview, DS00005395
+'LUM':('LUMINOSITY','Power Beaming Payload',['A reconfigurable metasurface steers RF','power from transmitter to receiver'],['Tuned 23.4 to 23.9 GHz   5 degree tilt','Measures transmit to receive efficiency']),
 'PEEC':('PEEC','Power Electronics Payload',['Watches how space radiation degrades','SiC and GaN power switches'],['Leakage current monitor','Magnetic core B-H and loss test']),
 'NDANT':('NDANT','Non-Deployable Antenna',['A miniature patch antenna near 433 MHz','with nothing to unfold'],['8.4 x 8.4 cm   2.9 MHz bandwidth','Realized gain -11.85 dB']),
 'NEXT':('NEXTAGE','Flight Computer',['Runs parallel computing benchmarks','to earn flight heritage'],['Microchip RT PolarFire FPGA','Configuration immune to upsets'])}

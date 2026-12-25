@@ -39,8 +39,10 @@ included here.
 
 ## Film
 
-A 135 second film: each board assembles and powers up, the stack closes into the
-satellite, then SquidSat deploys its antennas and panels and makes first contact.
+A 2:20 film: each board assembles and powers up, the stack closes into the
+satellite, SquidSat leaves the station, deploys its antennas and panels, makes first
+contact, and the four payload experiments are shown before a last orbit.
+`film/render` has the full render and edit scripts; `film/audio` builds the sound and score.
 Storyboard frames are in `film/storyboard`.
 
 In `film/scene`, `film.py` covers the assembly and `ending.py` the deployment and

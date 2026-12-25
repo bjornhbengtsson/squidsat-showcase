@@ -1,6 +1,7 @@
 # Audio notes
 
-Audio starts once the picture is locked. Nothing here is in the film yet.
+The first pass is built by `audio/build.py`; cues and levels are in `audio/NOTES.md`. The build needs `sfx-brain-kit`
+1.0.1 from npm unpacked in `audio/kit`. It was checked by measurement only, so timbre and balance still need a listen.
 
 ## References (Bjorn's picks)
 
@@ -23,11 +24,11 @@ The YouTube links are track numbers in one playlist. The titles below come from 
 
 - Music builds through the assembly, fades, then cuts to silence at the blackout (0:45).
 - The deployment is majestic, from silence.
-- The final orbit (1:52 to 2:15) should carry awe and hope, with room to sit before the fade to black.
+- The final orbit (1:58 to 2:20) should carry awe and hope, with room to sit before the fade to black.
 
 ## Sound effects
 
 - SFX Kit by Wyzowl, npm package `sfx-brain-kit` 1.0.1, licence CC0-1.0: 320 recordings, the same kit as the Mahony film.
   Good for parts landing, clicks, camera moves and low impacts.
 - Reusable from the Mahony repo: the synthesis code in `sound/fable_v14.py` (low horn, pads, drone, pulses, room reverb).
-- Still to find: room tone and hum for the electrical shots, spring and burn-wire releases, real spacecraft radio recordings.
+- Synthesised for now, real recordings would be better: room tone and hum for the electrical shots, spring and burn-wire releases, real spacecraft radio recordings.

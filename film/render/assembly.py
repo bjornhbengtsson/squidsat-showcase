@@ -3,7 +3,7 @@ import film as M,bpy
 from bpy_extras.object_utils import world_to_camera_view as w2c
 from mathutils import Vector
 F=M.Film();sc=F.sc;cy=sc.cycles;sc.render.engine='CYCLES';sc.render.use_persistent_data=True;sc.render.resolution_x,sc.render.resolution_y=1280,720;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=96
-cy.use_denoising=True;cy.denoising_quality='FAST';cy.samples=10;cy.max_bounces=4;cy.diffuse_bounces=2;cy.glossy_bounces=3;cy.transparent_max_bounces=8;cy.sample_clamp_indirect=4;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.05;sc.render.resolution_percentage=80
+cy.use_denoising=True;cy.denoising_quality='FAST';cy.samples=8;cy.max_bounces=4;cy.diffuse_bounces=2;cy.glossy_bounces=3;cy.transparent_max_bounces=8;cy.sample_clamp_indirect=4;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.05;sc.render.resolution_percentage=70
 O='/home/claude/full/a/';J={}
 for i in range(1352):
     t=i/30;cur=F.pose(t)

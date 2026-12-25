@@ -34,6 +34,7 @@ class Keys:
         i=bisect.bisect_right(t,x)-1;h=t[i+1]-t[i];u=(x-t[i])/h
         return s.v[i]*(2*u**3-3*u*u+1)+s.tan(i)*h*(u**3-2*u*u+u)+s.v[i+1]*(3*u*u-2*u**3)+s.tan(i+1)*h*(u**3-u*u)
 class Film:
+    RIGHT=Vector((-.975,-.221,0))                     # picture right (seen from behind) while the panels close
     def __init__(s):
         # satellite CAD from the deploy shot, 1 unit = 100 mm there, 1 cm here
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -195,16 +196,20 @@ class Film:
         for o in bk['root'].children_recursive:o.hide_render=t<T['back']-.2
         for q in(' top',' bottom'):s.pulse['BACK'+q][0].default_value=max(0,t-T['back'])*55;s.pulse['BACK'+q][1].default_value=.55*ramp(t,T['back']+.5,T['back']+1)*(1-ramp(t,T['frame']-.5,T['frame']))
         # structure
+        def side(n):                                  # along the face, away from the middle of the picture, so panels slide in from their own side
+            q=up.cross(n);return q if q.dot(s.RIGHT)*n.dot(s.RIGHT)>0 else -q
         for g_,items in s.grp.items():
             for o,m,c in items:
                 rad=Vector((c.x,c.y,0));n=rad.normalized() if rad.length>.5 else Vector((1,0,0))
-                t0,dv={'base':(T['frame']-.6,up*-30),'rails':(T['frame'],rad*3.2),'plates':(T['frame']+1.0,up*34 if c.z>2 else (n*30)),'payload':(T['close']-1.3,up*38),'hinge':(T['close']-.2,n*22),'panels':(T['close']+.1,n*26),'dpanels':(T['close']+.9,n*30)}[g_]
-                j=(hash(o.name)%7)*.04 if g_ in('plates',) else 0
+                t0,dv={'base':(T['frame']-.6,up*-30),'rails':(T['frame'],rad*1.1+up*38),'plates':(T['frame']+1.0,up*34 if c.z>2 else (n*30)),'payload':(T['close']-1.3,up*38),'hinge':(T['close']-.2,n*22),'panels':(T['close']+.1,n*26),'dpanels':(T['close']+.9,n*30)}[g_]
+                j=(sum(map(ord,o.name))%7)*.04 if g_ in('plates',) else 0
                 if g_=='panels':                      # panel and its cells move as one: use the face, not the part
-                    ax=0 if abs(c.x)>abs(c.y) else 1;n=Vector((math.copysign(1,c.x),0,0)) if ax==0 else Vector((0,math.copysign(1,c.y),0));dv=n*26;j=.12*(ax*2+(c[ax]>0))
+                    ax=0 if abs(c.x)>abs(c.y) else 1;n=Vector((math.copysign(1,c.x),0,0)) if ax==0 else Vector((0,math.copysign(1,c.y),0));dv=n*9+side(n)*62;j=.12*(ax*2+(c[ax]>0))
                 if g_ in('dpanels','hinge'):
-                    ax=0 if abs(c.x)>abs(c.y) else 1;n=Vector((math.copysign(1,c.x),0,0)) if ax==0 else Vector((0,math.copysign(1,c.y),0));dv=n*28;j=.12*(ax*2+(c[ax]>0))
-                k=1-ramp(t,t0+j,t0+j+1.5);o.matrix_world=Matrix.Translation(dv*k)@m;o.hide_render=t<t0+j-.02
+                    ax=0 if abs(c.x)>abs(c.y) else 1;n=Vector((math.copysign(1,c.x),0,0)) if ax==0 else Vector((0,math.copysign(1,c.y),0));dv=n*28 if g_=='hinge' else n*9+side(n)*62;j=.12*(ax*2+(c[ax]>0))
+                a=t0+j-(.75 if g_ in('rails','plates','payload','panels','dpanels') else 0)   # already moving when it enters, never appearing in view
+                k=1-ramp(t,t0+j,t0+j+1.5) if a==t0+j else 1.9*(1-min(1,max(0,(t-a)/(t0+j+1.5-a))))**2.6
+                o.matrix_world=Matrix.Translation(dv*k)@m;o.hide_render=t<a-.02
         for o,cu,dl in s.wires:
             a=T['wire']-.2+dl;v=ramp(t,a,a+1.3);cu.bevel_factor_end=v;o.hide_render=v<.002
         # light rides with the subject

@@ -1,0 +1,8262 @@
+[
+{
+"t": 3.607,
+"kind": "part",
+"board": "BATT",
+"size_mm": 3.3,
+"vol": 0.0012,
+"x": -3.55
+},
+{
+"t": 3.633,
+"kind": "part",
+"board": "BATT",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": -2.8
+},
+{
+"t": 3.687,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.14
+},
+{
+"t": 3.71,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.63
+},
+{
+"t": 3.757,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.64
+},
+{
+"t": 3.767,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.95
+},
+{
+"t": 3.77,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.62
+},
+{
+"t": 3.794,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.37
+},
+{
+"t": 3.811,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.94
+},
+{
+"t": 3.859,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.05
+},
+{
+"t": 3.878,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.99
+},
+{
+"t": 3.878,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.34
+},
+{
+"t": 3.885,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.74
+},
+{
+"t": 3.931,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.88
+},
+{
+"t": 3.931,
+"kind": "part",
+"board": "BATT",
+"size_mm": 3.3,
+"vol": 0.0012,
+"x": -3.55
+},
+{
+"t": 3.937,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.47
+},
+{
+"t": 3.941,
+"kind": "part",
+"board": "BATT",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": -2.8
+},
+{
+"t": 3.959,
+"kind": "part",
+"board": "BATT",
+"size_mm": 7.5,
+"vol": 0.1045,
+"x": -2.83
+},
+{
+"t": 3.971,
+"kind": "part",
+"board": "BATT",
+"size_mm": 6.4,
+"vol": 0.0385,
+"x": 0.49
+},
+{
+"t": 3.972,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.09
+},
+{
+"t": 3.992,
+"kind": "part",
+"board": "BATT",
+"size_mm": 91.4,
+"vol": 162.6365,
+"x": -1.38
+},
+{
+"t": 3.999,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.34
+},
+{
+"t": 4.011,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.82
+},
+{
+"t": 4.035,
+"kind": "part",
+"board": "BATT",
+"size_mm": 3.0,
+"vol": 0.0086,
+"x": -2.27
+},
+{
+"t": 4.044,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.72
+},
+{
+"t": 4.083,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.07
+},
+{
+"t": 4.145,
+"kind": "part",
+"board": "BATT",
+"size_mm": 3.0,
+"vol": 0.0044,
+"x": -2.04
+},
+{
+"t": 4.148,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.09
+},
+{
+"t": 4.159,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.62
+},
+{
+"t": 4.163,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.37
+},
+{
+"t": 4.169,
+"kind": "part",
+"board": "BATT",
+"size_mm": 5.5,
+"vol": 0.0127,
+"x": -3.55
+},
+{
+"t": 4.174,
+"kind": "part",
+"board": "BATT",
+"size_mm": 7.5,
+"vol": 0.1045,
+"x": -3.74
+},
+{
+"t": 4.176,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.36
+},
+{
+"t": 4.178,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.27
+},
+{
+"t": 4.184,
+"kind": "part",
+"board": "BATT",
+"size_mm": 12.0,
+"vol": 0.1174,
+"x": 2.83
+},
+{
+"t": 4.195,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.65
+},
+{
+"t": 4.199,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.85
+},
+{
+"t": 4.201,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.17
+},
+{
+"t": 4.229,
+"kind": "part",
+"board": "BATT",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 2.44
+},
+{
+"t": 4.247,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.83
+},
+{
+"t": 4.254,
+"kind": "part",
+"board": "BATT",
+"size_mm": 2.9,
+"vol": 0.0072,
+"x": 3.36
+},
+{
+"t": 4.256,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.15
+},
+{
+"t": 4.284,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.36
+},
+{
+"t": 4.303,
+"kind": "part",
+"board": "BATT",
+"size_mm": 28.6,
+"vol": 1.6315,
+"x": 0.0
+},
+{
+"t": 4.307,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.33
+},
+{
+"t": 4.364,
+"kind": "part",
+"board": "BATT",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -0.94
+},
+{
+"t": 4.381,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.01
+},
+{
+"t": 4.423,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.11
+},
+{
+"t": 4.436,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.67
+},
+{
+"t": 4.447,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.3
+},
+{
+"t": 4.475,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.34
+},
+{
+"t": 4.528,
+"kind": "part",
+"board": "BATT",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": 1.96
+},
+{
+"t": 4.586,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.68
+},
+{
+"t": 4.658,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.91
+},
+{
+"t": 4.682,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.28
+},
+{
+"t": 4.77,
+"kind": "part",
+"board": "BATT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.87
+},
+{
+"t": 5.0,
+"kind": "current_on",
+"board": "BATT"
+},
+{
+"t": 9.023,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.5,
+"vol": 0.004,
+"x": -3.76
+},
+{
+"t": 9.066,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 11.1,
+"vol": 0.1463,
+"x": -2.46
+},
+{
+"t": 9.07,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.66
+},
+{
+"t": 9.083,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.74
+},
+{
+"t": 9.087,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": -3.36
+},
+{
+"t": 9.093,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 8.7,
+"vol": 0.0696,
+"x": -3.46
+},
+{
+"t": 9.095,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": -3.06
+},
+{
+"t": 9.099,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.79
+},
+{
+"t": 9.101,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.77
+},
+{
+"t": 9.125,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.61
+},
+{
+"t": 9.131,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.9,
+"vol": 0.0077,
+"x": -2.19
+},
+{
+"t": 9.133,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 4.6,
+"vol": 0.0245,
+"x": -2.53
+},
+{
+"t": 9.148,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.08
+},
+{
+"t": 9.157,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.66
+},
+{
+"t": 9.158,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.53
+},
+{
+"t": 9.178,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.87
+},
+{
+"t": 9.184,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.19
+},
+{
+"t": 9.184,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.19
+},
+{
+"t": 9.184,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.72
+},
+{
+"t": 9.194,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.87
+},
+{
+"t": 9.211,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.45
+},
+{
+"t": 9.217,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.68
+},
+{
+"t": 9.223,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.95
+},
+{
+"t": 9.23,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.53
+},
+{
+"t": 9.233,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.75
+},
+{
+"t": 9.238,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": -3.06
+},
+{
+"t": 9.239,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.89
+},
+{
+"t": 9.249,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 11.1,
+"vol": 0.1463,
+"x": -4.24
+},
+{
+"t": 9.252,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.0,
+"vol": 0.9918,
+"x": -4.41
+},
+{
+"t": 9.253,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.77
+},
+{
+"t": 9.278,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": -2.38
+},
+{
+"t": 9.279,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.5
+},
+{
+"t": 9.28,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": -3.03
+},
+{
+"t": 9.281,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.39
+},
+{
+"t": 9.29,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.44
+},
+{
+"t": 9.294,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": -1.64
+},
+{
+"t": 9.296,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.48
+},
+{
+"t": 9.305,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.43
+},
+{
+"t": 9.309,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 7.9,
+"vol": 0.1602,
+"x": -3.91
+},
+{
+"t": 9.32,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": 0.75
+},
+{
+"t": 9.321,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.68
+},
+{
+"t": 9.326,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 0.66
+},
+{
+"t": 9.329,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.51
+},
+{
+"t": 9.333,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.0,
+"vol": 0.0027,
+"x": -3.1
+},
+{
+"t": 9.336,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 8.7,
+"vol": 0.0696,
+"x": -3.77
+},
+{
+"t": 9.339,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.74
+},
+{
+"t": 9.35,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.1
+},
+{
+"t": 9.362,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.94
+},
+{
+"t": 9.368,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.29
+},
+{
+"t": 9.369,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.69
+},
+{
+"t": 9.382,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": -3.06
+},
+{
+"t": 9.384,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.48
+},
+{
+"t": 9.384,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.03
+},
+{
+"t": 9.385,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.9,
+"vol": 0.0118,
+"x": -3.23
+},
+{
+"t": 9.386,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 0.93
+},
+{
+"t": 9.387,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.0,
+"vol": 0.003,
+"x": 1.08
+},
+{
+"t": 9.395,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.66
+},
+{
+"t": 9.396,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.01
+},
+{
+"t": 9.399,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.33
+},
+{
+"t": 9.402,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.79
+},
+{
+"t": 9.409,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.14
+},
+{
+"t": 9.412,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.22
+},
+{
+"t": 9.413,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 1.66
+},
+{
+"t": 9.418,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.69
+},
+{
+"t": 9.427,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": -4.13
+},
+{
+"t": 9.429,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": -1.22
+},
+{
+"t": 9.442,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 6.0,
+"vol": 0.0515,
+"x": -2.69
+},
+{
+"t": 9.443,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": 1.06
+},
+{
+"t": 9.449,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 1.37
+},
+{
+"t": 9.451,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 0.35
+},
+{
+"t": 9.452,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 11.1,
+"vol": 0.1463,
+"x": -2.11
+},
+{
+"t": 9.453,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.42
+},
+{
+"t": 9.456,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.11
+},
+{
+"t": 9.46,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.54
+},
+{
+"t": 9.461,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.26
+},
+{
+"t": 9.463,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.02
+},
+{
+"t": 9.463,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 9.7,
+"vol": 0.0746,
+"x": 2.24
+},
+{
+"t": 9.466,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.77
+},
+{
+"t": 9.467,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.7
+},
+{
+"t": 9.47,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.59
+},
+{
+"t": 9.472,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.03
+},
+{
+"t": 9.475,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.34
+},
+{
+"t": 9.48,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0012,
+"x": 1.51
+},
+{
+"t": 9.484,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -3.84
+},
+{
+"t": 9.485,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.83
+},
+{
+"t": 9.486,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0072,
+"x": -3.69
+},
+{
+"t": 9.488,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": -1.61
+},
+{
+"t": 9.498,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.23
+},
+{
+"t": 9.499,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.0,
+"vol": 0.0013,
+"x": 0.88
+},
+{
+"t": 9.5,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.74
+},
+{
+"t": 9.504,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.09
+},
+{
+"t": 9.505,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.19
+},
+{
+"t": 9.506,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.53
+},
+{
+"t": 9.512,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.52
+},
+{
+"t": 9.514,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.01
+},
+{
+"t": 9.517,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 5.0,
+"vol": 0.0286,
+"x": 2.73
+},
+{
+"t": 9.518,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 3.07
+},
+{
+"t": 9.519,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.73
+},
+{
+"t": 9.522,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.01
+},
+{
+"t": 9.526,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.33
+},
+{
+"t": 9.528,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.69
+},
+{
+"t": 9.533,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 11.1,
+"vol": 0.1463,
+"x": -4.24
+},
+{
+"t": 9.536,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": -3.66
+},
+{
+"t": 9.537,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.01
+},
+{
+"t": 9.539,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 7.0,
+"vol": 0.0758,
+"x": -3.16
+},
+{
+"t": 9.544,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 7.0,
+"vol": 0.0758,
+"x": -1.51
+},
+{
+"t": 9.545,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.58
+},
+{
+"t": 9.555,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 5.5,
+"vol": 0.1476,
+"x": 2.24
+},
+{
+"t": 9.56,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 0.68
+},
+{
+"t": 9.566,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.08
+},
+{
+"t": 9.573,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": -0.68
+},
+{
+"t": 9.577,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 1.4
+},
+{
+"t": 9.581,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": 0.94
+},
+{
+"t": 9.588,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.43
+},
+{
+"t": 9.591,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 4.0,
+"vol": 0.0357,
+"x": 0.83
+},
+{
+"t": 9.596,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": 3.44
+},
+{
+"t": 9.604,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.19
+},
+{
+"t": 9.606,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.23
+},
+{
+"t": 9.61,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.1,
+"vol": 0.009,
+"x": -0.72
+},
+{
+"t": 9.612,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.1
+},
+{
+"t": 9.614,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 6.7,
+"vol": 0.0443,
+"x": -3.04
+},
+{
+"t": 9.615,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": 3.7
+},
+{
+"t": 9.617,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.24
+},
+{
+"t": 9.617,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.34
+},
+{
+"t": 9.618,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.19
+},
+{
+"t": 9.618,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 4.6,
+"vol": 0.0245,
+"x": -2.53
+},
+{
+"t": 9.621,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": -1.42
+},
+{
+"t": 9.623,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 0.49
+},
+{
+"t": 9.629,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 11.1,
+"vol": 0.1463,
+"x": -1.76
+},
+{
+"t": 9.634,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.72
+},
+{
+"t": 9.634,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.69
+},
+{
+"t": 9.639,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.64,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": -0.76
+},
+{
+"t": 9.643,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.13
+},
+{
+"t": 9.643,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 0.31
+},
+{
+"t": 9.644,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.24
+},
+{
+"t": 9.645,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.24
+},
+{
+"t": 9.651,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": -2.35
+},
+{
+"t": 9.651,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.7
+},
+{
+"t": 9.651,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 15.2,
+"vol": 0.8456,
+"x": -1.05
+},
+{
+"t": 9.652,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.79
+},
+{
+"t": 9.652,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.32
+},
+{
+"t": 9.654,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.51
+},
+{
+"t": 9.654,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": -0.71
+},
+{
+"t": 9.657,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.51
+},
+{
+"t": 9.658,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.25
+},
+{
+"t": 9.659,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.92
+},
+{
+"t": 9.666,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.79
+},
+{
+"t": 9.667,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": -1.1
+},
+{
+"t": 9.668,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 12.0,
+"vol": 0.2304,
+"x": 0.87
+},
+{
+"t": 9.669,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 1.69
+},
+{
+"t": 9.669,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": 3.53
+},
+{
+"t": 9.672,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.85
+},
+{
+"t": 9.673,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.49
+},
+{
+"t": 9.677,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.34
+},
+{
+"t": 9.678,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": 1.53
+},
+{
+"t": 9.686,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.8
+},
+{
+"t": 9.686,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.58
+},
+{
+"t": 9.688,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.44
+},
+{
+"t": 9.693,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.41
+},
+{
+"t": 9.704,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.709,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.42
+},
+{
+"t": 9.712,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.89
+},
+{
+"t": 9.72,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.56
+},
+{
+"t": 9.727,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.61
+},
+{
+"t": 9.729,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.98
+},
+{
+"t": 9.736,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 28.6,
+"vol": 1.6315,
+"x": -0.01
+},
+{
+"t": 9.741,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": -0.22
+},
+{
+"t": 9.743,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 7.0,
+"vol": 0.2415,
+"x": -0.99
+},
+{
+"t": 9.745,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.9,
+"vol": 0.0093,
+"x": -0.3
+},
+{
+"t": 9.748,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.64
+},
+{
+"t": 9.753,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.21
+},
+{
+"t": 9.757,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.18
+},
+{
+"t": 9.759,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.764,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.47
+},
+{
+"t": 9.764,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.27
+},
+{
+"t": 9.77,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.73
+},
+{
+"t": 9.77,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.9,
+"vol": 0.0118,
+"x": -0.29
+},
+{
+"t": 9.781,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.54
+},
+{
+"t": 9.784,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.39
+},
+{
+"t": 9.785,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 5.7,
+"vol": 0.1594,
+"x": 2.03
+},
+{
+"t": 9.789,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0051,
+"x": 3.7
+},
+{
+"t": 9.806,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0009,
+"x": -0.89
+},
+{
+"t": 9.809,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.81,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.49
+},
+{
+"t": 9.81,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.87
+},
+{
+"t": 9.823,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 2.82
+},
+{
+"t": 9.826,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.09
+},
+{
+"t": 9.833,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.2
+},
+{
+"t": 9.835,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.35
+},
+{
+"t": 9.842,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 4.0,
+"vol": 0.0357,
+"x": -0.35
+},
+{
+"t": 9.844,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.67
+},
+{
+"t": 9.852,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.1
+},
+{
+"t": 9.852,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.856,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.05
+},
+{
+"t": 9.859,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 5.5,
+"vol": 0.1476,
+"x": 2.24
+},
+{
+"t": 9.86,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.37
+},
+{
+"t": 9.864,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 16.5,
+"vol": 0.2132,
+"x": 3.37
+},
+{
+"t": 9.872,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.65
+},
+{
+"t": 9.886,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.11
+},
+{
+"t": 9.888,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.0,
+"vol": 0.003,
+"x": -0.09
+},
+{
+"t": 9.892,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.54
+},
+{
+"t": 9.901,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.71
+},
+{
+"t": 9.902,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.34
+},
+{
+"t": 9.909,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.24
+},
+{
+"t": 9.912,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": 3.46
+},
+{
+"t": 9.919,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.85
+},
+{
+"t": 9.921,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 2.81
+},
+{
+"t": 9.924,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.73
+},
+{
+"t": 9.926,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0064,
+"x": 2.11
+},
+{
+"t": 9.927,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.23
+},
+{
+"t": 9.936,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": 0.67
+},
+{
+"t": 9.943,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.945,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 9.96,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.89
+},
+{
+"t": 9.972,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": 1.07
+},
+{
+"t": 9.974,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.52
+},
+{
+"t": 9.984,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.74
+},
+{
+"t": 9.992,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0051,
+"x": 3.7
+},
+{
+"t": 9.993,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.87
+},
+{
+"t": 9.993,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.0,
+"vol": 0.0076,
+"x": 3.71
+},
+{
+"t": 10.001,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 12.7,
+"vol": 0.0774,
+"x": 4.24
+},
+{
+"t": 10.01,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 12.7,
+"vol": 0.0774,
+"x": 4.24
+},
+{
+"t": 10.015,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.88
+},
+{
+"t": 10.022,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.84
+},
+{
+"t": 10.031,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 9.7,
+"vol": 0.0746,
+"x": 2.24
+},
+{
+"t": 10.034,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.13
+},
+{
+"t": 10.036,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 10.037,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.74
+},
+{
+"t": 10.038,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.88
+},
+{
+"t": 10.038,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.78
+},
+{
+"t": 10.049,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 10.064,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0048,
+"x": 3.1
+},
+{
+"t": 10.066,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.41
+},
+{
+"t": 10.081,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.63
+},
+{
+"t": 10.084,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.88
+},
+{
+"t": 10.086,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.91
+},
+{
+"t": 10.09,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.37
+},
+{
+"t": 10.11,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.83
+},
+{
+"t": 10.128,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 3.2,
+"vol": 0.0026,
+"x": 2.93
+},
+{
+"t": 10.129,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.58
+},
+{
+"t": 10.142,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 3.37
+},
+{
+"t": 10.159,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 19.3,
+"vol": 0.0074,
+"x": 4.24
+},
+{
+"t": 10.163,
+"kind": "part",
+"board": "EPS05",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 3.5
+},
+{
+"t": 10.4,
+"kind": "current_on",
+"board": "EPS05"
+},
+{
+"t": 13.932,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.25
+},
+{
+"t": 14.105,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.7,
+"vol": 0.0008,
+"x": -2.5
+},
+{
+"t": 14.137,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0038,
+"x": -3.01
+},
+{
+"t": 14.138,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -3.76
+},
+{
+"t": 14.146,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -3.15
+},
+{
+"t": 14.151,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -3.48
+},
+{
+"t": 14.159,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -3.49
+},
+{
+"t": 14.166,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 6.5,
+"vol": 0.0232,
+"x": -3.13
+},
+{
+"t": 14.173,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.7,
+"vol": 0.0008,
+"x": -2.42
+},
+{
+"t": 14.189,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -3.4
+},
+{
+"t": 14.194,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 3.2,
+"vol": 0.0038,
+"x": -4.06
+},
+{
+"t": 14.2,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.0,
+"vol": 0.0003,
+"x": -0.82
+},
+{
+"t": 14.202,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.16
+},
+{
+"t": 14.209,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 0.6,
+"vol": 0.0001,
+"x": -0.98
+},
+{
+"t": 14.249,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 8.0,
+"vol": 0.0931,
+"x": -2.83
+},
+{
+"t": 14.269,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -2.79
+},
+{
+"t": 14.269,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0035,
+"x": -2.23
+},
+{
+"t": 14.295,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -3.43
+},
+{
+"t": 14.309,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 4.6,
+"vol": 0.0251,
+"x": -1.89
+},
+{
+"t": 14.323,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -2.46
+},
+{
+"t": 14.324,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.57
+},
+{
+"t": 14.327,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 7.6,
+"vol": 0.0488,
+"x": -4.15
+},
+{
+"t": 14.33,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -3.48
+},
+{
+"t": 14.334,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.24
+},
+{
+"t": 14.343,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0016,
+"x": -1.43
+},
+{
+"t": 14.346,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -3.05
+},
+{
+"t": 14.346,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.25
+},
+{
+"t": 14.358,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.75
+},
+{
+"t": 14.366,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.18
+},
+{
+"t": 14.367,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 10.0,
+"vol": 1.0,
+"x": 0
+},
+{
+"t": 14.383,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.7,
+"vol": 0.0008,
+"x": -2.39
+},
+{
+"t": 14.387,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 15.2,
+"vol": 0.8456,
+"x": -2.0
+},
+{
+"t": 14.387,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.23
+},
+{
+"t": 14.395,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 0.5,
+"vol": 0.0001,
+"x": -0.94
+},
+{
+"t": 14.403,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 3.2,
+"vol": 0.0064,
+"x": 1.79
+},
+{
+"t": 14.408,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0027,
+"x": -3.49
+},
+{
+"t": 14.409,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.81
+},
+{
+"t": 14.416,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.54
+},
+{
+"t": 14.431,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 3.8,
+"vol": 0.0219,
+"x": -4.13
+},
+{
+"t": 14.432,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.9,
+"vol": 0.0089,
+"x": 1.27
+},
+{
+"t": 14.436,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 0.5,
+"vol": 0.0001,
+"x": -1.02
+},
+{
+"t": 14.465,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.0009,
+"x": 1.89
+},
+{
+"t": 14.466,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 3.0,
+"vol": 0.0065,
+"x": -0.38
+},
+{
+"t": 14.471,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.0009,
+"x": 1.72
+},
+{
+"t": 14.472,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.002,
+"x": 1.81
+},
+{
+"t": 14.481,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.89
+},
+{
+"t": 14.483,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 7.0,
+"vol": 0.0819,
+"x": -2.42
+},
+{
+"t": 14.485,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.7,
+"vol": 0.0023,
+"x": -2.35
+},
+{
+"t": 14.491,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 1.55
+},
+{
+"t": 14.493,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 7.6,
+"vol": 0.0488,
+"x": -4.14
+},
+{
+"t": 14.504,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 28.6,
+"vol": 1.6315,
+"x": 0.0
+},
+{
+"t": 14.523,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.58
+},
+{
+"t": 14.526,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.18
+},
+{
+"t": 14.534,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.0024,
+"x": 1.77
+},
+{
+"t": 14.55,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.32
+},
+{
+"t": 14.565,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.7
+},
+{
+"t": 14.566,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.37
+},
+{
+"t": 14.569,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0016,
+"x": -1.43
+},
+{
+"t": 14.569,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 8.5,
+"vol": 0.289,
+"x": -2.9
+},
+{
+"t": 14.58,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.78
+},
+{
+"t": 14.586,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.0024,
+"x": 1.45
+},
+{
+"t": 14.602,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.89
+},
+{
+"t": 14.607,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0035,
+"x": 0.26
+},
+{
+"t": 14.61,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.02
+},
+{
+"t": 14.613,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.32
+},
+{
+"t": 14.628,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -1.61
+},
+{
+"t": 14.632,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.002,
+"x": 2.16
+},
+{
+"t": 14.635,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.85
+},
+{
+"t": 14.637,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 1.4
+},
+{
+"t": 14.638,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 1.63
+},
+{
+"t": 14.64,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 4.21
+},
+{
+"t": 14.64,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 0.78
+},
+{
+"t": 14.64,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 1.6
+},
+{
+"t": 14.65,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.83
+},
+{
+"t": 14.652,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.7,
+"vol": 0.0008,
+"x": -1.52
+},
+{
+"t": 14.669,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 3.01
+},
+{
+"t": 14.688,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -1.04
+},
+{
+"t": 14.7,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.63
+},
+{
+"t": 14.702,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.94
+},
+{
+"t": 14.702,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -1.02
+},
+{
+"t": 14.703,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.0,
+"vol": 0.0003,
+"x": -0.67
+},
+{
+"t": 14.704,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 8.0,
+"vol": 0.0931,
+"x": -1.59
+},
+{
+"t": 14.732,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0035,
+"x": 0.8
+},
+{
+"t": 14.753,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 3.69
+},
+{
+"t": 14.755,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 3.25
+},
+{
+"t": 14.76,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.0009,
+"x": 2.16
+},
+{
+"t": 14.777,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.004,
+"x": 0.39
+},
+{
+"t": 14.798,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0038,
+"x": 1.36
+},
+{
+"t": 14.801,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.1
+},
+{
+"t": 14.806,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.0,
+"vol": 0.0003,
+"x": -0.7
+},
+{
+"t": 14.812,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.8
+},
+{
+"t": 14.823,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.8
+},
+{
+"t": 14.828,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.32
+},
+{
+"t": 14.831,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 11.7,
+"vol": 0.2277,
+"x": 2.96
+},
+{
+"t": 14.838,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.89
+},
+{
+"t": 14.844,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 0.93
+},
+{
+"t": 14.854,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.68
+},
+{
+"t": 14.858,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0035,
+"x": 0.43
+},
+{
+"t": 14.866,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.09
+},
+{
+"t": 14.912,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.11
+},
+{
+"t": 14.913,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 4.6,
+"vol": 0.0251,
+"x": 4.2
+},
+{
+"t": 14.923,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.68
+},
+{
+"t": 14.931,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 3.84
+},
+{
+"t": 14.95,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 1.37
+},
+{
+"t": 14.964,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.4,
+"vol": 0.0009,
+"x": 2.16
+},
+{
+"t": 14.965,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 4.6,
+"vol": 0.0251,
+"x": 3.77
+},
+{
+"t": 14.979,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.9,
+"vol": 0.0118,
+"x": 1.18
+},
+{
+"t": 14.995,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 5.0,
+"vol": 0.0136,
+"x": 1.46
+},
+{
+"t": 15.012,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 3.69
+},
+{
+"t": 15.042,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 3.25
+},
+{
+"t": 15.087,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 10.5,
+"vol": 0.2035,
+"x": 2.39
+},
+{
+"t": 15.089,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 3.76
+},
+{
+"t": 15.096,
+"kind": "part",
+"board": "OBC2",
+"size_mm": 20.3,
+"vol": 1.6542,
+"x": 3.05
+},
+{
+"t": 15.4,
+"kind": "current_on",
+"board": "OBC2"
+},
+{
+"t": 18.918,
+"kind": "part",
+"board": "CONN",
+"size_mm": 28.5,
+"vol": 1.9325,
+"x": -4.39
+},
+{
+"t": 18.922,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.17
+},
+{
+"t": 18.938,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.24
+},
+{
+"t": 18.974,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -3.47
+},
+{
+"t": 19.023,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.37
+},
+{
+"t": 19.038,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -4.49
+},
+{
+"t": 19.053,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -2.51
+},
+{
+"t": 19.066,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.52
+},
+{
+"t": 19.067,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.24
+},
+{
+"t": 19.088,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": -3.76
+},
+{
+"t": 19.088,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -3.45
+},
+{
+"t": 19.094,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -3.27
+},
+{
+"t": 19.095,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -3.45
+},
+{
+"t": 19.101,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.31
+},
+{
+"t": 19.101,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.05
+},
+{
+"t": 19.103,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": -2.63
+},
+{
+"t": 19.11,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.38
+},
+{
+"t": 19.116,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.28
+},
+{
+"t": 19.123,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.32
+},
+{
+"t": 19.13,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -2.76
+},
+{
+"t": 19.131,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.39
+},
+{
+"t": 19.132,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.9
+},
+{
+"t": 19.132,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": -4.11
+},
+{
+"t": 19.135,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.75
+},
+{
+"t": 19.137,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -2.13
+},
+{
+"t": 19.141,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.51
+},
+{
+"t": 19.144,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.54
+},
+{
+"t": 19.15,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.45
+},
+{
+"t": 19.161,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.24
+},
+{
+"t": 19.162,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -2.25
+},
+{
+"t": 19.164,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.13
+},
+{
+"t": 19.169,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.51
+},
+{
+"t": 19.171,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.3
+},
+{
+"t": 19.172,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -3.33
+},
+{
+"t": 19.178,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.28
+},
+{
+"t": 19.179,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -0.89
+},
+{
+"t": 19.181,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.82
+},
+{
+"t": 19.182,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.24
+},
+{
+"t": 19.184,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -2.31
+},
+{
+"t": 19.188,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.78
+},
+{
+"t": 19.189,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.16
+},
+{
+"t": 19.19,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -1.79
+},
+{
+"t": 19.191,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.89
+},
+{
+"t": 19.195,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.05
+},
+{
+"t": 19.198,
+"kind": "part",
+"board": "CONN",
+"size_mm": 4.0,
+"vol": 0.016,
+"x": -1.89
+},
+{
+"t": 19.202,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -1.36
+},
+{
+"t": 19.205,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.27
+},
+{
+"t": 19.205,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.22
+},
+{
+"t": 19.207,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.46
+},
+{
+"t": 19.209,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -4.14
+},
+{
+"t": 19.21,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.9
+},
+{
+"t": 19.21,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -3.45
+},
+{
+"t": 19.212,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -3.15
+},
+{
+"t": 19.214,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.88
+},
+{
+"t": 19.223,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -1.37
+},
+{
+"t": 19.226,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -3.46
+},
+{
+"t": 19.227,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -1.0
+},
+{
+"t": 19.231,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.5,
+"vol": 0.0126,
+"x": -0.55
+},
+{
+"t": 19.237,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -2.73
+},
+{
+"t": 19.242,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.62
+},
+{
+"t": 19.247,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.65
+},
+{
+"t": 19.258,
+"kind": "part",
+"board": "CONN",
+"size_mm": 28.6,
+"vol": 1.6315,
+"x": 0.0
+},
+{
+"t": 19.258,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.35
+},
+{
+"t": 19.259,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.01
+},
+{
+"t": 19.259,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.37
+},
+{
+"t": 19.265,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -2.36
+},
+{
+"t": 19.267,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -2.83
+},
+{
+"t": 19.268,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.33
+},
+{
+"t": 19.269,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.9
+},
+{
+"t": 19.27,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.05
+},
+{
+"t": 19.272,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -1.36
+},
+{
+"t": 19.273,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -0.17
+},
+{
+"t": 19.276,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.74
+},
+{
+"t": 19.277,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.72
+},
+{
+"t": 19.277,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -0.4
+},
+{
+"t": 19.287,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -0.38
+},
+{
+"t": 19.288,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -2.66
+},
+{
+"t": 19.289,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.28
+},
+{
+"t": 19.306,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -3.07
+},
+{
+"t": 19.308,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.98
+},
+{
+"t": 19.308,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.85
+},
+{
+"t": 19.31,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -2.05
+},
+{
+"t": 19.312,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.97
+},
+{
+"t": 19.312,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 0.02
+},
+{
+"t": 19.313,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.77
+},
+{
+"t": 19.316,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -2.36
+},
+{
+"t": 19.32,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -3.26
+},
+{
+"t": 19.322,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -3.26
+},
+{
+"t": 19.323,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -2.18
+},
+{
+"t": 19.323,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.3
+},
+{
+"t": 19.33,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.28
+},
+{
+"t": 19.33,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.59
+},
+{
+"t": 19.337,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.71
+},
+{
+"t": 19.344,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.43
+},
+{
+"t": 19.345,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.34
+},
+{
+"t": 19.347,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -1.36
+},
+{
+"t": 19.35,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.6
+},
+{
+"t": 19.351,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.26
+},
+{
+"t": 19.354,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -1.21
+},
+{
+"t": 19.358,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -0.29
+},
+{
+"t": 19.359,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.99
+},
+{
+"t": 19.359,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.68
+},
+{
+"t": 19.36,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 0.26
+},
+{
+"t": 19.364,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -3.08
+},
+{
+"t": 19.365,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 0.4
+},
+{
+"t": 19.367,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.31
+},
+{
+"t": 19.374,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.82
+},
+{
+"t": 19.376,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.44
+},
+{
+"t": 19.377,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 0.88
+},
+{
+"t": 19.377,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -0.97
+},
+{
+"t": 19.379,
+"kind": "part",
+"board": "CONN",
+"size_mm": 6.5,
+"vol": 0.0362,
+"x": -1.91
+},
+{
+"t": 19.38,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -2.35
+},
+{
+"t": 19.38,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.85
+},
+{
+"t": 19.383,
+"kind": "part",
+"board": "CONN",
+"size_mm": 28.5,
+"vol": 1.9325,
+"x": -4.39
+},
+{
+"t": 19.387,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.73
+},
+{
+"t": 19.394,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.74
+},
+{
+"t": 19.397,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 1.62
+},
+{
+"t": 19.403,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.68
+},
+{
+"t": 19.406,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.37
+},
+{
+"t": 19.407,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -0.12
+},
+{
+"t": 19.408,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -2.36
+},
+{
+"t": 19.41,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.64
+},
+{
+"t": 19.411,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.19
+},
+{
+"t": 19.414,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -0.39
+},
+{
+"t": 19.417,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": -3.4
+},
+{
+"t": 19.417,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.8
+},
+{
+"t": 19.419,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 1.96
+},
+{
+"t": 19.42,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.44
+},
+{
+"t": 19.421,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -3.33
+},
+{
+"t": 19.422,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.44
+},
+{
+"t": 19.422,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.57
+},
+{
+"t": 19.422,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 1.83
+},
+{
+"t": 19.424,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.68
+},
+{
+"t": 19.425,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -4.05
+},
+{
+"t": 19.426,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -3.26
+},
+{
+"t": 19.43,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.4
+},
+{
+"t": 19.43,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.43
+},
+{
+"t": 19.431,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.92
+},
+{
+"t": 19.435,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.7
+},
+{
+"t": 19.436,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.32
+},
+{
+"t": 19.438,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.65
+},
+{
+"t": 19.44,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -1.36
+},
+{
+"t": 19.44,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.09
+},
+{
+"t": 19.441,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -0.88
+},
+{
+"t": 19.443,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -2.22
+},
+{
+"t": 19.444,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.71
+},
+{
+"t": 19.444,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.11
+},
+{
+"t": 19.447,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.39
+},
+{
+"t": 19.45,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.17
+},
+{
+"t": 19.456,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -2.11
+},
+{
+"t": 19.457,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.83
+},
+{
+"t": 19.457,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.48
+},
+{
+"t": 19.461,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.63
+},
+{
+"t": 19.461,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -0.41
+},
+{
+"t": 19.464,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 0.19
+},
+{
+"t": 19.465,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.31
+},
+{
+"t": 19.465,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.6
+},
+{
+"t": 19.466,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -4.24
+},
+{
+"t": 19.467,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.22
+},
+{
+"t": 19.468,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.2
+},
+{
+"t": 19.468,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -0.85
+},
+{
+"t": 19.47,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 0.59
+},
+{
+"t": 19.473,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.91
+},
+{
+"t": 19.473,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -0.86
+},
+{
+"t": 19.475,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 0.07
+},
+{
+"t": 19.475,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -1.05
+},
+{
+"t": 19.476,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -3.14
+},
+{
+"t": 19.477,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.27
+},
+{
+"t": 19.477,
+"kind": "part",
+"board": "CONN",
+"size_mm": 4.0,
+"vol": 0.016,
+"x": -0.38
+},
+{
+"t": 19.482,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.33
+},
+{
+"t": 19.482,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 2.22
+},
+{
+"t": 19.483,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -4.24
+},
+{
+"t": 19.487,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.99
+},
+{
+"t": 19.489,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.33
+},
+{
+"t": 19.491,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.63
+},
+{
+"t": 19.492,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.09
+},
+{
+"t": 19.495,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -3.14
+},
+{
+"t": 19.497,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -1.06
+},
+{
+"t": 19.498,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.57
+},
+{
+"t": 19.498,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.01
+},
+{
+"t": 19.5,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.63
+},
+{
+"t": 19.503,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -0.7
+},
+{
+"t": 19.505,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.98
+},
+{
+"t": 19.51,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": -2.34
+},
+{
+"t": 19.51,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 0.75
+},
+{
+"t": 19.511,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.35
+},
+{
+"t": 19.511,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 1.8
+},
+{
+"t": 19.511,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.54
+},
+{
+"t": 19.512,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -0.83
+},
+{
+"t": 19.512,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.9
+},
+{
+"t": 19.514,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -0.71
+},
+{
+"t": 19.514,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.93
+},
+{
+"t": 19.521,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -3.45
+},
+{
+"t": 19.523,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 0.56
+},
+{
+"t": 19.523,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.91
+},
+{
+"t": 19.524,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": -1.52
+},
+{
+"t": 19.528,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.88
+},
+{
+"t": 19.529,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 2.39
+},
+{
+"t": 19.529,
+"kind": "part",
+"board": "CONN",
+"size_mm": 6.5,
+"vol": 0.0362,
+"x": 1.21
+},
+{
+"t": 19.531,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 0.44
+},
+{
+"t": 19.535,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -1.8
+},
+{
+"t": 19.536,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.95
+},
+{
+"t": 19.537,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.11
+},
+{
+"t": 19.539,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.38
+},
+{
+"t": 19.54,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -0.99
+},
+{
+"t": 19.54,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 1.83
+},
+{
+"t": 19.54,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.0
+},
+{
+"t": 19.542,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.31
+},
+{
+"t": 19.55,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.45
+},
+{
+"t": 19.551,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.08
+},
+{
+"t": 19.552,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -3.05
+},
+{
+"t": 19.557,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 2.7
+},
+{
+"t": 19.557,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 1.83
+},
+{
+"t": 19.558,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.26
+},
+{
+"t": 19.559,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.57
+},
+{
+"t": 19.56,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -3.46
+},
+{
+"t": 19.561,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -2.0
+},
+{
+"t": 19.562,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.53
+},
+{
+"t": 19.563,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -0.39
+},
+{
+"t": 19.565,
+"kind": "part",
+"board": "CONN",
+"size_mm": 28.5,
+"vol": 1.9325,
+"x": 0.08
+},
+{
+"t": 19.567,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.14
+},
+{
+"t": 19.568,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.33
+},
+{
+"t": 19.569,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 3.32
+},
+{
+"t": 19.571,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -2.67
+},
+{
+"t": 19.572,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.86
+},
+{
+"t": 19.572,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.2
+},
+{
+"t": 19.573,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.83
+},
+{
+"t": 19.576,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 2.45
+},
+{
+"t": 19.576,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 3.1
+},
+{
+"t": 19.576,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.23
+},
+{
+"t": 19.579,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.9,
+"vol": 0.0086,
+"x": 2.5
+},
+{
+"t": 19.579,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.37
+},
+{
+"t": 19.582,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -1.25
+},
+{
+"t": 19.583,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -2.22
+},
+{
+"t": 19.584,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -0.72
+},
+{
+"t": 19.584,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 2.4
+},
+{
+"t": 19.587,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 0.76
+},
+{
+"t": 19.587,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.36
+},
+{
+"t": 19.589,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.77
+},
+{
+"t": 19.589,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.02
+},
+{
+"t": 19.591,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 1.02
+},
+{
+"t": 19.592,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 2.14
+},
+{
+"t": 19.593,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.67
+},
+{
+"t": 19.593,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -2.23
+},
+{
+"t": 19.593,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.51
+},
+{
+"t": 19.594,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -1.13
+},
+{
+"t": 19.595,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.84
+},
+{
+"t": 19.596,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.84
+},
+{
+"t": 19.597,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 1.81
+},
+{
+"t": 19.597,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 1.88
+},
+{
+"t": 19.597,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.09
+},
+{
+"t": 19.599,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 3.3
+},
+{
+"t": 19.599,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 1.81
+},
+{
+"t": 19.602,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.73
+},
+{
+"t": 19.604,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 0.75
+},
+{
+"t": 19.608,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.27
+},
+{
+"t": 19.611,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -2.35
+},
+{
+"t": 19.611,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.66
+},
+{
+"t": 19.614,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.97
+},
+{
+"t": 19.615,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 2.79
+},
+{
+"t": 19.616,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.75
+},
+{
+"t": 19.618,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -3.38
+},
+{
+"t": 19.618,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.66
+},
+{
+"t": 19.62,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.03
+},
+{
+"t": 19.62,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.28
+},
+{
+"t": 19.621,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.9
+},
+{
+"t": 19.621,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.4
+},
+{
+"t": 19.622,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 0.23
+},
+{
+"t": 19.623,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.39
+},
+{
+"t": 19.623,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.08
+},
+{
+"t": 19.625,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.55
+},
+{
+"t": 19.626,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.89
+},
+{
+"t": 19.63,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.08
+},
+{
+"t": 19.632,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -2.66
+},
+{
+"t": 19.633,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.08
+},
+{
+"t": 19.635,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": -1.03
+},
+{
+"t": 19.638,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.29
+},
+{
+"t": 19.642,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.5,
+"vol": 0.0126,
+"x": -2.11
+},
+{
+"t": 19.643,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.25
+},
+{
+"t": 19.646,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.27
+},
+{
+"t": 19.646,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 2.19
+},
+{
+"t": 19.646,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.34
+},
+{
+"t": 19.651,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -0.8
+},
+{
+"t": 19.652,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.63
+},
+{
+"t": 19.653,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": -1.5
+},
+{
+"t": 19.657,
+"kind": "part",
+"board": "CONN",
+"size_mm": 6.5,
+"vol": 0.0362,
+"x": -0.37
+},
+{
+"t": 19.658,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": -1.8
+},
+{
+"t": 19.66,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.28
+},
+{
+"t": 19.661,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 2.25
+},
+{
+"t": 19.667,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -0.84
+},
+{
+"t": 19.667,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -0.12
+},
+{
+"t": 19.668,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.71
+},
+{
+"t": 19.669,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.35
+},
+{
+"t": 19.67,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": -2.86
+},
+{
+"t": 19.675,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 3.31
+},
+{
+"t": 19.681,
+"kind": "part",
+"board": "CONN",
+"size_mm": 4.0,
+"vol": 0.016,
+"x": 1.2
+},
+{
+"t": 19.681,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 1.82
+},
+{
+"t": 19.682,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.9,
+"vol": 0.0086,
+"x": 2.49
+},
+{
+"t": 19.683,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -2.26
+},
+{
+"t": 19.685,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -2.35
+},
+{
+"t": 19.685,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": -1.81
+},
+{
+"t": 19.687,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.08
+},
+{
+"t": 19.687,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 0.72
+},
+{
+"t": 19.688,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": -0.71
+},
+{
+"t": 19.688,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 0.19
+},
+{
+"t": 19.688,
+"kind": "part",
+"board": "CONN",
+"size_mm": 28.5,
+"vol": 1.9325,
+"x": 4.41
+},
+{
+"t": 19.688,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.13
+},
+{
+"t": 19.689,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 2.99
+},
+{
+"t": 19.692,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 0.56
+},
+{
+"t": 19.693,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": -1.61
+},
+{
+"t": 19.693,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 2.18
+},
+{
+"t": 19.694,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -0.57
+},
+{
+"t": 19.698,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 3.58
+},
+{
+"t": 19.701,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.09
+},
+{
+"t": 19.702,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.0
+},
+{
+"t": 19.703,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": -2.36
+},
+{
+"t": 19.703,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 2.01
+},
+{
+"t": 19.708,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 2.5
+},
+{
+"t": 19.71,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.25
+},
+{
+"t": 19.713,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.03
+},
+{
+"t": 19.715,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 2.95
+},
+{
+"t": 19.716,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": -1.37
+},
+{
+"t": 19.718,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -1.43
+},
+{
+"t": 19.722,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.67
+},
+{
+"t": 19.722,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.5,
+"vol": 0.0126,
+"x": 2.48
+},
+{
+"t": 19.722,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.93
+},
+{
+"t": 19.723,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.48
+},
+{
+"t": 19.726,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.5
+},
+{
+"t": 19.728,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -1.37
+},
+{
+"t": 19.729,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.68
+},
+{
+"t": 19.73,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -0.79
+},
+{
+"t": 19.741,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 2.49
+},
+{
+"t": 19.742,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 0.78
+},
+{
+"t": 19.745,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 1.8
+},
+{
+"t": 19.746,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 1.06
+},
+{
+"t": 19.756,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.11
+},
+{
+"t": 19.766,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 1.7
+},
+{
+"t": 19.768,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": -0.07
+},
+{
+"t": 19.771,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -1.06
+},
+{
+"t": 19.773,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.11
+},
+{
+"t": 19.776,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.59
+},
+{
+"t": 19.776,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 4.24
+},
+{
+"t": 19.777,
+"kind": "part",
+"board": "CONN",
+"size_mm": 4.0,
+"vol": 0.016,
+"x": 2.69
+},
+{
+"t": 19.778,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.9,
+"vol": 0.0086,
+"x": 2.5
+},
+{
+"t": 19.781,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.17
+},
+{
+"t": 19.781,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": -1.37
+},
+{
+"t": 19.783,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 3.01
+},
+{
+"t": 19.789,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 2.96
+},
+{
+"t": 19.79,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 1.82
+},
+{
+"t": 19.798,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 1.99
+},
+{
+"t": 19.802,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": -0.78
+},
+{
+"t": 19.805,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.28
+},
+{
+"t": 19.805,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.04
+},
+{
+"t": 19.806,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.29
+},
+{
+"t": 19.807,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 2.33
+},
+{
+"t": 19.816,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 0.42
+},
+{
+"t": 19.817,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.28
+},
+{
+"t": 19.822,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.12
+},
+{
+"t": 19.822,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 0.59
+},
+{
+"t": 19.826,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 3.06
+},
+{
+"t": 19.833,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 1.12
+},
+{
+"t": 19.84,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.51
+},
+{
+"t": 19.842,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 1.57
+},
+{
+"t": 19.842,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.0
+},
+{
+"t": 19.844,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.46
+},
+{
+"t": 19.848,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 0.78
+},
+{
+"t": 19.851,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.17
+},
+{
+"t": 19.853,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.77
+},
+{
+"t": 19.855,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 2.24
+},
+{
+"t": 19.864,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.87
+},
+{
+"t": 19.867,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 1.95
+},
+{
+"t": 19.871,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 1.77
+},
+{
+"t": 19.872,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.36
+},
+{
+"t": 19.877,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.27
+},
+{
+"t": 19.877,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.65
+},
+{
+"t": 19.878,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.21
+},
+{
+"t": 19.879,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 0.37
+},
+{
+"t": 19.879,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 1.65
+},
+{
+"t": 19.882,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.32
+},
+{
+"t": 19.882,
+"kind": "part",
+"board": "CONN",
+"size_mm": 28.5,
+"vol": 1.9325,
+"x": 4.4
+},
+{
+"t": 19.883,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 0.57
+},
+{
+"t": 19.887,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.5,
+"vol": 0.0126,
+"x": 1.02
+},
+{
+"t": 19.889,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 1.79
+},
+{
+"t": 19.891,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 0.59
+},
+{
+"t": 19.894,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.51
+},
+{
+"t": 19.896,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.51
+},
+{
+"t": 19.896,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 0.86
+},
+{
+"t": 19.897,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 4.16
+},
+{
+"t": 19.897,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 0.67
+},
+{
+"t": 19.898,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 2.11
+},
+{
+"t": 19.899,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.35
+},
+{
+"t": 19.905,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.07
+},
+{
+"t": 19.909,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.54
+},
+{
+"t": 19.912,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.21
+},
+{
+"t": 19.913,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.54
+},
+{
+"t": 19.914,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 1.0
+},
+{
+"t": 19.918,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.1
+},
+{
+"t": 19.921,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 2.33
+},
+{
+"t": 19.922,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.76
+},
+{
+"t": 19.924,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 2.08
+},
+{
+"t": 19.926,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 3.33
+},
+{
+"t": 19.929,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 1.1
+},
+{
+"t": 19.934,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.02
+},
+{
+"t": 19.935,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.81
+},
+{
+"t": 19.936,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0013,
+"x": 3.46
+},
+{
+"t": 19.937,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.78
+},
+{
+"t": 19.941,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.19
+},
+{
+"t": 19.944,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.42
+},
+{
+"t": 19.944,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.001,
+"x": 2.67
+},
+{
+"t": 19.945,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.14
+},
+{
+"t": 19.946,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.27
+},
+{
+"t": 19.948,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.13
+},
+{
+"t": 19.948,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 1.29
+},
+{
+"t": 19.951,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.08
+},
+{
+"t": 19.952,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.08
+},
+{
+"t": 19.953,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.11
+},
+{
+"t": 19.954,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.41
+},
+{
+"t": 19.964,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.22
+},
+{
+"t": 19.966,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.77
+},
+{
+"t": 19.966,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 3.59
+},
+{
+"t": 19.972,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.24
+},
+{
+"t": 19.975,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.7
+},
+{
+"t": 19.975,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.31
+},
+{
+"t": 19.978,
+"kind": "part",
+"board": "CONN",
+"size_mm": 6.5,
+"vol": 0.0362,
+"x": 2.63
+},
+{
+"t": 19.978,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.02
+},
+{
+"t": 19.983,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 3.3
+},
+{
+"t": 19.984,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.43
+},
+{
+"t": 19.986,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.16
+},
+{
+"t": 19.991,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0032,
+"x": 1.75
+},
+{
+"t": 19.993,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 3.16
+},
+{
+"t": 19.996,
+"kind": "part",
+"board": "CONN",
+"size_mm": 5.0,
+"vol": 0.0482,
+"x": 3.1
+},
+{
+"t": 19.999,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 2.38
+},
+{
+"t": 20.0,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 2.58
+},
+{
+"t": 20.011,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.24
+},
+{
+"t": 20.012,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.27
+},
+{
+"t": 20.022,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 1.7
+},
+{
+"t": 20.023,
+"kind": "part",
+"board": "CONN",
+"size_mm": 3.9,
+"vol": 0.0086,
+"x": 2.49
+},
+{
+"t": 20.026,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.28
+},
+{
+"t": 20.037,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 3.47
+},
+{
+"t": 20.039,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 2.59
+},
+{
+"t": 20.039,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.15
+},
+{
+"t": 20.041,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 2.64
+},
+{
+"t": 20.045,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.89
+},
+{
+"t": 20.046,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 3.48
+},
+{
+"t": 20.047,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.31
+},
+{
+"t": 20.048,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 2.83
+},
+{
+"t": 20.05,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 1.92
+},
+{
+"t": 20.058,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 3.06
+},
+{
+"t": 20.059,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 2.26
+},
+{
+"t": 20.068,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.17
+},
+{
+"t": 20.073,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.63
+},
+{
+"t": 20.074,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 4.16
+},
+{
+"t": 20.079,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.1,
+"vol": 0.0027,
+"x": 2.69
+},
+{
+"t": 20.09,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.13
+},
+{
+"t": 20.092,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.4,
+"vol": 0.001,
+"x": 2.4
+},
+{
+"t": 20.096,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 3.57
+},
+{
+"t": 20.097,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 3.77
+},
+{
+"t": 20.097,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0003,
+"x": 2.48
+},
+{
+"t": 20.099,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 3.18
+},
+{
+"t": 20.109,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0021,
+"x": 2.7
+},
+{
+"t": 20.122,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0046,
+"x": 3.43
+},
+{
+"t": 20.138,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.03
+},
+{
+"t": 20.138,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.2,
+"vol": 0.0015,
+"x": 3.23
+},
+{
+"t": 20.139,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 4.13
+},
+{
+"t": 20.162,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.37
+},
+{
+"t": 20.162,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 3.63
+},
+{
+"t": 20.164,
+"kind": "part",
+"board": "CONN",
+"size_mm": 2.0,
+"vol": 0.0015,
+"x": 3.58
+},
+{
+"t": 20.193,
+"kind": "part",
+"board": "CONN",
+"size_mm": 10.2,
+"vol": 0.0643,
+"x": 4.16
+},
+{
+"t": 20.205,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.03
+},
+{
+"t": 20.212,
+"kind": "part",
+"board": "CONN",
+"size_mm": 1.3,
+"vol": 0.0006,
+"x": 4.27
+},
+{
+"t": 20.231,
+"kind": "part",
+"board": "CONN",
+"size_mm": 11.5,
+"vol": 0.0047,
+"x": 4.54
+},
+{
+"t": 20.4,
+"kind": "current_on",
+"board": "CONN"
+},
+{
+"t": 24.04,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": -2.97
+},
+{
+"t": 24.1,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": -4.18
+},
+{
+"t": 24.101,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": -3.07
+},
+{
+"t": 24.117,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": -2.63
+},
+{
+"t": 24.119,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": -1.99
+},
+{
+"t": 24.139,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": -2.87
+},
+{
+"t": 24.146,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": -3.58
+},
+{
+"t": 24.152,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.1,
+"vol": 0.0003,
+"x": -2.94
+},
+{
+"t": 24.168,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.6,
+"vol": 0.0103,
+"x": -1.33
+},
+{
+"t": 24.182,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.5,
+"vol": 0.0188,
+"x": -1.91
+},
+{
+"t": 24.191,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.5,
+"vol": 0.0188,
+"x": -3.1
+},
+{
+"t": 24.193,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.4,
+"vol": 0.0147,
+"x": -5.59
+},
+{
+"t": 24.196,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": -2.63
+},
+{
+"t": 24.205,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": -2.57
+},
+{
+"t": 24.209,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.4,
+"vol": 0.0147,
+"x": -4.99
+},
+{
+"t": 24.218,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": -2.67
+},
+{
+"t": 24.234,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": -2.38
+},
+{
+"t": 24.237,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.1,
+"vol": 0.011,
+"x": -1.83
+},
+{
+"t": 24.268,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": -2.87
+},
+{
+"t": 24.279,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": -2.26
+},
+{
+"t": 24.29,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": -0.44
+},
+{
+"t": 24.321,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": -2.13
+},
+{
+"t": 24.334,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": -2.73
+},
+{
+"t": 24.349,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": -2.39
+},
+{
+"t": 24.362,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": -2.82
+},
+{
+"t": 24.364,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": -0.84
+},
+{
+"t": 24.373,
+"kind": "part",
+"board": "DANT",
+"size_mm": 10.7,
+"vol": 0.5196,
+"x": -2.09
+},
+{
+"t": 24.385,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 0.46
+},
+{
+"t": 24.388,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.6,
+"vol": 0.0103,
+"x": 0.35
+},
+{
+"t": 24.398,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.42
+},
+{
+"t": 24.41,
+"kind": "part",
+"board": "DANT",
+"size_mm": 35.5,
+"vol": 3.0991,
+"x": -3.94
+},
+{
+"t": 24.413,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 0.28
+},
+{
+"t": 24.417,
+"kind": "part",
+"board": "DANT",
+"size_mm": 10.7,
+"vol": 0.5196,
+"x": 0.1
+},
+{
+"t": 24.43,
+"kind": "part",
+"board": "DANT",
+"size_mm": 10.7,
+"vol": 0.5196,
+"x": -0.11
+},
+{
+"t": 24.432,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.02
+},
+{
+"t": 24.433,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.92
+},
+{
+"t": 24.444,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.4,
+"vol": 0.0034,
+"x": -2.61
+},
+{
+"t": 24.453,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": 0.8
+},
+{
+"t": 24.455,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": -2.67
+},
+{
+"t": 24.456,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 2.57
+},
+{
+"t": 24.461,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0016,
+"x": 1.22
+},
+{
+"t": 24.47,
+"kind": "part",
+"board": "DANT",
+"size_mm": 100.4,
+"vol": 59.7149,
+"x": -5.01
+},
+{
+"t": 24.472,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": -0.61
+},
+{
+"t": 24.473,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": 0.74
+},
+{
+"t": 24.492,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": 2.61
+},
+{
+"t": 24.492,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.16
+},
+{
+"t": 24.509,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": -2.39
+},
+{
+"t": 24.511,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.33
+},
+{
+"t": 24.519,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": -2.96
+},
+{
+"t": 24.525,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.73
+},
+{
+"t": 24.525,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.5,
+"vol": 0.0188,
+"x": -2.18
+},
+{
+"t": 24.542,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": 2.67
+},
+{
+"t": 24.547,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": -0.07
+},
+{
+"t": 24.553,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": 2.61
+},
+{
+"t": 24.554,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -1.63
+},
+{
+"t": 24.561,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": 0.82
+},
+{
+"t": 24.573,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": -2.38
+},
+{
+"t": 24.578,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": -1.63
+},
+{
+"t": 24.582,
+"kind": "part",
+"board": "DANT",
+"size_mm": 13.8,
+"vol": 0.2715,
+"x": -0.11
+},
+{
+"t": 24.588,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.29
+},
+{
+"t": 24.591,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.23
+},
+{
+"t": 24.607,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": -2.33
+},
+{
+"t": 24.609,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.4,
+"vol": 0.0147,
+"x": 3.32
+},
+{
+"t": 24.61,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.39
+},
+{
+"t": 24.616,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": -0.07
+},
+{
+"t": 24.618,
+"kind": "part",
+"board": "DANT",
+"size_mm": 14.1,
+"vol": 0.3162,
+"x": 0.24
+},
+{
+"t": 24.621,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 0.8
+},
+{
+"t": 24.621,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.1,
+"vol": 0.011,
+"x": -1.55
+},
+{
+"t": 24.636,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": 2.98
+},
+{
+"t": 24.637,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": -2.26
+},
+{
+"t": 24.64,
+"kind": "part",
+"board": "DANT",
+"size_mm": 14.4,
+"vol": 2.2549,
+"x": 1.78
+},
+{
+"t": 24.654,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.05
+},
+{
+"t": 24.656,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": 2.56
+},
+{
+"t": 24.657,
+"kind": "part",
+"board": "DANT",
+"size_mm": 10.7,
+"vol": 0.5196,
+"x": 2.09
+},
+{
+"t": 24.657,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.3
+},
+{
+"t": 24.659,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": -0.3
+},
+{
+"t": 24.666,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -2.39
+},
+{
+"t": 24.672,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 1.42
+},
+{
+"t": 24.677,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": -2.73
+},
+{
+"t": 24.691,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.28
+},
+{
+"t": 24.718,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.92
+},
+{
+"t": 24.721,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 0.46
+},
+{
+"t": 24.722,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": -0.46
+},
+{
+"t": 24.728,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": 2.85
+},
+{
+"t": 24.73,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.6,
+"vol": 0.0103,
+"x": 1.84
+},
+{
+"t": 24.734,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": 0.59
+},
+{
+"t": 24.739,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.4,
+"vol": 0.0147,
+"x": 2.71
+},
+{
+"t": 24.739,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.46
+},
+{
+"t": 24.739,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 3.46
+},
+{
+"t": 24.747,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": 2.81
+},
+{
+"t": 24.749,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 2.33
+},
+{
+"t": 24.75,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 2.85
+},
+{
+"t": 24.758,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 3.47
+},
+{
+"t": 24.771,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": 2.3
+},
+{
+"t": 24.778,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 1.33
+},
+{
+"t": 24.779,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.23
+},
+{
+"t": 24.78,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.29
+},
+{
+"t": 24.793,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": 0.05
+},
+{
+"t": 24.801,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.42
+},
+{
+"t": 24.802,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 1.33
+},
+{
+"t": 24.806,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": 0.28
+},
+{
+"t": 24.809,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 2.11
+},
+{
+"t": 24.812,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": 2.98
+},
+{
+"t": 24.813,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.3,
+"vol": 0.0098,
+"x": 3.06
+},
+{
+"t": 24.82,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": -0.44
+},
+{
+"t": 24.828,
+"kind": "part",
+"board": "DANT",
+"size_mm": 11.6,
+"vol": 0.1533,
+"x": 2.67
+},
+{
+"t": 24.834,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": 4.2
+},
+{
+"t": 24.836,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.98
+},
+{
+"t": 24.837,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.73
+},
+{
+"t": 24.838,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.23
+},
+{
+"t": 24.84,
+"kind": "part",
+"board": "DANT",
+"size_mm": 3.6,
+"vol": 0.0185,
+"x": 1.41
+},
+{
+"t": 24.847,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.16
+},
+{
+"t": 24.847,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 1.42
+},
+{
+"t": 24.853,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.23
+},
+{
+"t": 24.854,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 2.36
+},
+{
+"t": 24.855,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 1.65
+},
+{
+"t": 24.878,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": -0.07
+},
+{
+"t": 24.881,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.23
+},
+{
+"t": 24.883,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0014,
+"x": 0.02
+},
+{
+"t": 24.894,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 0.74
+},
+{
+"t": 24.9,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.94
+},
+{
+"t": 24.9,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.7,
+"vol": 0.0041,
+"x": 3.47
+},
+{
+"t": 24.921,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 2.61
+},
+{
+"t": 24.924,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.64
+},
+{
+"t": 24.932,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.33
+},
+{
+"t": 24.937,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0013,
+"x": 2.22
+},
+{
+"t": 24.937,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 2.94
+},
+{
+"t": 24.961,
+"kind": "part",
+"board": "DANT",
+"size_mm": 4.0,
+"vol": 0.0126,
+"x": 1.03
+},
+{
+"t": 24.961,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.64
+},
+{
+"t": 24.962,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": 0.99
+},
+{
+"t": 24.982,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 1.65
+},
+{
+"t": 24.987,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.7,
+"vol": 0.0015,
+"x": 2.11
+},
+{
+"t": 24.994,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 3.1
+},
+{
+"t": 25.0,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 2.33
+},
+{
+"t": 25.011,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0007,
+"x": 2.98
+},
+{
+"t": 25.018,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.9,
+"vol": 0.0063,
+"x": 2.61
+},
+{
+"t": 25.048,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.1
+},
+{
+"t": 25.096,
+"kind": "part",
+"board": "DANT",
+"size_mm": 28.5,
+"vol": 1.9325,
+"x": 4.39
+},
+{
+"t": 25.099,
+"kind": "part",
+"board": "DANT",
+"size_mm": 4.0,
+"vol": 0.0128,
+"x": 3.31
+},
+{
+"t": 25.115,
+"kind": "part",
+"board": "DANT",
+"size_mm": 1.6,
+"vol": 0.0006,
+"x": 3.23
+},
+{
+"t": 25.127,
+"kind": "part",
+"board": "DANT",
+"size_mm": 2.0,
+"vol": 0.0012,
+"x": 3.6
+},
+{
+"t": 25.4,
+"kind": "current_on",
+"board": "DANT"
+},
+{
+"t": 33.4,
+"kind": "structure_base",
+"n": 3
+},
+{
+"t": 34.0,
+"kind": "structure_rails",
+"n": 4
+},
+{
+"t": 35.0,
+"kind": "structure_plates",
+"n": 36
+},
+{
+"t": 39.5,
+"kind": "structure_payload",
+"n": 132
+},
+{
+"t": 40.6,
+"kind": "structure_hinge",
+"n": 20
+},
+{
+"t": 40.9,
+"kind": "structure_panels",
+"n": 96
+},
+{
+"t": 41.7,
+"kind": "structure_dpanels",
+"n": 200
+}
+]

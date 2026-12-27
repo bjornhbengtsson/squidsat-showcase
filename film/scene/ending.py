@@ -9,18 +9,19 @@ import board_scene as B,luminosity as LM
 from bisect import bisect_right
 def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
-T=dict(uncurl=56.4,panels=58.4,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
+T=dict(uncurl=56.4,panels=59.0,tx=65.4,ground=67.4,ack=68.4,fade=71.6,end=72.6)
 FR=lambda t:72+(min(t,63.6)-46.6)*30      # film time -> frame of the deploy shot, which starts 2.4 s in
 SHIFT=12.0                         # the release keeps the original's wait and ends in the dark, so everything here plays 12 s later in the film than this file's own clock
 # After the station's window frame has covered the lens: black, stars appear one by one, SquidSat glides in from the lower left and
 # the camera goes with it, tilting down until Earth rises. Then the antennas.
 DARK,GLIDE,SETTLE,OUT=48.4,50.3,57.9,62.6
-SPIN=((-.5351914,.0088469,.8446845),.0446396)      # SquidSat's slow tumble: axis, rad/s
+REF=71.0                            # moment the free tumble passes through the attitude the glass view and the camera were built around
+PHY=np.load(HERE+'/deploy.npz')     # antennas, panels and the body's reaction, integrated by deploy_physics.py
 QUARTER=1.73                       # quarter wave at 433 MHz = 17.3 cm; 1 unit = 10 cm
-LAST=104.2                          # back to this view after the science: Luminosity's board is still out, one last pulse, then the final orbit
+LAST=110.6                          # back to this view after the science: Luminosity's board is still out, one last pulse, then the final orbit
 # Final orbit: the camera swings left until the station is gone and Earth lies beneath, then sinks below SquidSat and looks up past
 # it, so only deep space is left. It holds, still drifting, and fades to black.
-PAN,SET,FADE,BLACK=105.8,120.0,124.4,128.0
+PAN,SET,FADE,BLACK=112.2,126.4,130.8,134.4
 RE,ZC=6371,-6791                   # Earth, 1 unit = 1 km here: SquidSat is 421 km up
 # Downlink geometry. Four quarter-wave arms fed 90 degrees apart (a turnstile) radiate almost everywhere, so there is no beam:
 # the cone is the part of that sphere that reaches ground which can see SquidSat at least MASK degrees above its horizon.
@@ -59,7 +60,7 @@ class Ending:
         cam=s.cam0=sc.camera;cd=cam.data.copy();cd.animation_data_clear();s.cam=bpy.data.objects.new('Ending cam',cd);sc.collection.objects.link(s.cam);cd.shift_x=cd.shift_y=0;cd.dof.use_dof=False
         # take over everything the old follow shot animated, so nothing changes hands part-way
         for n in('Plate p','Plate q'):bpy.data.objects.remove(bpy.data.objects[n])       # the old footage backdrop
-        s.Mf=s.sat.matrix_world.copy();s.sat.animation_data_clear();s.sat.rotation_mode='QUATERNION'
+        s.Mf=s.sat.matrix_world.copy();s.sat.animation_data_clear();s._hinges();s.sat.rotation_mode='QUATERNION'
         for n,v in(('Sun',4.92),('Footage fill',0)):l=bpy.data.objects[n].data;l.animation_data_clear();l.energy=v
         s.mp=bpy.data.materials['Earth'].node_tree.nodes['Ground track'];s.map0=Vector(s.mp.inputs['Location'].default_value);bpy.data.materials['Earth'].node_tree.animation_data_clear()
         cm=cam.matrix_world.copy();s.P0=cm.translation.copy();s.R0=cm.to_3x3();s.L0=cam.data.lens;s.F0=-(s.R0@Vector((0,0,1)));s.mid=s.Mf@Vector((0,0,-.3))
@@ -80,7 +81,7 @@ class Ending:
         # The body shadows part of the pattern. Start each trace on whichever antenna arm gives it a path that never touches
         # SquidSat, on screen or in space; a direction with no such path is in shadow and is left out.
         import cv2
-        s.pose(72,line=False);M=np.array(s.M);arms=[]
+        s.pose(67.9,line=False);M=np.array(s.sat.matrix_world);arms=[]
         hid=[o for o in s.sc.objects if o.name.startswith('Antenna') and o.type=='CURVE']
         for o in hid:o.hide_viewport=True
         for o in s.sc.objects:                                                   # backdrop planes and the signal itself are not obstacles
@@ -108,6 +109,7 @@ class Ending:
                 if best is not None and use<2:break
             if best is None:s.gain[j]=0
             else:s.O[j],s.D[j],s.R[j]=best
+        Mi=np.linalg.inv(np.array(s.sat.matrix_world));s.tgt=s.O+s.D*s.R[:,None];s.Ol=(np.c_[s.O,np.ones(len(s.O))]@Mi.T)[:,:3]
         print('traces kept',int((s.gain>0).sum()),'of',s.NT,'ground station',s.gain[0]>0)
     def _hermite(s,ks,x):
         t=[k[0] for k in ks];v=[Vector(k[1]) for k in ks]
@@ -118,9 +120,21 @@ class Ending:
             if j in(0,len(t)-1):return v[0]*0
             a,b=(v[j]-v[j-1])/(t[j]-t[j-1]),(v[j+1]-v[j])/(t[j+1]-t[j]);return Vector([0 if p*q<=0 else 2*p*q/(p+q) for p,q in zip(a,b)])
         return v[i]*(2*u**3-3*u*u+1)+tan(i)*h*(u**3-2*u*u+u)+v[i+1]*(3*u*u-2*u**3)+tan(i+1)*h*(u**3-u*u)
-    def _drift(s,t):        # SquidSat's tumble easing to a stop, and the ground sliding by underneath
-        a,b=61.0,65.0;x=min(max((t-a)/(b-a),0),1);left=(a-t+(b-a)/2) if t<a else (b-a)*(.5-x+x*x*x-x**4/2)       # integral of 1-smoothstep
-        s.sat.matrix_world=Matrix.Rotation(-SPIN[1]*left,4,Vector(SPIN[0]))@s.Mf
+    def _hinges(s):         # stowed and open angle of each panel hinge, then the old hand-made motion goes
+        s.piv=[o for o in bpy.data.objects if o.name.startswith('Hinge pivot')];v=[]
+        for f in(250,582):s.sc.frame_set(f);bpy.context.view_layer.update();v.append([tuple(o.rotation_axis_angle) for o in s.piv])
+        s.pva=[(np.array(a),np.array(b)) for a,b in zip(*v)]
+        for o in s.piv:o.animation_data_clear();o.rotation_mode='AXIS_ANGLE'
+        a=PHY['att'];s.att=a;s.an=np.arange(len(PHY['ant']))/240*float(PHY['slow'][0])
+    def _panels(s,t):
+        P=PHY['panel'];k=min(max(int((t-T['panels'])/.005),0),len(P)-1)
+        for o,(a,b),u in zip(s.piv,s.pva,P[k]):o.rotation_axis_angle=(float(a[0]+(b[0]-a[0])*u),*a[1:])
+    def _att(s,x):          # attitude and offset at x seconds after the panels let go
+        a=s.att;i=min(max(int(np.searchsorted(a[:,0],x)),1),len(a)-1);f=(x-a[i-1,0])/(a[i,0]-a[i-1,0]);q=lambda r:Matrix.Identity(3).to_quaternion().__class__((r[4],r[1],r[2],r[3]));return q(a[i-1]).slerp(q(a[i]),min(max(f,0),1)),Vector(a[i-1,5:]*(1-f)+a[i,5:]*f)*10
+    def _drift(s,t):        # free tumble the whole time: nothing outside touches SquidSat, so its momentum never changes
+        late=t>=106;x=t-T['panels'] if not late else t-(LAST-1)+30;x0=REF-T['panels'] if not late else 30
+        q0,c0=s._att(x0);q,c=s._att(x);L0,R0,_=s.Mf.decompose();G=R0@q0.inverted();cm=L0-(R0@c0)
+        s.sat.matrix_world=Matrix.Translation(cm+(G@q)@c)@(G@q).to_matrix().to_4x4();t=min(t,72)
         g=min(t,60)-63.6+(0 if t<60 else (min(t,66)-60)*.65+max(0,t-66)*.3);s.mp.inputs['Location'].default_value=s.map0+Vector((.0021,-.0042,0))*g
     def _open(s,t):
         F=s.F0;Q=s.P0+F*((s.mid-s.P0).dot(F));r=(Q-s.P0).length;az1,el1=math.atan2(F.y,F.x),math.asin(F.z);ez=lambda a,b:(lambda x:x*x*(3-2*x))(min(max((t-a)/(b-a),0),1))
@@ -151,21 +165,23 @@ class Ending:
         tr=lambda f:f.to_track_quat('-Z','Y');q0=F.to_track_quat('-Z','Y');dl=q0.inverted()@R0.to_quaternion();q=tr(f)@dl.slerp(Matrix.Identity(3).to_quaternion(),u)
         s.cam.matrix_world=Matrix.Translation(Q-f*d)@q.to_matrix().to_4x4()
     def pose(s,t,line=True):
-        late=t>=100;tf=t
+        late=t>=106;tf=t
         if late:t=t-LAST+T['tx']
         if late!=s.out:LM.extend(s.lm,1 if late else 0);s.out=late
         s.sc.frame_set(int(FR(t)),subframe=FR(t)%1);early=t<62.6;s.sc.camera=s.cam;s.cam.data.shift_x=0;s._drift(tf-0 if not late else tf)
         if early:s._open(t);s.cam.data.lens=s.L0;s._final(0,t)
-        # antennas: spring wire uncurls from a coil on the board edge to a straight quarter wave
+        s._panels(t if not late else 72)
+        # antennas: the simulated nitinol wire, from its stowed coil to a straight quarter wave with a fast, fading quiver
         for k,sp in enumerate(s.ant):
-            x=(t-T['uncurl']-.10*k)/1.5;u=0 if x<=0 else 1-math.exp(-4.2*x)*math.cos(9.5*x);kap=13*(1-u);a0=k*math.pi/2;q=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));p=q.copy();n=len(sp.points);ds=QUARTER/(n-1)
-            for i in range(n):
-                sp.points[i].co=(p.x,p.y,1.655+.02*math.sin(3*i/n)*(1-u),1);th=a0+kap*(i*ds);p+=Vector((math.cos(th),math.sin(th),0))*ds
+            x=(t if not late else 72)-T['uncurl']-.016*k;A=PHY['ant'];y=min(max(x,0)/float(PHY['slow'][0])*240,len(A)-1.001);th=A[int(y)]*(1-y%1)+A[int(y)+1]*(y%1);n=len(sp.points);nl=len(th);u=np.linspace(0,nl,n);thi=np.interp(u,np.arange(nl)+.5,th)
+            a0=k*math.pi/2;p=Vector((math.cos(a0)*.50,math.sin(a0)*.50,0));ds=QUARTER/(n-1);cur=abs(th[-1])/9.7
+            for i in range(n):sp.points[i].co=(p.x,p.y,1.655+.05*math.sin(3*i/n)*cur,1);p+=Vector((math.cos(a0+thi[i]),math.sin(a0+thi[i]),0))*ds
         if not early:s.cam.matrix_world=s._end(1 if late else ease((t-62.6)/9.5) if t<72.1 else 1);s.cam.data.lens=s.L0
         if not early:s._final(tf if late else 0)
         s.line.hide_render=s.spot.hide_render=t<T['tx']-.6 or not line
         if not line:return
         if t<T['tx']-.6:return
+        Mw=np.array(s.sat.matrix_world);s.O=(np.c_[s.Ol,np.ones(len(s.Ol))]@Mw.T)[:,:3];v_=s.tgt-s.O;s.R=np.linalg.norm(v_,axis=1);s.D=v_/s.R[:,None]      # feed points turn with SquidSat
         cam=np.array(s.cam.matrix_world.translation);R3=np.array(s.cam.matrix_world.to_3x3());o=s.O[:,None];D0=np.linalg.norm(np.array(s.src)-cam)
         # g = r/(r+D0) runs evenly on screen. It depends only on range r, so a pulse at one g is a sphere centred on the antennas
         ge=s.R/(s.R+D0);f=np.linspace(0,1,s.NA);g=f[None]*ge[:,None];z=D0*g/(1-g);P=o+z[...,None]*s.D[:,None]

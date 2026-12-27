@@ -9,7 +9,7 @@ if '--' in sys.argv:sys.argv=[__file__]+sys.argv[sys.argv.index('--')+1:]
 import luminosity as LM
 def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
-T=dict(open=71.0,luminosity=75.5,peec=82.5,ndant=89.0,next=95.0,home=101.0,end=107.0)
+T=dict(open=71.0,luminosity=76.3,peec=84.6,ndant=92.4,next=99.9,home=107.4,end=113.4)       # each payload holds long enough to read its title
 PAL=np.array([(1,.62,.20),(1,.28,.30),(.52,.24,1),(.16,.42,1),(1,.62,.20)])         # gold, rose, violet, blue, cyclic so it can show phase
 def pal(p,cyc=True):
     x=(np.asarray(p)%1 if cyc else np.clip(p,0,.9999)*.75)*4;i=x.astype(int);f=(x-i)[...,None];return PAL[i]*(1-f)+PAL[i+1]*f
@@ -74,8 +74,8 @@ class Science:
     def blend_cam(s,t,k):                          # k=0: this shot's own view, k=1: the orbit camera. SquidSat's place on screen, its distance, the lens and the attitude all ease together
         if k<=0:return
         A=s.cam.matrix_world.copy();d=s.cam.data;B=s.orbit_cam(t);c=Vector((0,0,0));pa,pb=A.inverted()@c,B.inverted()@c;la,lb=d.lens,s.oc['L0'];xa,ya=pa.x/-pa.z*la-d.shift_x*36,pa.y/-pa.z*la-d.shift_y*36;xb,yb=pb.x/-pb.z*lb,pb.y/-pb.z*lb
-        q=A.to_quaternion().slerp(B.to_quaternion(),k);l=math.exp(math.log(la)*(1-k)+math.log(lb)*k);D_=math.exp(math.log(-pa.z)*(1-k)+math.log(-pb.z)*k);x,y=(xa*(1-k)+xb*k)/l*D_,(ya*(1-k)+yb*k)/l*D_
-        s.cam.matrix_world=Matrix.Translation(c-q@Vector((x,y,-D_)))@q.to_matrix().to_4x4();d.lens=l;d.shift_x=d.shift_y=0
+        q=A.to_quaternion().slerp(B.to_quaternion(),k);l=math.exp(math.log(la)*(1-k)+math.log(lb)*k);D_=math.exp(math.log(-pa.z)*(1-k)+math.log(-pb.z)*k);hx,hy=d.shift_x*(1-k),d.shift_y*(1-k);x,y=(xa*(1-k)+xb*k+hx*36)/l*D_,(ya*(1-k)+yb*k+hy*36)/l*D_
+        s.cam.matrix_world=Matrix.Translation(c-q@Vector((x,y,-D_)))@q.to_matrix().to_4x4();d.lens=l;d.shift_x,d.shift_y=hx,hy      # the lens shift eases out too, or the perspective pops
     def look(s,p,q,l,sh=0,sy=0):
         s.cam.matrix_world=Matrix.Translation(p)@(Vector(q)-Vector(p)).to_track_quat('-Z','Y').to_matrix().to_4x4();s.cam.data.lens=l;s.cam.data.shift_x=sh;s.cam.data.shift_y=sy
     # ---- payload models without CAD detail
@@ -101,11 +101,17 @@ class Science:
             for o in L:o.hide_render=not v
         for o in s.objs.values():o.hide_render=True
     def pose(s,t,shot=None):                       # shot: force one, for the dissolves, which need two at once
-        if shot:return getattr(s,'_t_'+shot)(t,t-T[shot])
-        i=[k for k in('open','luminosity','peec','ndant','next','home') if t>=T[k]][-1:] or['open'];getattr(s,'_t_'+i[0])(t,t-T[i[0]])
+        o=list(T);i=[k for k in o[:-1] if t>=T[k]][-1:] or['open'];k=shot or i[0];getattr(s,'_t_'+k)(t,t-T[k])
+        # zoom through the joins: push into the subject as it fades, and let the next one settle. On the way home it runs backwards
+        e=T[o[o.index(k)+1]];z=lambda a,b:(lambda x:x*x*(3-2*x))(min(max((t-a)/(b-a),0),1));f=1.
+        if k in('luminosity','peec','ndant','next'):a_=.84 if k=='luminosity' else .70;f*=a_+(1-a_)*(1-(1-min(max((t-T[k]+.45)/1.5,0),1))**3)
+        if k in('luminosity','peec','ndant'):f*=1+.75*z(e-.8,e+.55)
+        if k=='next':f*=1-.42*z(e-.8,e+.55)
+        s.cam.data.lens*=f
     def _t_open(s,t,u,back=False):                            # the acknowledgement runs down the harness and wakes each payload in turn
-        s.show(1,1,1,1,0);LM.extend(s.lm,1 if back else 0);a=.95-.05*u;s.look((7.4*math.sin(a),-7.4*math.cos(a),2.6),(0,0,.06),46,-.15)
-        sm=lambda a,b:(lambda x:x*x*(3-2*x))(min(max((t-a)/(b-a),0),1));s.blend_cam(t,1-sm(70.7,74.9) if not back else sm(T['home']+.1,T['home']+3.4))
+        s.show(1,1,1,1,0);LM.extend(s.lm,1 if back else 0);a=.95-.05*u;z=0 if back else (lambda x:x*x*(3-2*x))(min(max((u-3.9)/1.95,0),1));D_=7.82*math.exp(math.log(4.1/7.82)*z);el=.331;tg=Vector((0,0,.06)).lerp(Vector((0,.12,1.05)),z);s.look(tg+Vector((math.sin(a)*math.cos(el),-math.cos(a)*math.cos(el),math.sin(el)))*D_,tg,46,-.15+.04*z,.085*z)
+        if back:s.cam.data.lens*=1+1.1*(1-min(max((t-T['home']+.45)/2.2,0),1))**3        # pulling back out of the payloads; before the blend, so both moves share one centre
+        sm=lambda a,b:(lambda x:x*x*(3-2*x))(min(max((t-a)/(b-a),0),1));s.blend_cam(t,1-sm(70.7,74.9) if not back else sm(T['home']-.3,T['home']+3.4))
         P=np.array([(.30,.30,1.62),(.45,.30,1.5),(.455,.05,1.2),(.455,.0,.55),(.455,0,-.5),(.44,0,-.70),(-.30,0,-.70),(-.43,0,-.75),(-.43,0,-1.4)]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];x=np.linspace(0,d[-1],160);L=np.stack([np.interp(x,d,P[:,k]) for k in range(3)],1);g=x/d[-1];h=(u-.3)/1.7
         if back:g=1-g;h=(back-.2)/1.9;u=4
         s.lines('Command',L[None],pal(g[None],False),(.16*((g<h)|bool(back))+.95*np.exp(-((g-h)/np.where(g>h,.012,.07))**2))[None],.0032)

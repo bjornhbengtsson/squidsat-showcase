@@ -185,10 +185,16 @@ class Film:
             last=A;S.append((tt,(A,math.asin(v.z/v.length),math.log(v.length))))
         s.S=Keys(S)
         s.P,s.G,s.Lz,s.F=Keys(P),Keys(G),Keys(Lz),Keys(F)
+    def _soft(s,K,t):                                  # round off the starts and stops of the hops between boards; elsewhere the path is untouched
+        w=max(ramp(t,e-2.0,e-1.2)*(1-ramp(t,b2+.5,b2+1.5)) for (_,_,_,e,*_),(_,_,b2,*_) in zip(BO[:-1],BO[1:]))
+        if w<=0:return K(t)
+        v=Vector((0,0,0));n=0
+        for i in range(-12,13):q=math.exp(-.5*(i/5)**2);v+=K(t+i*.105)*q;n+=q
+        return K(t).lerp(v/n,w)
     def _light(s,n,loc,tg,p,sz):
         o=s.L[n];loc,tg=Vector(loc),Vector(tg);o.data.energy=p;o.data.size=sz;o.hide_render=p<=.01;o.matrix_world=Matrix.Translation(loc)@(tg-loc).to_track_quat('-Z','Y').to_matrix().to_4x4()
     def pose(s,t):
-        up=Vector((0,0,1));g=s.G(t);A,E_,Ld=s.S(t);p=g+Vector((math.cos(E_)*math.cos(A),math.cos(E_)*math.sin(A),math.sin(E_)))*math.exp(Ld)
+        up=Vector((0,0,1));g,(A,E_,Ld)=s._soft(s.G,t),s._soft(s.S,t);p=g+Vector((math.cos(E_)*math.cos(A),math.cos(E_)*math.sin(A),math.sin(E_)))*math.exp(Ld)
         # camera
         u=(Vector((-1,0,0)).lerp(up,ramp(t,1.9,3.6))).normalized();f=(g-p).normalized();r=f.cross(u).normalized();u=r.cross(f);s.cam.matrix_world=Matrix.Translation(p)@Matrix((r,u,-f)).transposed().to_4x4()
         d=s.cam.data;d.lens=s.Lz(t)[0];d.dof.use_dof=True;d.dof.focus_distance=(g-p).length;d.dof.aperture_fstop=s.F(t)[0]

@@ -39,7 +39,7 @@ included here.
 
 ## Film
 
-A 2:20 film: each board assembles and powers up, the stack closes into the
+A 2:53 film: each board assembles and powers up, the stack closes into the
 satellite, SquidSat leaves the station, deploys its antennas and panels, makes first
 contact, and the four payload experiments are shown before a last orbit.
 `film/render` has the full render and edit scripts; `film/audio` builds the sound and score.

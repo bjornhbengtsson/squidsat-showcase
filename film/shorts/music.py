@@ -20,7 +20,7 @@ def spic(m,dur=.32,fc=2600):                                          # short bo
     for d,p in((-7,-.6),(-2,-.2),(3,.2),(8,.6)):o+=B.pan2(B.saw(f*2**(d/1200),n,rng.random()),p)/4
     return B.filt(o,'low',fc)*(np.minimum(1,t/.012)*np.exp(-t/.13))[:,None]*B.env_ar(n,.003,.05)[:,None]
 def boom(g=1.):return B.thump(74,38,1.5,.42,1.8)*g
-K=dict(BATT=2,EPS05=0,OBC2=7,CONN=5,DANT=3,ALL=2)[NM];R=48+K             # key: D, C, G, F, E flat, D
+K=dict(build=2,hello=3,BATT=2,EPS05=0,OBC2=7,CONN=5,DANT=3,ALL=2)[NM];R=48+K             # key: D, C, G, F, E flat, D
 dry=dict(drum=B.buf(),mal=B.buf(),bass=B.buf(),sus=B.buf(),vox=B.buf(),lead=B.buf());SEND=dict(drum=.10,mal=.24,bass=.03,sus=.34,vox=.42,lead=.38)
 def put(k,x,t,g,p=0):B.add(dry[k],x,t,g,p)
 CH=dict(I=(0,4,7,14),vi=(-3,0,4,11),IV=(-7,0,4,7+2),V=(-5,2,7,12),ii=(-10,2,5,9),sus=(-5,0,2,7),iii=(-8,4,7,11))

@@ -53,6 +53,11 @@ if WHAT=='xray':
             h=(u-t0)/1.7;S.lines(f'Command{i}',L[None],X.pal((g if i==0 else 1-g)[None],False),((.16*((g<h)&(i==0)))+.95*np.exp(-((((g if i==0 else 1-g)-h))/np.where((g if i==0 else 1-g)>h,.012,.07))**2))[None],.0034)
         for n,y,z,wx,wz,t0 in(('Luminosity glow',.36,1.13,.42,.42,.55),('Nextage glow',.175,-.05,.47,.47,1.35),('NDANT glow',-.255,-.05,.47,.47,2.15)):
             f=ramp(u,t0-.1,t0+.4)*(.72+.28*math.cos((u-t0)*2*math.pi/1.6)**2);e=np.array([(-wx,-wz),(wx,-wz),(wx,wz),(-wx,wz),(-wx,-wz)]);q=np.concatenate([np.linspace(e[j],e[j+1],24) for j in range(4)]);L_=np.stack([q[:,0],np.full(len(q),y),z+q[:,1]],1);S.lines(n,L_[None],X.pal(np.array([[{'Lu':.03,'Ne':.50,'ND':.25}[n[:2]]]])*np.ones((1,len(q)))),.85*f,.0030)
+    if os.environ.get('HOLD'):                                   # a second longer on the title
+        def late(i):h=110/30;u=(i-400)/110;return 400/30+(u**3-2*u*u+u)*h+(3*u*u-2*u**3)*80/30+(u**3-u*u)*h
+        for o,_ in SL:o.hide_render=False
+        for i in range(400,510):cam(late(i));bpy.context.view_layer.update();solid(True);render(sc,f'{OUT}/s{i:05d}.jpg')
+        N=0
     for i in R(N):
         t=i/30;cam(t);z=scan(t);bpy.context.view_layer.update()
         pr=lambda x,y,z:(lambda v:[v.x,1-v.y])(w2c(sc,S.cam,Vector((x,y,z))));K=sorted([(sx*W,sy*W) for sx in(-1,1) for sy in(-1,1)],key=lambda c:-(Vector((c[0],c[1],0))-S.cam.matrix_world.translation).length);SC[i]=dict(z=z,ring=[pr(x,y,z) for x,y in((-W,-W),(W,-W),(W,W),(-W,W))],on=bool(DN[0]<=t<=DN[1] or UPS[0]<=t<=UPS[1]))

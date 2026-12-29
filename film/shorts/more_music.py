@@ -1,7 +1,7 @@
 """Original music for the second set of shorts, in the dark style of the build score (D minor, low brass, choir, big skin drums, plucked wires).
     AUDIO=../audio python3 more_music.py letgo|xray|four|power|unbuild OUT.wav"""
 import sys,os,json,tempfile
-WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=480,four=576,power=512,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
+WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=510,four=576,power=512,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
 d_=tempfile.mkdtemp();json.dump(dict(name='build',end=LEN+TAIL,bpm=75 if WHO=='xray' else 112.5,go=0,grid=4,events=[]),open(d_+'/events.json','w'));sys.argv=['x',d_,OUT]
 s=open(HERE+'/music.py').read();a=s.index('# ---- landings');b=s.index('def groove');c=s.index("if NM=='BATT':");__file__=HERE+'/music.py';exec(compile(s[:a]+s[b:c],'music.py','exec'))
 rng=np.random.default_rng(sum(map(ord,WHO)));S=bt/4;TOT=LEN+TAIL
@@ -33,7 +33,7 @@ if WHO=='xray':                                                              # b
     for i,t in enumerate((5.15,5.95,6.75)):drum(t,.45+.1*i,(-.3,0,.3)[i]);put('mal',bowl(R+24+(3,7,12)[i],2.2,.15),t,.20);put('lead',B.glass(rng,R+24+(3,7,12)[i],1.6,a=.05,r=.8),t,.10)
     for k in range(int(6.2/.2)):t=4.8+k*.2;c='VI' if t<8 else 'iv';q=(0,1,2,3,1,2,3,2)[k%8];wire(R+12+CH[c][q]+12*(k%16>7),t,.20*(1. if k%4==0 else .7)*(.6+.4*min(1,k/10)),.5)
     dark('iv',8.0,3.0,.95,('oh','ah'));low('iv',8.0,2.8,.8);drum(8.0,.8);drum(9.6,.6);drum(10.4,.5,.2);dark('VII',11.0,1.55,.85,('oh','ah'));low('VII',11.2,1.3,.8);riser(11.2,12.62,.16);GAP=[(12.60,12.79)]
-    slam(12.8,1.05);dark('i',12.8,3.0,1.25,('oh','ah'));low('i',12.8,2.9,1.2);[horn(q,12.8+t,d,1.) for q,t,d in((7,0,.8),(12,.8,1.2),(14,2.0,.4),(12,2.4,.9))];drum(14.4,.6);TG=-14.5
+    slam(12.8,1.05);dark('i',12.8,4.0,1.25,('oh','ah'));low('i',12.8,3.9,1.2);[horn(q,12.8+t,d,1.) for q,t,d in((7,0,.8),(12,.8,1.2),(14,2.0,.4),(12,2.4,1.9))];drum(14.4,.6);drum(16.,.5);TG=-14.5
 if WHO=='four':                                                              # eight bars, two for each experiment, and one to close
     CS=['i','VI','iv','v','i','III','VI','VII','i']
     for i in range(8):

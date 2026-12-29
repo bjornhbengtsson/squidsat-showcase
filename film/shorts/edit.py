@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
 NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
 J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
-N=dict(build=527,hello=294,letgo=508,xray=480,four=576,power=512,unbuild=414).get(NM) or round(J['end']*30)
+N=dict(build=527,hello=294,letgo=508,xray=510,four=576,power=512,unbuild=414).get(NM) or round(J['end']*30)
 def load(i):
     im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
 def layer(fn):                                                        # premultiplied BGRA overlay
@@ -70,9 +70,9 @@ LG=cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sdsl_logo
 def logo(im,a,w=160,bottom=1650):                                     # above the strip where Instagram puts the caption
     if a<=0:return im
     h=round(LG.shape[0]*w/LG.shape[1]);x=(W-w)//2;m=cv2.resize(LG,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255*a*.96;im=im.copy();q=im[bottom-h:bottom,x:x+w];im[bottom-h:bottom,x:x+w]=q*(1-m)+255*m;return im
-def lift(im,e):                                                       # ease the satellite up and back so the logo has room; sky fills in around it
+def lift(im,e,z=.07,up=124):                                                       # ease the satellite up and back so the logo has room; sky fills in around it
     if e<=0:return im
-    s=1-.07*e;y=((np.arange(H)-(580-124*e))/s+580).astype(np.float32);x=((np.arange(W)-W/2)/s+W/2).astype(np.float32);x=np.abs(x);x=np.where(x>W-1,2*(W-1)-x,x);y=np.abs(y);y=np.where(y>H-1,np.abs(y-H+1-0.) %540,y).astype(np.float32)
+    s=1-z*e;y=((np.arange(H)-(580-up*e))/s+580).astype(np.float32);x=((np.arange(W)-W/2)/s+W/2).astype(np.float32);x=np.abs(x);x=np.where(x>W-1,2*(W-1)-x,x);y=np.abs(y);y=np.where(y>H-1,np.abs(y-H+1-0.) %540,y).astype(np.float32)
     X_,Y_=np.meshgrid(x.astype(np.float32),y);return cv2.remap(im,X_,Y_,cv2.INTER_CUBIC).clip(0,255)
 def raw(p):return cv2.imread(p).astype(np.float32)
 def sharp(p):
@@ -84,6 +84,7 @@ def end(im,i,i0,i1,y=330,lb=1650,sh=.5):                              # the clos
     im=over(im,layer(lambda k:(text(k,0,y,'SquidSat','Inter',1,118,(1,1,1),a,ez((i-i0)/24),True),text(k,0,y+66,'Sun Devil Satellite Laboratory','Inter',0,42,GOLD,a,ez((i-i0-12)/24),True))));return logo(im,ez((i-i0-18)/20)*ez((i1-i)/12),bottom=lb)
 SC=json.load(open(D+'/scan.json')) if os.path.exists(D+'/scan.json') else None
 def xray(i):
+    if i>=400:return sharp(f'{D}_hold/s{i:05d}.jpg')
     q=SC[str(i)];g,so=f'{D}/g{i:05d}.jpg',f'{D}/s{i:05d}.jpg'
     if not q['on']:return sharp(g if os.path.exists(g) and not os.path.exists(so) else so if i<100 or i>330 else g)
     P=np.array(q['ring'],np.float32)*[W,H];x=np.arange(W,dtype=np.float32);env=np.full(W,-1e9,np.float32);bk=np.full(W,1e9,np.float32)
@@ -91,7 +92,7 @@ def xray(i):
         if a[0]>b[0]:a,b=b,a
         m=(x>=a[0])&(x<=b[0]);y=a[1]+(b[1]-a[1])*(x-a[0])/max(b[0]-a[0],1e-3);env[m]=np.maximum(env[m],y[m]);bk[m]=np.minimum(bk[m],y[m])
     l,r=P[P[:,0].argmin()],P[P[:,0].argmax()];env[x<=l[0]+.5]=l[1];env[x>=r[0]-.5]=r[1]
-    y=np.arange(H,dtype=np.float32)[:,None];m=np.clip((env[None]-y)/3+.5,0,1)[...,None];im=sharp(g)*m+sharp(so)*(1-m)                   # glass above the line, solid below
+    y=np.arange(H,dtype=np.float32)[:,None];m=np.clip((env[None]-y)/3+.5,0,1)[...,None];m=np.maximum(m,max(ez((i/30-4.35)/.42) if i<240 else 0,1-ez((i/30-11.23)/.42) if i>240 else 0));im=sharp(g)*m+sharp(so)*(1-m)                   # glass above the line, solid below
     t=i/30;f=ez((t-2.4)/.25)*ez((4.8-t)/.25) if t<8 else ez((t-11.2)/.25)*ez((12.8-t)/.25)
     body=np.exp(-np.maximum(0,np.maximum(l[0]-x,x-r[0]))/150)[None];d=np.abs(y-env[None]);core=np.exp(-(d/2.6)**2)*body;halo=np.exp(-d/26)*.42*body+np.exp(-d/90)*.12*body;up_=np.exp(-np.maximum(0,env[None]-y)/70)*(y<env[None])*.16*((x>l[0])&(x<r[0]))[None]
     L=(core[...,None]*np.array([215,238,255])+(halo+up_)[...,None]*np.array([96,166,255]))*f;return 255-(255-im)*(1-np.clip(L/255,0,1))
@@ -130,7 +131,7 @@ def letgo(i):
     return im
 def frame(i):
     if NM=='letgo':return letgo(i)
-    if NM=='xray':return end(xray(i),i,392,470,lb=1700,sh=.3)
+    if NM=='xray':return end(lift(xray(i),ez((i-384)/44)*(1-ez((i-478)/32)),.17,60),i,398,494,y=308,lb=1662,sh=.3)
     if NM=='unbuild':return end(unb(i),i,322,408,y=310,lb=1668,sh=.3)
     if NM=='four':return four(i)
     if NM=='power':im=sharp(f'{D}/{i:05d}.jpg');return end(lift(im,ez((i-372)/70)),i,418,500)*ez((512-i)/12)

@@ -1,7 +1,7 @@
 """Original music for the second set of shorts, in the dark style of the build score (D minor, low brass, choir, big skin drums, plucked wires).
     AUDIO=../audio python3 more_music.py letgo|xray|four|power|unbuild OUT.wav"""
 import sys,os,json,tempfile
-WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=441,xray=480,four=576,power=512,unbuild=384)[WHO]/30;LOOP=WHO in('xray','unbuild');TAIL=3.2 if LOOP else 0
+WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=480,four=576,power=512,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
 d_=tempfile.mkdtemp();json.dump(dict(name='build',end=LEN+TAIL,bpm=75 if WHO=='xray' else 112.5,go=0,grid=4,events=[]),open(d_+'/events.json','w'));sys.argv=['x',d_,OUT]
 s=open(HERE+'/music.py').read();a=s.index('# ---- landings');b=s.index('def groove');c=s.index("if NM=='BATT':");__file__=HERE+'/music.py';exec(compile(s[:a]+s[b:c],'music.py','exec'))
 rng=np.random.default_rng(sum(map(ord,WHO)));S=bt/4;TOT=LEN+TAIL
@@ -22,9 +22,9 @@ def swell(t0,t1,m,g=.1,rev=True):                                         # a st
     n=int((t1-t0)*SR);x=B.metal(rng,float(mt(m)),t1-t0,(t1-t0)*.45)[:n][::-1].copy();x*=B.env_ar(len(x),.02,.012);put('drum',x,t0,g)
 GAP=[]                                                                       # (from, to): the breath before a hit
 if WHO=='letgo':                                                             # ambience only: a low, even hush with a soft open fifth inside it. No events, no melody
-    n=int(LEN*SR);t_=np.arange(n)/SR;ev=B.env_ar(n,2.2,2.6)[:,None]
-    x=noise(LEN,70,300)[:n]*(.85+.15*np.sin(2*np.pi*.06*t_))[:,None];put('sus',x*ev,0,.15);x=noise(LEN,300,900)[:n]*(.8+.2*np.sin(2*np.pi*.045*t_+1.))[:,None];put('sus',x*ev,0,.045)
-    put('sus',B.pad(rng,[R-12,R-5,R],LEN-.6,fc=360,a=3.,r=3.),0,.17);put('sus',B.air(rng,[R+12,R+19],LEN-1.5,a=4.,r=4.),.8,.05);TG=-27.
+    n=int(TOT*SR);t_=np.arange(n)/SR;ev=B.env_ar(n,3.2,3.2)[:,None]                    # fades overlap across the loop, so it never starts or stops
+    x=noise(TOT,70,300)[:n];put('sus',x*ev[:len(x)],0,.15);x=noise(TOT,300,900)[:n];put('sus',x*ev[:len(x)],0,.045)
+    put('sus',B.pad(rng,[R-12,R-5,R],TOT,fc=360,a=3.2,r=3.2),0,.17);put('sus',B.air(rng,[R+12,R+19],TOT,a=3.2,r=3.2),0,.05);TG=-27.
 if WHO=='xray':                                                              # bar 3.2 s, beat .8 s
     dark('open',0,2.6,.55,('oo','oo'));low('i',0,2.2,.45);put('drum',boom(),0,.42)
     for t0,t1,up_ in((2.4,4.8,-1),(11.2,12.8,1)):                          # the scan: a sheet of glass tones sweeping with the line
@@ -72,9 +72,9 @@ if WHO=='unbuild':                                                           # s
         t=k*S;u=(t-1)/7;c=CH[('i','VI','iv','VI')[min(3,int(t/bar+1e-6))]];q=(3,2,1,0,2,1,0,1)[k%8];wire(R+12+c[q]+12*int(2.4*(1-u)+.1),t,.27*(1-.75*u)*(1. if k%4==0 else .7),1-u)      # the wires, running back down
     put('sus',B.glass(rng,R+31,2.6,a=.9,r=.9),7.0,.07);put('sus',B.glass(rng,R+26,2.4,a=.9,r=.9),7.6,.06);put('vox',B.choir(rng,R+19,2.4,k=3,a=.8,r=.8,v0='oo',v1='oo'),7.3,.10);[put('mal',bowl(R+24+q,2.,.25),t,.09,p) for q,t,p in((7,7.3,-.5),(3,8.0,.4),(0,8.6,-.2),(12,9.1,.5))]
     swell(8.7,hit_-.02,R-12,.5);swell(9.5,hit_-.02,R,.5);riser(8.9,hit_-.05,.26);[drum(t,g,p) for t,g,p in((9.87,.35,-.4),(10.13,.5,.4),(10.33,.65,-.2),(10.47,.8,.2),(10.57,.95,0))]
-    slam(hit_,1.35);dark('i',hit_,bar,1.4,('oh','ah'));low('i',hit_,bar,1.4);[horn(q,hit_+t*bt,d*bt,1.05) for q,t,d in((12,0,1.5),(14,1.5,1),(15,2.5,1.4))]
-    for k in range(16):strings('i',hit_+k*S,.24*(1-k/40),k,.9);wire(R+24+CH['i'][(0,1,2,3,1,2,3,2)[k%8]],hit_+k*S,.22*(1-k/50),1.)
-    drum(hit_+2.5*bt,.6);TG=-14.
+    slam(hit_,1.35);dark('i',hit_,bar+.9,1.4,('oh','ah'));low('i',hit_,bar+.9,1.4);[horn(q,hit_+t*bt,d*bt,1.05) for q,t,d in((12,0,1.5),(14,1.5,1),(15,2.5,3.2))]
+    for k in range(23):strings('i',hit_+k*S,.24*(1-k/32),k,.9);wire(R+24+CH['i'][(0,1,2,3,1,2,3,2)[k%8]],hit_+k*S,.22*(1-k/50),1.)
+    drum(hit_+2.5*bt,.6);drum(hit_+4*bt,.7);TG=-14.
 # ---- mix, as in film_music.py
 ir=B.make_room(1.7 if WHO=='letgo' else 1.3,seed=11);G=dict(drum=1.,mal=1.75,bass=.72,sus=1.6,vox=1.85,lead=1.);mix=np.zeros((B.N,2));wet=np.zeros((B.N,2),np.float32);env=B.filt(np.abs(dry['drum']).max(1).astype(float),'low',9,1);duck=1-.35*np.clip(env/(env.max()+1e-9),0,1)
 for k,x in dry.items():

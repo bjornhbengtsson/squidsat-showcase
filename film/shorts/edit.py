@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
 NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
 J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
-N=dict(build=527,hello=294,letgo=441,xray=480,four=576,power=512,unbuild=384).get(NM) or round(J['end']*30)
+N=dict(build=527,hello=294,letgo=508,xray=480,four=576,power=512,unbuild=414).get(NM) or round(J['end']*30)
 def load(i):
     im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
 def layer(fn):                                                        # premultiplied BGRA overlay
@@ -96,7 +96,7 @@ def xray(i):
     body=np.exp(-np.maximum(0,np.maximum(l[0]-x,x-r[0]))/150)[None];d=np.abs(y-env[None]);core=np.exp(-(d/2.6)**2)*body;halo=np.exp(-d/26)*.42*body+np.exp(-d/90)*.12*body;up_=np.exp(-np.maximum(0,env[None]-y)/70)*(y<env[None])*.16*((x>l[0])&(x<r[0]))[None]
     L=(core[...,None]*np.array([215,238,255])+(halo+up_)[...,None]*np.array([96,166,255]))*f;return 255-(255-im)*(1-np.clip(L/255,0,1))
 def unb(i):                                                            # one fixed reframing, so there is room under the satellite from start to finish
-    im=sharp(f'{D}/{i:05d}.jpg');s=.93;return cv2.warpAffine(im,np.float32([[s,0,W/2*(1-s)],[0,s,482-580*s]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT).clip(0,255)
+    im=sharp(f'{D}/{i:05d}.jpg' if i<330 else f'{D}_hold/{i:05d}.jpg');s=.93;return cv2.warpAffine(im,np.float32([[s,0,W/2*(1-s)],[0,s,482-580*s]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT).clip(0,255)
 OR=('luminosity','peec','ndant','next');TK=('LUM','PEEC','NDANT','NEXT')
 def ptitle(k,nm,u,a,hx,hy):
     d=T.TXT[nm];sv=T.TXT[nm];T.TXT[nm]=(d[0],d[1],d[2],('',''));title(k,nm,u,a,hx,hy);T.TXT[nm]=sv
@@ -111,15 +111,27 @@ def four(i):
     elif x>=120 and j<4:u=ez((x-120)/16);im=shot(j,i)*(1-u)+shot(j+1,i)*u
     else:im=shot(j,i)
     return end(im,i,524,572,lb=1700)*ez((i+4)/12)*ez((575-i)/8)
+_r=np.random.default_rng(12);SX,SY,SB,SS=_r.uniform(-60,W+60,620),_r.uniform(-20,H+20,620),_r.pareto(1.35,620).clip(0,9)/9*200+48,_r.uniform(.85,1.4,620);SCL=np.array([(255,238,225),(255,250,245),(225,238,255)],np.float32)[_r.integers(0,3,620)]
+def stars(i):                                                         # still points of light, drifting very slowly, no twinkle
+    im=np.zeros((H,W,3),np.float32);dx=(i-350)*.10
+    for x,y,b,s,c in zip(SX+dx,SY-dx*.35,SB,SS,SCL):
+        x0,y0=int(x),int(y)
+        if not(5<x0<W-6 and 5<y0<H-6):continue
+        g=np.arange(-5,6);k=np.exp(-((g[None]-(x-x0))**2+(g[:,None]-(y-y0))**2)/(2*(s*(1+.5*b/237))**2));im[y0-5:y0+6,x0-5:x0+6]+=k[...,None]*b*c/255
+    return im.clip(0,255)
 def letgo(i):
     im=np.zeros((H,W,3),np.float32)
-    if i<376:
-        f=raw(f'{D}/{45+i:05d}.jpg');h=f.shape[0];y=np.arange(h,dtype=np.float32);m=np.clip(y/110,0,1)*np.clip((h-1-y)/110,0,1);m=m*m*(3-2*m);im[300:300+h]=f*m[:,None,None]*ez(i/20)
-    return end(im,i,372,436,y=930,lb=1190,sh=0)
+    def foot(j):                                                      # j may be negative: the seconds of quiet before the opening
+        f=raw(f'{D}/{45+j:05d}.jpg');h=f.shape[0];y=np.arange(h,dtype=np.float32);m=np.clip(y/110,0,1)*np.clip((h-1-y)/110,0,1);m=m*m*(3-2*m);o=np.zeros((H,W,3),np.float32);o[300:300+h]=f*m[:,None,None];return o
+    if i<376:im=foot(i)
+    if i>330:im=im+stars(i)*ez((i-335)/55)
+    im=end(im,i,374,482,y=930,lb=1190,sh=0)
+    if i>=472:u=ez((i-472)/36);im=im*(1-u)+foot(i-508)*u              # and the loop carries on from here
+    return im
 def frame(i):
     if NM=='letgo':return letgo(i)
     if NM=='xray':return end(xray(i),i,392,470,lb=1700,sh=.3)
-    if NM=='unbuild':return end(unb(i),i,322,378,y=310,lb=1668,sh=.3)
+    if NM=='unbuild':return end(unb(i),i,322,408,y=310,lb=1668,sh=.3)
     if NM=='four':return four(i)
     if NM=='power':im=sharp(f'{D}/{i:05d}.jpg');return end(lift(im,ez((i-372)/70)),i,418,500)*ez((512-i)/12)
     if NM=='build':

@@ -128,6 +128,10 @@ if WHAT=='unbuild':
         bpy.context.view_layer.update()
     for e in F.edge.values():e.hide_render=True
     dump('events',dict(out={k:v[0] for k,v in OUTT.items()},snap=SNAP[1]))
+    if os.environ.get('HOLD'):                                   # a second longer on the title: the last turn, from 11.0 s, slows in the middle and still meets the opening
+        def late(i):h=84/30;u=(i-330)/84;return 11.+(u**3-2*u*u+u)*h+(3*u*u-2*u**3)*1.8+(u**3-u*u)*h
+        for i in range(330,414):pose(late(i));[setattr(e,'hide_render',True) for e in F.edge.values()];render(sc,f'{OUT}/{i:05d}.jpg')
+        R=lambda n:()
     for i in R(N):pose(i/30);[setattr(e,'hide_render',True) for e in F.edge.values()];render(sc,f'{OUT}/{i:05d}.jpg')
 if WHAT=='power':
     # A line of light runs through the real parts, spread apart so the camera can fly between them. Order is the electrical one:

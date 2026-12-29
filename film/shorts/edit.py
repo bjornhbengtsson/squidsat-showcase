@@ -66,12 +66,20 @@ def hello(im,i):
         v=ez((i-i0)/24)*ez((i1-i)/18)
         if v>0:im=over(im,layer(lambda k:text(k,0,330,s,'Inter',0,50,rgb,.92*v,ez((i-i0)/30),True)))
     f=ez(i/12)*ez((N-1-i)/14);return im*f
+LG=cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sdsl_logo.png'),0)    # traced from the battery board's own silkscreen
+def logo(im,a,w=300,bottom=1584):                                     # above the strip where Instagram puts the caption
+    if a<=0:return im
+    h=round(LG.shape[0]*w/LG.shape[1]);x=(W-w)//2;m=cv2.resize(LG,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255*a*.96;im=im.copy();q=im[bottom-h:bottom,x:x+w];im[bottom-h:bottom,x:x+w]=q*(1-m)+255*m;return im
+def lift(im,e):                                                       # ease the satellite up and back so the logo has room; sky fills in around it
+    if e<=0:return im
+    s=1-.265*e;y=((np.arange(H)-(580-110*e))/s+580).astype(np.float32);x=((np.arange(W)-W/2)/s+W/2).astype(np.float32);x=np.abs(x);x=np.where(x>W-1,2*(W-1)-x,x);y=np.abs(y);y=np.where(y>H-1,np.abs(y-H+1-0.) %540,y).astype(np.float32)
+    X_,Y_=np.meshgrid(x.astype(np.float32),y);return cv2.remap(im,X_,Y_,cv2.INTER_CUBIC).clip(0,255)
 def frame(i):
     if NM=='build':
-        im=load(i);n=15;u=(i-(N-n)+1)/(n+1)                          # the last half second dissolves into the opening frames, which the loop then continues from
+        im=lift(load(i),ez((i-368)/80));n=15;u=(i-(N-n)+1)/(n+1)       # the last half second dissolves into the opening frames, which the loop then continues from
         a=ez((i-395)/20)*ez((N-n-2-i)/12)
-        if a>0:im=shade(im,.5*a,False);im=over(im,layer(lambda k:(text(k,0,330,'SquidSat','Inter',1,118,(1,1,1),a,ez((i-395)/26),True),text(k,0,396,'Sun Devil Satellite Laboratory','Inter',0,42,GOLD,a,ez((i-405)/26),True))))
-        return im*(1-ez(u))+load(i-(N-n))*ez(u) if u>0 else im
+        if a>0:im=shade(im,.5*a,False);im=over(im,layer(lambda k:text(k,0,330,'SquidSat','Inter',1,118,(1,1,1),a,ez((i-395)/26),True)))
+        b=ez((i-426)/24)*ez((N-n-2-i)/12);return logo(im,b)*(1-ez(u))+load(i-(N-n))*ez(u) if u>0 else logo(im,b)
     if NM=='hello':return hello(load(i),i)
     im=load(i);t=i/30;h=HE.get(str(i),[.5,.5])
     if NM=='ALL':

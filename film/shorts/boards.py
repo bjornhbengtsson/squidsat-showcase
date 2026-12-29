@@ -74,7 +74,7 @@ class Short(M.Film):
         sw=lerp(-7,8,min(max(t/(1.15*s.bar),0),1));s._light('sweep',c+rr*sw+up*3.2+ff*3.5,c+rr*sw*.35,46*ramp(t,0,.35)*(1-ramp(t,.8*s.bar,1.25*s.bar)),1.1)
         s._light('key',c-rr*8+ff*9+up*12,c,1500*bo*dim,7);s._light('rim',c+rr*9+ff*8+up*4,c,460*bo*(1-.45*on+.35*rev),1.6);s._light('fill',c-ff*13+up*7-rr*2,c,280*bo*dim,9)
         s._light('rim2',(0,0,50),(0,0,0),0,1)
-        if nm=='EPS05' and x>-.3:a=math.radians(lerp(4,58,min(1,max(0,(x+.3)/(s.end-go)))));s._light('strip',c+ff*26*math.cos(a)+rr*lerp(-14,10,x/(s.end-go))+up*26*math.sin(a),c,3600*math.sin(math.pi*min(1,max(0,(x+.3)/(s.end-go)*.94)))**.8*(1-out),2.2)
+        if nm=='EPS05' and x>-.3:a=math.radians(lerp(4,58,min(1,max(0,(x+.3)/(s.end-go)))));s._light('strip',c+ff*26*math.cos(a)+rr*lerp(-14,10,x/(s.end-go))+up*26*math.sin(a),c,lerp(2600,850,ramp(x,.4,2.2))*math.sin(math.pi*min(1,max(0,(x+.3)/(s.end-go)*.94)))**.8*(1-out),2.2)
         else:s._light('strip',(0,0,50),(0,0,0),0,1)
         s.skyv.inputs[1].default_value=.8*(1-out);s.skyv.inputs[2].default_value=.2*(1-out);bpy.context.view_layer.update()
 class All(M.Film):                                    # all five in one climb: each board drops in above the last, builds, lights up, then the whole stack glows
@@ -119,7 +119,7 @@ class All(M.Film):                                    # all five in one climb: e
         s.edgem.node_tree.nodes[[n.name for n in s.edgem.node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]].inputs['Emission Strength'].default_value=9*(1-out)*(.8+.4*kick);s.skyv.inputs[1].default_value=.8*(1-out);s.skyv.inputs[2].default_value=.2*(1-out);bpy.context.view_layer.update()
 def setup(sc,pct,n):
     cy=sc.cycles;sc.render.engine='CYCLES';sc.render.use_persistent_data=True;sc.view_settings.view_transform='AgX';sc.view_settings.look='AgX - Medium High Contrast';sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=96
-    cy.use_denoising=True;cy.denoising_quality='FAST';cy.samples=n;cy.max_bounces=4;cy.diffuse_bounces=2;cy.glossy_bounces=3;cy.transparent_max_bounces=8;cy.sample_clamp_indirect=4;cy.sample_clamp_direct=12;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.05;sc.render.resolution_percentage=pct
+    cy.use_denoising=True;cy.denoising_quality='FAST';cy.samples=n;cy.use_light_tree=False;cy.max_bounces=4;cy.diffuse_bounces=2;cy.glossy_bounces=3;cy.transparent_max_bounces=8;cy.sample_clamp_indirect=4;cy.sample_clamp_direct=12;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.05;sc.render.resolution_percentage=pct
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True);F=All() if ARG[0]=='ALL' else Short(ARG[0]);setup(F.sc,int(ARG[2]),int(ARG[3]));a=[int(x) for x in ARG[4:7]];R=range(*(a or (0,F.frames)));print('frames',F.frames,'events',len(F.ev),'go',F.t_go,flush=True)
     H={}

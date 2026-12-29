@@ -34,7 +34,7 @@ def title(k,nm,u,a,hx,hy,full=True):                                  # u: secon
     k.stroke();q=st(1.0,.3)
     if q>0:k.set_source_rgba(*GOLD,a*q);k.arc(hx,hy,6*q,0,7);k.fill()
 def shade(im,a,full):                                                 # quiet the picture behind the words
-    y=np.arange(H,dtype=np.float32);b=720 if full else 520;m=np.clip((b-y)/260,0,1);m=m*m*(3-2*m);return im*(1-.62*a*m)[:,None,None]
+    y=np.arange(H,dtype=np.float32);b=800 if full else 520;m=np.clip((b-y)/200,0,1);m=m*m*(3-2*m);return im*(1-(.76 if full else .62)*a*m)[:,None,None]
 SG=json.load(open(D+'/signal.json')) if NM=='hello' else None
 def hello(im,i):
     q=np.array(SG[str(i)],np.float32);q=np.stack([q[...,0]*W,(1-q[...,1])*H],-1)      # 9 strands x 61 points
@@ -90,6 +90,6 @@ if ST:
     R=[cv2.resize(np.clip(frame(i),0,255).astype(np.uint8),(432,768),interpolation=cv2.INTER_AREA) for i in ST];cv2.imwrite(OUT,np.hstack(R));sys.exit()
 tmp=OUT[:-4]+'.part.mp4';c=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-']+(['-i',WAV] if WAV else [])+['-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-maxrate','20M','-bufsize','40M']+(['-c:a','aac','-b:a','320k','-ar','48000'] if WAV else [])+['-movflags','+faststart',tmp]
 p=subprocess.Popen(c,stdin=subprocess.PIPE);g=np.random.default_rng(3)
-for i in range(N):
+for i in range(15 if NM=='build' else 0,N):                              # build: the opening half second already played inside the closing dissolve
     f=frame(i);f=f+g.normal(0,1.1,(H,W,1)).astype(np.float32);p.stdin.write(np.clip(f+.5,0,255).astype(np.uint8).tobytes())    # a breath of grain keeps dark gradients from banding
 p.stdin.close();assert p.wait()==0;os.replace(tmp,OUT);print('wrote',OUT,N)

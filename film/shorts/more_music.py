@@ -1,7 +1,7 @@
 """Original music for the second set of shorts, in the dark style of the build score (D minor, low brass, choir, big skin drums, plucked wires).
     AUDIO=../audio python3 more_music.py letgo|xray|four|power|unbuild OUT.wav"""
 import sys,os,json,tempfile
-WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=510,four=576,power=512,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
+WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=510,four=606,power=512,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
 d_=tempfile.mkdtemp();json.dump(dict(name='build',end=LEN+TAIL,bpm=75 if WHO=='xray' else 112.5,go=0,grid=4,events=[]),open(d_+'/events.json','w'));sys.argv=['x',d_,OUT]
 s=open(HERE+'/music.py').read();a=s.index('# ---- landings');b=s.index('def groove');c=s.index("if NM=='BATT':");__file__=HERE+'/music.py';exec(compile(s[:a]+s[b:c],'music.py','exec'))
 rng=np.random.default_rng(sum(map(ord,WHO)));S=bt/4;TOT=LEN+TAIL
@@ -48,7 +48,7 @@ if WHO=='four':                                                              # e
     for k in range(4):put('vox',B.choir(rng,R+12+(0,7)[k%2]+CH[CS[4+k//2]][0]%12,bt*2.1,k=4,a=.3,r=.5,v0='oo',v1='ah'),4*bar+k*2*bt,.17);put('sus',B.pan2(B.pad(rng,[R+(0,7)[k%2]],bt*2.1,fc=900,a=.3,r=.5).mean(1),(-.8,.8)[k%2]),4*bar+k*2*bt,.22)   # the field swaps ends
     put('drum',B.metal(rng,float(mt(R+19)),.8,.12),7*bar,.34);put('drum',B.grain(rng,3600,.004,.5),7*bar,.36)                   # a particle; the pattern does not falter
     for t,g in((7.25,.5),(7.5,.6),(7.625,.7),(7.75,.85)):drum(t*bar,g)
-    riser(7*bar,8*bar-.2,.17);GAP=[(8*bar-.17,8*bar-.01)];slam(8*bar,1.1);dark('i',8*bar,2.,1.3,('oh','ah'));low('i',8*bar,1.9,1.3);horn(7,8*bar,.7);horn(12,8*bar+.8,1.2);TG=-14.
+    riser(7*bar,8*bar-.2,.17);GAP=[(8*bar-.17,8*bar-.01)];slam(8*bar,1.1);dark('i',8*bar,3.,1.3,('oh','ah'));low('i',8*bar,2.9,1.3);horn(7,8*bar,.8);horn(12,8*bar+.8,.8);horn(14,8*bar+1.6,1.5);drum(8*bar+2.5*bt,.6);TG=-14.
 if WHO=='power':                                                             # the plucked line is the light itself; each board it reaches adds a layer
     LT=[2,3,4,5];CS=['open','open','i','VI','iv','VII','i','VI'];put('sus',B.pad(rng,[R-12,R-5,R],4.6,fc=430,a=.9,r=.7),0,.26);put('sus',B.air(rng,[R+19,R+24],4.,a=1.2,r=1.),.1,.06)
     for k in range(int(.55/S+.999),int(6*bar/S-1)):

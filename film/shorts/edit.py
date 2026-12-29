@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
 NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
 J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
-N=dict(build=527,hello=294,letgo=508,xray=510,four=576,power=512,unbuild=414).get(NM) or round(J['end']*30)
+N=dict(build=527,hello=294,letgo=508,xray=510,four=606,power=512,unbuild=414).get(NM) or round(J['end']*30)
 def load(i):
     im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
 def layer(fn):                                                        # premultiplied BGRA overlay
@@ -70,10 +70,10 @@ LG=cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)),'sdsl_logo
 def logo(im,a,w=160,bottom=1650):                                     # above the strip where Instagram puts the caption
     if a<=0:return im
     h=round(LG.shape[0]*w/LG.shape[1]);x=(W-w)//2;m=cv2.resize(LG,(w,h),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255*a*.96;im=im.copy();q=im[bottom-h:bottom,x:x+w];im[bottom-h:bottom,x:x+w]=q*(1-m)+255*m;return im
-def lift(im,e,z=.07,up=124):                                                       # ease the satellite up and back so the logo has room; sky fills in around it
+def lift(im,e,z=.07,up=124,mir=True):                                                       # ease the satellite up and back so the logo has room; sky fills in around it
     if e<=0:return im
-    s=1-z*e;y=((np.arange(H)-(580-up*e))/s+580).astype(np.float32);x=((np.arange(W)-W/2)/s+W/2).astype(np.float32);x=np.abs(x);x=np.where(x>W-1,2*(W-1)-x,x);y=np.abs(y);y=np.where(y>H-1,np.abs(y-H+1-0.) %540,y).astype(np.float32)
-    X_,Y_=np.meshgrid(x.astype(np.float32),y);return cv2.remap(im,X_,Y_,cv2.INTER_CUBIC).clip(0,255)
+    s=1-z*e;y=((np.arange(H)-(580-up*e))/s+580).astype(np.float32);x=((np.arange(W)-W/2)/s+W/2).astype(np.float32);ok=((x>=0)&(x<=W-1)).astype(np.float32)[None,:,None] if not mir else 1.;x=np.abs(x);x=np.where(x>W-1,2*(W-1)-x,x);y=np.abs(y);y=np.where(y>H-1,np.abs(y-H+1-0.) %540,y).astype(np.float32)
+    X_,Y_=np.meshgrid(x.astype(np.float32),y);return cv2.remap(im,X_,Y_,cv2.INTER_CUBIC).clip(0,255)*ok
 def raw(p):return cv2.imread(p).astype(np.float32)
 def sharp(p):
     im=cv2.resize(cv2.imread(p),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
@@ -104,14 +104,15 @@ def ptitle(k,nm,u,a,hx,hy):
 def four(i):
     j=min(4,i//128);x=i-128*j
     def shot(j,i):
-        if j==4:return sharp(f'{os.path.dirname(os.path.abspath(D))}/xray/g{min(383,max(300,312+i-512)):05d}.jpg')
+        if j==4:
+            v=min(382.99,316+(i-504)*.66);q=int(v);P=os.path.dirname(os.path.abspath(D))+'/xray/g%05d.jpg';return lift(sharp(P%q)*(1-v+q)+sharp(P%(q+1))*(v-q),1.,.17,60,False)
         im=sharp(f'{D}/{OR[j]}_{i:05d}.jpg');u=(i-128*j)/30-.42;a=ez((i-128*j-10)/14)*ez((128*(j+1)-6-i)/12)
         if u>0 and a>0:h=HE[f'{OR[j]}_{i}'];im=shade(im,a*.8,True);im=over(im,layer(lambda k:ptitle(k,TK[j],u*1.35,a,*h)))
         return im
     if x<8 and j>0:u=ez((x+8)/16);im=shot(j-1,i)*(1-u)+shot(j,i)*u
     elif x>=120 and j<4:u=ez((x-120)/16);im=shot(j,i)*(1-u)+shot(j+1,i)*u
     else:im=shot(j,i)
-    return end(im,i,524,572,lb=1700)*ez((i+4)/12)*ez((575-i)/8)
+    return end(im,i,524,600,y=308,lb=1662)*ez((i+4)/12)*ez((605-i)/10)
 _r=np.random.default_rng(12);SX,SY,SB,SS=_r.uniform(-60,W+60,620),_r.uniform(-20,H+20,620),_r.pareto(1.35,620).clip(0,9)/9*200+48,_r.uniform(.85,1.4,620);SCL=np.array([(255,238,225),(255,250,245),(225,238,255)],np.float32)[_r.integers(0,3,620)]
 def stars(i):                                                         # still points of light, drifting very slowly, no twinkle
     im=np.zeros((H,W,3),np.float32);dx=(i-350)*.10

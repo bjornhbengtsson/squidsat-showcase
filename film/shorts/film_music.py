@@ -43,13 +43,13 @@ if WHO=='build':
     groove(go,go+1.5*bar,'x.....x...x.....','....x.......x..o','x.o.x.o.x.o.x.o.',16,.9);ost(go,go+1.5*bar,['I','IV'],bar,lambda m:B.wood(rng,m,.45,.8,1.),.14,bt/4,[0,2,3,1,4,3,2,3],12);TG=-14.
 else:
     dn,at,up,ho=93/30,150/30,183/30,240/30
-    put('sus',B.pad(rng,[R-7,R,R+7],5.4,fc=520,a=1.4,r=1.2),0,.24);put('sus',B.air(rng,[R+24,R+31],9.,a=1.5,r=1.),.2,.05);put('sus',B.glass(rng,R+31,3.0,a=1.4,r=1.2),.4,.05);put('vox',B.choir(rng,R+19,3.,k=3,a=1.2,r=1.,v0='oo',v1='oo'),1.,.07)
+    put('sus',B.pad(rng,[R-7,R,R+7],4.6,fc=520,a=1.4,r=1.2),0,.19);put('sus',B.air(rng,[R+24,R+31],9.,a=1.5,r=1.),.2,.05);put('sus',B.glass(rng,R+31,3.0,a=1.4,r=1.2),.4,.05);put('vox',B.choir(rng,R+19,3.,k=3,a=1.2,r=1.,v0='oo',v1='oo'),1.,.07)
     pk=lambda t,lo,hi,g,p:(put('lead',B.packet(rng,float(mt(lo)),float(mt(hi)),11,.034,.06),t,g,p),put('mal',bowl(lo,1.6,.1),t,g*1.6,p))
     pk(dn,R+24,R+31,.085,.25)
-    for i,q in enumerate((31,28,26,24,19,16)):t=dn+.45+i*(at-dn-.45)/6;put('mal',bowl(R+q,1.3,.15),t,.060-.004*i,.3-.12*i)          # it falls toward the Earth
-    put('mal',bowl(R+12,2.6,.3),at,.17,-.3);put('drum',boom(),at,.10);put('sus',B.pad(rng,[R-3,R+4,R+7,R+12],3.0,fc=760,a=.8,r=1.),at,.17);put('vox',B.choir(rng,R+16,2.6,k=3,a=.7,r=.9,v0='oo',v1='oh'),at+.1,.08)
-    pk(up,R+31,R+36,.034,-.3)
-    for i,q in enumerate((19,24,26,28,31)):t=up+.5+i*(ho-up-.5)/5;put('mal',bowl(R+q,1.2,.1),t,.026+.006*i,-.3+.12*i)              # and climbs back, much fainter
+    for i,q in enumerate((31,28,26,24,19,16)):t=dn+.45+i*(at-dn-.45)/6;put('mal',bowl(R+q,1.3,.15),t,.105-.005*i,.3-.12*i)          # it falls toward the Earth
+    put('mal',bowl(R+12,2.6,.3),at,.17,-.3);put('drum',boom(),at,.10);put('sus',B.pad(rng,[R-3,R+4,R+7,R+12],1.3,fc=620,a=.3,r=.8),at,.11);put('vox',B.choir(rng,R+16,1.2,k=3,a=.4,r=.7,v0='oo',v1='oh'),at+.1,.05)
+    pk(up,R+31,R+36,.062,-.3)
+    for i,q in enumerate((19,24,26,28,31)):t=up+.5+i*(ho-up-.5)/5;put('mal',bowl(R+q,1.2,.1),t,.055+.007*i,-.3+.12*i)              # and climbs back, much fainter
     chord('I',ho,1.8,1.05,('oo','ah'));put('mal',bowl(R+24,1.8,.15),ho,.15,.1);put('mal',steel(R+36,1.3),ho,.05);put('lead',B.glass(rng,R+28,1.5,a=.15,r=.5),ho,.11);put('lead',B.glass(rng,R+31,1.2,a=.15,r=.5),ho+.5,.10);put('bass',B.pluck(R-12,1.6,500,150,.2,.8),ho,.26);TG=-18.
 ir=B.make_room(.85 if WHO=='build' else 1.5,seed=11);G=dict(drum=1.,mal=1.75,bass=.72,sus=1.6,vox=1.85,lead=1.);mix=np.zeros((B.N,2));wet=np.zeros((B.N,2),np.float32)
 env=B.filt(np.abs(dry['drum']).max(1).astype(float),'low',9,1);duck=1-.35*np.clip(env/(env.max()+1e-9),0,1)*(WHO=='build')

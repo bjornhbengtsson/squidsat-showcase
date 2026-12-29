@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
 NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
 J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
-N=dict(build=527,hello=294).get(NM) or round(J['end']*30)
+N=dict(build=527,hello=294,letgo=441,xray=480,four=576,power=512,unbuild=384).get(NM) or round(J['end']*30)
 def load(i):
     im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
 def layer(fn):                                                        # premultiplied BGRA overlay
@@ -74,7 +74,54 @@ def lift(im,e):                                                       # ease the
     if e<=0:return im
     s=1-.07*e;y=((np.arange(H)-(580-124*e))/s+580).astype(np.float32);x=((np.arange(W)-W/2)/s+W/2).astype(np.float32);x=np.abs(x);x=np.where(x>W-1,2*(W-1)-x,x);y=np.abs(y);y=np.where(y>H-1,np.abs(y-H+1-0.) %540,y).astype(np.float32)
     X_,Y_=np.meshgrid(x.astype(np.float32),y);return cv2.remap(im,X_,Y_,cv2.INTER_CUBIC).clip(0,255)
+def raw(p):return cv2.imread(p).astype(np.float32)
+def sharp(p):
+    im=cv2.resize(cv2.imread(p),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
+def end(im,i,i0,i1,y=330,lb=1650,sh=.5):                              # the closing card: name, lab, mark
+    a=ez((i-i0)/16)*ez((i1-i)/12)
+    if a<=0:return im
+    if sh:im=shade(im,sh*a,False)
+    im=over(im,layer(lambda k:(text(k,0,y,'SquidSat','Inter',1,118,(1,1,1),a,ez((i-i0)/24),True),text(k,0,y+66,'Sun Devil Satellite Laboratory','Inter',0,42,GOLD,a,ez((i-i0-12)/24),True))));return logo(im,ez((i-i0-18)/20)*ez((i1-i)/12),bottom=lb)
+SC=json.load(open(D+'/scan.json')) if os.path.exists(D+'/scan.json') else None
+def xray(i):
+    q=SC[str(i)];g,so=f'{D}/g{i:05d}.jpg',f'{D}/s{i:05d}.jpg'
+    if not q['on']:return sharp(g if os.path.exists(g) and not os.path.exists(so) else so if i<100 or i>330 else g)
+    P=np.array(q['ring'],np.float32)*[W,H];x=np.arange(W,dtype=np.float32);env=np.full(W,-1e9,np.float32);bk=np.full(W,1e9,np.float32)
+    for a,b in zip(P,np.roll(P,-1,0)):
+        if a[0]>b[0]:a,b=b,a
+        m=(x>=a[0])&(x<=b[0]);y=a[1]+(b[1]-a[1])*(x-a[0])/max(b[0]-a[0],1e-3);env[m]=np.maximum(env[m],y[m]);bk[m]=np.minimum(bk[m],y[m])
+    l,r=P[P[:,0].argmin()],P[P[:,0].argmax()];env[x<=l[0]+.5]=l[1];env[x>=r[0]-.5]=r[1]
+    y=np.arange(H,dtype=np.float32)[:,None];m=np.clip((env[None]-y)/3+.5,0,1)[...,None];im=sharp(g)*m+sharp(so)*(1-m)                   # glass above the line, solid below
+    t=i/30;f=ez((t-2.4)/.25)*ez((4.8-t)/.25) if t<8 else ez((t-11.2)/.25)*ez((12.8-t)/.25)
+    body=np.exp(-np.maximum(0,np.maximum(l[0]-x,x-r[0]))/150)[None];d=np.abs(y-env[None]);core=np.exp(-(d/2.6)**2)*body;halo=np.exp(-d/26)*.42*body+np.exp(-d/90)*.12*body;up_=np.exp(-np.maximum(0,env[None]-y)/70)*(y<env[None])*.16*((x>l[0])&(x<r[0]))[None]
+    L=(core[...,None]*np.array([215,238,255])+(halo+up_)[...,None]*np.array([96,166,255]))*f;return 255-(255-im)*(1-np.clip(L/255,0,1))
+def unb(i):                                                            # one fixed reframing, so there is room under the satellite from start to finish
+    im=sharp(f'{D}/{i:05d}.jpg');s=.93;return cv2.warpAffine(im,np.float32([[s,0,W/2*(1-s)],[0,s,456-580*s]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT).clip(0,255)
+OR=('luminosity','peec','ndant','next');TK=('LUM','PEEC','NDANT','NEXT')
+def ptitle(k,nm,u,a,hx,hy):
+    d=T.TXT[nm];sv=T.TXT[nm];T.TXT[nm]=(d[0],d[1],d[2],('',''));title(k,nm,u,a,hx,hy);T.TXT[nm]=sv
+def four(i):
+    j=min(4,i//128);x=i-128*j
+    def shot(j,i):
+        if j==4:return sharp(f'{os.path.dirname(os.path.abspath(D))}/xray/g{min(383,max(300,312+i-512)):05d}.jpg')
+        im=sharp(f'{D}/{OR[j]}_{i:05d}.jpg');u=(i-128*j)/30-.42;a=ez((i-128*j-10)/14)*ez((128*(j+1)-6-i)/12)
+        if u>0 and a>0:h=HE[f'{OR[j]}_{i}'];im=shade(im,a*.8,True);im=over(im,layer(lambda k:ptitle(k,TK[j],u*1.35,a,*h)))
+        return im
+    if x<8 and j>0:u=ez((x+8)/16);im=shot(j-1,i)*(1-u)+shot(j,i)*u
+    elif x>=120 and j<4:u=ez((x-120)/16);im=shot(j,i)*(1-u)+shot(j+1,i)*u
+    else:im=shot(j,i)
+    return end(im,i,524,572,lb=1700)*ez((i+4)/12)*ez((575-i)/8)
+def letgo(i):
+    im=np.zeros((H,W,3),np.float32)
+    if i<376:
+        f=raw(f'{D}/{45+i:05d}.jpg');h=f.shape[0];y=np.arange(h,dtype=np.float32);m=np.clip(y/110,0,1)*np.clip((h-1-y)/110,0,1);m=m*m*(3-2*m);im[300:300+h]=f*m[:,None,None]*ez(i/20)
+    return end(im,i,372,436,y=930,lb=1190,sh=0)
 def frame(i):
+    if NM=='letgo':return letgo(i)
+    if NM=='xray':return end(xray(i),i,392,470,lb=1700,sh=.3)
+    if NM=='unbuild':return end(unb(i),i,322,378,sh=.3)
+    if NM=='four':return four(i)
+    if NM=='power':im=sharp(f'{D}/{i:05d}.jpg');return end(lift(im,ez((i-372)/70)),i,418,500)*ez((512-i)/12)
     if NM=='build':
         im=lift(load(i),ez((i-384)/70));n=15;u=(i-(N-n)+1)/(n+1)       # the last half second dissolves into the opening frames, which the loop then continues from
         a=ez((i-395)/20)*ez((N-n-2-i)/12)

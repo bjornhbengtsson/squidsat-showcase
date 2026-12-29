@@ -1,7 +1,7 @@
 """Original music for the second set of shorts, in the dark style of the build score (D minor, low brass, choir, big skin drums, plucked wires).
     AUDIO=../audio python3 more_music.py letgo|xray|four|power|unbuild OUT.wav"""
 import sys,os,json,tempfile
-WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=510,four=606,power=512,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
+WHO,OUT=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));LEN=dict(letgo=508,xray=510,four=606,power=542,unbuild=414)[WHO]/30;LOOP=WHO in('letgo','xray','unbuild');TAIL=3.2 if LOOP else 0
 d_=tempfile.mkdtemp();json.dump(dict(name='build',end=LEN+TAIL,bpm=75 if WHO=='xray' else 112.5,go=0,grid=4,events=[]),open(d_+'/events.json','w'));sys.argv=['x',d_,OUT]
 s=open(HERE+'/music.py').read();a=s.index('# ---- landings');b=s.index('def groove');c=s.index("if NM=='BATT':");__file__=HERE+'/music.py';exec(compile(s[:a]+s[b:c],'music.py','exec'))
 rng=np.random.default_rng(sum(map(ord,WHO)));S=bt/4;TOT=LEN+TAIL
@@ -58,10 +58,10 @@ if WHO=='power':                                                             # t
         t=i*bar;drum(t,.75+.12*j);put('drum',boom(),t,.30+.08*j);put('mal',bowl(R+24+(0,3,7,12)[j],2.2,.15),t,.18);dark(CS[i],t,bar*(1 if i<5 else .86),.6+.17*j,('oo','oh') if j<2 else ('oh','ah'));low(CS[i],t,bar*(.95 if i<5 else .84),.45+.2*j)
         if j>=1:drum(t+2.5*bt,.4+.08*j,.2)
         if j==3:[drum(t+x*bt,g) for x,g in((1.5,.5),(2.,.55),(2.5,.7),(3.,.8),(3.25,.95))]
-    riser(5*bar+.3,6*bar-.26,.19);GAP=[(6*bar-.24,6*bar-.01)];slam(6*bar,1.15);dark('i',6*bar,bar,1.35,('oh','ah'));low('i',6*bar,bar,1.35);dark('VI',7*bar,1.9,1.15,('ah','oh'));low('VI',7*bar,1.7,1.1)
-    for i in range(4):t=6*bar+i*bar/2;put('mal',bowl(R+36,2.2,.1),t,.10);put('lead',B.packet(rng,float(mt(R+24)),float(mt(R+31)),9,.030,.05),t,.040,(-.3,.3)[i%2])                    # every ring is a call
-    for q,t,dd in((7,0,1.5),(12,1.5,1.5),(14,3,1),(15,4,3.2)):horn(q,6*bar+t*bt,dd*bt)
-    for x,g in((2.5,.6),(3.5,.5),(4,1.),(6.5,.4)):drum(6*bar+x*bt,g)
+    riser(5*bar+.3,6*bar-.26,.19);GAP=[(6*bar-.24,6*bar-.01)];slam(6*bar,1.15);dark('i',6*bar,bar,1.35,('oh','ah'));low('i',6*bar,bar,1.35);dark('VI',7*bar,2.9,1.15,('ah','oh'));low('VI',7*bar,2.7,1.1)
+    for i in range(5):t=6*bar+i*bar/2;put('mal',bowl(R+36,2.2,.1),t,.10);put('lead',B.packet(rng,float(mt(R+24)),float(mt(R+31)),9,.030,.05),t,.040,(-.3,.3)[i%2])                    # every ring is a call
+    for q,t,dd in((7,0,1.5),(12,1.5,1.5),(14,3,1),(15,4,5.0)):horn(q,6*bar+t*bt,dd*bt)
+    for x,g in((2.5,.6),(3.5,.5),(4,1.),(6.5,.4),(8,.6)):drum(6*bar+x*bt,g)
     for k in range(26):c='i' if k<16 else 'VI';strings(c,6*bar+k*S,.22*(1-k/60),k,.9);wire(R+24+CH[c][(0,1,2,3,1,2,3,2)[k%8]],6*bar+k*S,.20*(1-k/45),1.)
     TG=-14.
 if WHO=='unbuild':                                                           # six bars. It comes apart downward, floats, and slams shut on bar six

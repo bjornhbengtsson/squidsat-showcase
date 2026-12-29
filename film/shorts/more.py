@@ -141,7 +141,7 @@ if WHAT=='unbuild':
 if WHAT=='power':
     # A line of light runs through the real parts, spread apart so the camera can fly between them. Order is the electrical one:
     # solar cells -> EPS (harvests and charges) -> battery -> back up through the EPS to the OBC -> antenna board -> radio
-    F=M.Film();sc=F.sc;setup(sc,True);N=512;BAR=128/60;F.pose(M.T['wake']+1.9)
+    F=M.Film();sc=F.sc;setup(sc,True);N=542;BAR=128/60;F.pose(M.T['wake']+1.9)
     Zb=dict(BATT=0.,EPS05=10.,OBC2=20.,DANT=30.);LIT=dict(EPS05=2*BAR,BATT=3*BAR,OBC2=4*BAR,DANT=5*BAR);t_out=6*BAR
     for o in bpy.data.objects:
         if o.type in('MESH','CURVE'):o.hide_render=True
@@ -176,7 +176,7 @@ if WHAT=='power':
         rings.append((o,cu,pm))
     busbar=[o for o,_,_ in pan if o.name.startswith(('Busbar','Interconnect'))]
     # camera: angle, height, distance around the light, eased between beats so it always leads into the next board
-    CK=[(0,-20,6,17,0),(1.2,-9,5,14.5,0),(2.3,-10,14,17,0),(3.3,-32,27,19,.2),(LIT['EPS05'],-52,36,14.5,.5),(LIT['EPS05']+1.0,-74,24,15.5,.35),(LIT['BATT'],-96,38,15,.5),(LIT['BATT']+1.1,-122,20,16.5,.3),(LIT['OBC2'],-146,38,14.5,.5),(LIT['OBC2']+1.1,-168,22,16.5,.35),(LIT['DANT'],-190,36,16.5,.6),(LIT['DANT']+1.0,-203,30,19,.8),(t_out,-214,27,40,1),(t_out+1.7,-228,25,70,1),(17.2,-240,24,75,1)]
+    CK=[(0,-20,6,17,0),(1.2,-9,5,14.5,0),(2.3,-10,14,17,0),(3.3,-32,27,19,.2),(LIT['EPS05'],-52,36,14.5,.5),(LIT['EPS05']+1.0,-74,24,15.5,.35),(LIT['BATT'],-96,38,15,.5),(LIT['BATT']+1.1,-122,20,16.5,.3),(LIT['OBC2'],-146,38,14.5,.5),(LIT['OBC2']+1.1,-168,22,16.5,.35),(LIT['DANT'],-190,36,16.5,.6),(LIT['DANT']+1.0,-203,30,19,.8),(t_out,-214,27,40,1),(t_out+1.7,-228,25,70,1),(18.2,-243,24,76,1)]
     CS=M.Keys([(q[0],(math.radians(q[1]),math.radians(q[2]),math.log(q[3]))) for q in CK]);CW=M.Keys([(q[0],(q[4],0,0)) for q in CK]);wt=[math.exp(-.5*(i/4)**2) for i in range(-10,11)];sW=sum(wt)
     near=lambda t:min(Zb,key=lambda n:abs(LIT[n]-t))
     def aim(t):                                                  # follow the light, leaning toward the middle of the board it is on
@@ -184,11 +184,11 @@ if WHAT=='power':
         return q.lerp(Vector((h[nm].x*.55,h[nm].y*.55,Zb[nm])),CW(t)[0]*.8)
     def cam(t):
         a=Vector((0,0,0));g=Vector((0,0,0))
-        for i,q in zip(range(-10,11),wt):T_=min(max(t+i*.05,0),17.1);a+=CS(T_)*q;g+=aim(T_)*q
+        for i,q in zip(range(-10,11),wt):T_=min(max(t+i*.05,0),18.1);a+=CS(T_)*q;g+=aim(T_)*q
         A,E,L=a/sW;g=g/sW;k=ramp(t,LIT['DANT']+.7,t_out+1.5);g=g.lerp(Vector((0,0,15.5)),k);d=math.exp(L);o=Vector((math.cos(E)*math.cos(A),math.cos(E)*math.sin(A),math.sin(E)));p=g+o*d;f=-o;r=f.cross(up).normalized();u=r.cross(f)
         F.cam.matrix_world=Matrix.Translation(p)@Matrix((r,u,-f)).transposed().to_4x4();c=F.cam.data;c.lens=45;c.shift_y=.03+.03*k;c.dof.use_dof=True;c.dof.focus_distance=d;c.dof.aperture_fstop=.0225/lerp(.12,.06,k);return g,d,f,r,k
     def pose(t):
-        g,d,f,r,k=cam(t);out=ramp(t,16.7,17.06);n=min(max((t-TA)/(TZ-TA),0),1);on=t>=TA
+        g,d,f,r,k=cam(t);out=ramp(t,17.7,18.06);n=min(max((t-TA)/(TZ-TA),0),1);on=t>=TA
         thread.hide_render=not on;tc.bevel_factor_end=max(n,.001);hv=on and t<=TZ+.02;head.hide_render=spark.hide_render=go.hide_render=not hv;gl.energy=26 if hv else 0
         tm.inputs['Emission Strength'].default_value=1.2*(1-out)*(1+1.8*k)
         if hv:

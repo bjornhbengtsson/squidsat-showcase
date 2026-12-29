@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
 NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
 J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
-N=dict(build=527,hello=294,letgo=508,xray=510,four=606,power=512,unbuild=414).get(NM) or round(J['end']*30)
+N=dict(build=527,hello=294,letgo=508,xray=510,four=606,power=542,unbuild=414).get(NM) or round(J['end']*30)
 def load(i):
     im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
 def layer(fn):                                                        # premultiplied BGRA overlay
@@ -135,7 +135,9 @@ def frame(i):
     if NM=='xray':return end(lift(xray(i),ez((i-384)/44)*(1-ez((i-478)/32)),.17,60),i,398,494,y=308,lb=1662,sh=.3)
     if NM=='unbuild':return end(unb(i),i,322,408,y=310,lb=1668,sh=.3)
     if NM=='four':return four(i)
-    if NM=='power':im=sharp(f'{D}/{i:05d}.jpg');return end(lift(im,ez((i-372)/70)),i,418,500)*ez((512-i)/12)
+    if NM=='power':                                                    # slide the frame up a little for the logo, and quiet the rings where they pass behind the name
+        im=sharp(f'{D}/{i:05d}.jpg');im=cv2.warpAffine(im,np.float32([[1,0,0],[0,1,-112*ez((i-372)/70)]]),(W,H),flags=cv2.INTER_CUBIC).clip(0,255);a=ez((i-406)/22)*ez((534-i)/14);y=np.arange(H,dtype=np.float32);m=np.clip((500-y)/120,0,1);m=m*m*(3-2*m);im=im*(1-.93*a*m)[:,None,None]
+        return end(im,i,418,528,y=280,lb=1690,sh=0)*ez((542-i)/12)
     if NM=='build':
         im=lift(load(i),ez((i-384)/70));n=15;u=(i-(N-n)+1)/(n+1)       # the last half second dissolves into the opening frames, which the loop then continues from
         a=ez((i-395)/20)*ez((N-n-2-i)/12)

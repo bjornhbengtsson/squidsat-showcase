@@ -96,7 +96,7 @@ def xray(i):
     body=np.exp(-np.maximum(0,np.maximum(l[0]-x,x-r[0]))/150)[None];d=np.abs(y-env[None]);core=np.exp(-(d/2.6)**2)*body;halo=np.exp(-d/26)*.42*body+np.exp(-d/90)*.12*body;up_=np.exp(-np.maximum(0,env[None]-y)/70)*(y<env[None])*.16*((x>l[0])&(x<r[0]))[None]
     L=(core[...,None]*np.array([215,238,255])+(halo+up_)[...,None]*np.array([96,166,255]))*f;return 255-(255-im)*(1-np.clip(L/255,0,1))
 def unb(i):                                                            # one fixed reframing, so there is room under the satellite from start to finish
-    im=sharp(f'{D}/{i:05d}.jpg');s=.93;return cv2.warpAffine(im,np.float32([[s,0,W/2*(1-s)],[0,s,456-580*s]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT).clip(0,255)
+    im=sharp(f'{D}/{i:05d}.jpg');s=.93;return cv2.warpAffine(im,np.float32([[s,0,W/2*(1-s)],[0,s,482-580*s]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT).clip(0,255)
 OR=('luminosity','peec','ndant','next');TK=('LUM','PEEC','NDANT','NEXT')
 def ptitle(k,nm,u,a,hx,hy):
     d=T.TXT[nm];sv=T.TXT[nm];T.TXT[nm]=(d[0],d[1],d[2],('',''));title(k,nm,u,a,hx,hy);T.TXT[nm]=sv
@@ -119,7 +119,7 @@ def letgo(i):
 def frame(i):
     if NM=='letgo':return letgo(i)
     if NM=='xray':return end(xray(i),i,392,470,lb=1700,sh=.3)
-    if NM=='unbuild':return end(unb(i),i,322,378,sh=.3)
+    if NM=='unbuild':return end(unb(i),i,322,378,y=310,lb=1668,sh=.3)
     if NM=='four':return four(i)
     if NM=='power':im=sharp(f'{D}/{i:05d}.jpg');return end(lift(im,ez((i-372)/70)),i,418,500)*ez((512-i)/12)
     if NM=='build':

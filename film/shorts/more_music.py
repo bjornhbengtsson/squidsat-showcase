@@ -22,12 +22,29 @@ def swell(t0,t1,m,g=.1,rev=True):                                         # a st
     n=int((t1-t0)*SR);x=B.metal(rng,float(mt(m)),t1-t0,(t1-t0)*.45)[:n][::-1].copy();x*=B.env_ar(len(x),.02,.012);put('drum',x,t0,g)
 GAP=[]                                                                       # (from, to): the breath before a hit
 if WHO=='letgo':
-    put('sus',noise(12.6,60,240)*B.env_ar(int(12.6*SR),1.2,1.6)[:,None],0,.055);put('sus',noise(12.4,300,900)*B.env_ar(int(12.4*SR),1.5,2.)[:,None],0,.010);put('sus',B.pad(rng,[R-12,R-5],4.4,fc=300,a=1.8,r=1.4),.2,.20)
-    put('drum',B.metal(rng,float(mt(R-7)),.9,.16),2.42,.34,-.35);put('drum',B.grain(rng,900,.006,.4),2.42,.30,-.35);n=int(.75*SR);put('drum',B.filt(rng.standard_normal(n),'band',[220,1100],1)*B.env_ar(n,.18,.35),2.50,.10,-.25)
-    dark('VI',3.3,3.0,.75,('oo','oo'),a=1.1);dark('i',6.2,2.8,.95,('oo','oh'),a=.9);dark('iv',8.8,2.4,1.05,('oh','oh'),a=.7);low('i',6.4,2.2,.40);low('iv',8.9,2.0,.55)
-    for q,t,d,g in((7,4.6,1.7,.34),(12,6.4,1.9,.48),(14,8.4,.9,.52),(15,9.3,2.0,.62)):horn(q,t,d,g)
-    for k in range(18):t=3.4+k*.42;wire(R+24+CH['VI' if t<6.2 else 'i' if t<8.8 else 'iv'][(0,1,2,3,2,1)[k%6]],t,.075+.05*min(1,k/12),.3)
-    put('drum',boom(),12.4,.34);put('sus',B.pad(rng,[R-12,R,R+7],1.4,fc=520,a=.15,r=.8),12.4,.24);put('mal',bowl(R+19,2.,.1),12.45,.10);TG=-18.
+    # deep space: a very low drone that leans and beats, slow resonances sweeping through noise, far-off tones, a trace of radio static
+    n=int(13.2*SR);t_=np.arange(n)/SR;ev=B.env_ar(n,1.0,2.2);L_=[]
+    for ch in(0,1):
+        x=sum(g_*np.sin(2*np.pi*np.cumsum(f_*(1+.006*np.sin(2*np.pi*r_*t_+ch*1.3+j)))/SR+j*1.7+ch*.6)*(.65+.35*np.sin(2*np.pi*(.07+.03*j)*t_+j+ch)) for j,(f_,g_,r_) in enumerate(((36.7,1.,.05),(55.,.75,.08),(73.8,.55,.06),(110.4,.34,.11),(146.4,.20,.09),(220.9,.10,.13))));L_.append(np.tanh(1.5*x)*ev)
+    put('sus',np.stack(L_,1),0,.13)
+    for lo,hi,rt,ph0,g_ in((120,420,.09,0.,.34),(420,1100,.13,2.1,.13),(1500,3200,.07,4.,.034)):                     # solar wind: bands of noise that swell and pass
+        x=noise(13.2,lo,hi);w=np.stack([(.5+.5*np.sin(2*np.pi*rt*t_+ph0+c_*1.9))**2 for c_ in(0,1)],1);put('sus',x[:n]*w[:len(x)]*ev[:len(x),None],0,g_)
+    for t,m,d,p,g_ in((.5,19,2.6,-.7,.075),(4.7,26,3.0,.7,.070),(7.6,15,3.0,-.6,.080),(10.0,22,2.4,.5,.070)):              # distant calls, sliding slowly down
+        k_=int(d*SR);u=np.arange(k_)/k_;f_=float(mt(R+m))*2**((-2.2*u**1.5+.25*np.sin(2*np.pi*3.1*u*d))/12);x=np.sin(2*np.pi*np.cumsum(f_)/SR)+.3*np.sin(2*np.pi*np.cumsum(f_*2.01)/SR);put('lead',x*np.sin(np.pi*u)**1.6,t,g_*2.1,p)
+    for _ in range(46):put('drum',B.grain(rng,rng.uniform(1800,4800),.0014,.3),float(rng.uniform(.3,12.)),float(rng.uniform(.04,.12)),float(rng.uniform(-.9,.9)))
+    # the deployment, as it would come through the hull: latch, spring, slide along the rails, a knock as it clears, and the pod still ringing
+    P_=-.38;soft=lambda x,f_:B.filt(x,'low',f_)
+    put('drum',soft(B.thump(120,64,.30,.08,1.5),700),2.36,.62,P_);put('drum',B.metal(rng,float(mt(R-7)),.9,.16),2.37,.42,P_);put('drum',B.grain(rng,900,.006,.4),2.36,.42,P_)
+    k_=int(.46*SR);u=np.arange(k_)/SR;put('drum',np.sin(2*np.pi*(96*u+210*u**2)+1.8*np.sin(2*np.pi*31*u))*np.exp(-u/.16)*B.env_ar(k_,.004,.1),2.42,.42,P_)                          # the spring letting go
+    k_=int(.84*SR);u=np.arange(k_)/k_;x=B.filt(rng.standard_normal(k_),'band',[260,1500],1)*(.75+.25*np.sin(2*np.pi*46*u*.84))*np.sin(np.pi*u**.8)**1.2;put('drum',x,2.46,.62,P_+.05)            # rails
+    for i in range(5):put('drum',B.grain(rng,700+140*i,.005,.45),2.56+.125*i+.01*float(rng.random()),.34-.03*i,P_+.05*i)                                                               # guide rollers ticking past
+    put('drum',soft(B.thump(150,82,.22,.06,1.3),900),3.22,.62,P_+.1);put('drum',B.metal(rng,float(mt(R+5)),2.4,.75),3.22,.17,P_);put('drum',B.metal(rng,float(mt(R-12)),3.0,1.1),3.24,.20,P_)
+    for i in range(13):                                                      # it turns slowly as it leaves: a soft breath each turn, fainter and drifting right
+        t=3.75+i*.62;k_=int(.6*SR);u=np.arange(k_)/k_;put('sus',B.pan2(B.filt(rng.standard_normal(k_),'band',[300,900],1)*np.sin(np.pi*u)**2,-.3+.07*i),t,.15*(1-i/14))
+    dark('VI',3.9,2.4,.40,('oo','oo'),a=1.1);dark('i',6.2,2.8,.52,('oo','oh'),a=.9);dark('iv',8.8,2.4,.62,('oh','oh'),a=.7);low('i',6.4,2.2,.22);low('iv',8.9,2.0,.32)
+    for q,t,d,g in((7,4.6,1.7,.34),(12,6.4,1.9,.48),(14,8.4,.9,.52),(15,9.3,2.0,.62)):horn(q,t,d,g*.55)
+    for k in range(16):t=4.3+k*.42;wire(R+24+CH['VI' if t<6.2 else 'i' if t<8.8 else 'iv'][(0,1,2,3,2,1)[k%6]],t,.045+.03*min(1,k/12),.3)
+    put('drum',boom(),12.4,.34);put('sus',B.pad(rng,[R-12,R,R+7],1.4,fc=520,a=.15,r=.8),12.4,.24);put('mal',bowl(R+19,2.,.1),12.45,.10);TG=-18.5
 if WHO=='xray':                                                              # bar 3.2 s, beat .8 s
     dark('open',0,2.6,.55,('oo','oo'));low('i',0,2.2,.45);put('drum',boom(),0,.42)
     for t0,t1,up_ in((2.4,4.8,-1),(11.2,12.8,1)):                          # the scan: a sheet of glass tones sweeping with the line

@@ -37,6 +37,10 @@ included here.
 - `docs/SSC26-P1-30_SquidSat_paper.pdf`: SmallSat paper
 - `docs/SQ-019_PDR_SRR.pdf`: preliminary design and requirements review
 
+## Shorts
+
+[13 vertical shorts](media/shorts/README.md) made from the same models.
+
 ## Film
 
 A 2:53 film: each board assembles and powers up, the stack closes into the

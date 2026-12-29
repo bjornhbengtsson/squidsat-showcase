@@ -1,0 +1,95 @@
+"""Finish a short: upscale the rendered frames to 1080x1920, draw titles or the radio signal, encode, add music.
+    python3 edit.py NAME FRAMES_DIR OUT.mp4 [music.wav] [--still f1 f2 ...]"""
+import sys,os,json,subprocess,numpy as np,cv2,cairocffi as cairo
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','scene'));import titles as T
+A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
+NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
+J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
+N=dict(build=527,hello=294).get(NM) or round(J['end']*30)
+def load(i):
+    im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
+def layer(fn):                                                        # premultiplied BGRA overlay
+    b=np.zeros((H,W,4),np.uint8);s=cairo.ImageSurface.create_for_data(memoryview(b).cast('B'),cairo.FORMAT_ARGB32,W,H);k=cairo.Context(s);fn(k);s.flush();return b.astype(np.float32)
+def over(im,l):return im*(1-l[...,3:]/255)+l[...,:3]
+def font(k,f,w,z):k.select_font_face(f,cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD if w else cairo.FONT_WEIGHT_NORMAL);k.set_font_size(z)
+def text(k,x,y,s,f,w,z,rgb,a,u,mid=False):                            # written on from the left behind a soft edge
+    font(k,f,w,z)
+    if mid:x=(W-k.text_extents(s)[4])/2
+    wd=k.text_extents(s)[4]+4;e=x+(wd+90)*u;g=cairo.LinearGradient(e-90,0,e,0);g.add_color_stop_rgba(0,*rgb,a);g.add_color_stop_rgba(1,*rgb,0);k.set_source(g);k.move_to(x,y);k.show_text(s)
+X=72
+def title(k,nm,u,a,hx,hy,full=True):                                  # u: seconds since it began; a: overall fade
+    d=T.TXT[nm];st=lambda t0,d_=.6:ez((u-t0)/d_);y=330
+    text(k,X-5,y,d[0],'Inter',1,132,(1,1,1),a,st(0,.8))
+    L=[(d[1],78,46,1,'Inter',1,(1,1,1),.25)]
+    if full:L+=[(d[2][0],138,34,.92,'Inter',0,(1,1,1),.45),(d[2][1],182,34,.92,'Inter',0,(1,1,1),.6),(d[3][0],240,27,.97,'DejaVu Sans Mono',0,GOLD,.8),(d[3][1],280,27,.97,'DejaVu Sans Mono',0,GOLD,.95)]
+    ly=y+26;hx=min(W-60,max(X+60,hx*W));hy=max(ly+30,hy*H);yb=ly
+    for s,dy,z,al,f,w,rgb,t0 in L:text(k,X,y+dy+18,s,f,w,z,rgb,a*al,st(t0))
+    # the line: out under the name to the margin side of the hero part, then down to it
+    drop=hy-ly;P=[(X,ly),(W-70,ly),(W-70,min(hy-abs(W-70-hx),hy)),(hx,hy)]
+    if P[2][1]<ly+10:P[2]=(W-70,ly+10)
+    seg=[np.hypot(P[i+1][0]-P[i][0],P[i+1][1]-P[i][1]) for i in range(len(P)-1)];rem=sum(seg)*st(.1,1.1);k.set_source_rgba(*GOLD,.9*a);k.set_line_width(2.4);k.set_line_join(cairo.LINE_JOIN_ROUND);k.move_to(*P[0])
+    for i,l in enumerate(seg):
+        if rem<=0:break
+        v=min(1,rem/max(l,1e-6));k.line_to(P[i][0]+(P[i+1][0]-P[i][0])*v,P[i][1]+(P[i+1][1]-P[i][1])*v);rem-=l
+    k.stroke();q=st(1.0,.3)
+    if q>0:k.set_source_rgba(*GOLD,a*q);k.arc(hx,hy,6*q,0,7);k.fill()
+def shade(im,a,full):                                                 # quiet the picture behind the words
+    y=np.arange(H,dtype=np.float32);b=720 if full else 520;m=np.clip((b-y)/260,0,1);m=m*m*(3-2*m);return im*(1-.62*a*m)[:,None,None]
+SG=json.load(open(D+'/signal.json')) if NM=='hello' else None
+def hello(im,i):
+    q=np.array(SG[str(i)],np.float32);q=np.stack([q[...,0]*W,(1-q[...,1])*H],-1)      # 9 strands x 61 points
+    d=np.r_[0,np.cumsum(np.hypot(*np.diff(q[0],axis=0).T))];s=d/d[-1];kk=np.linspace(0,1,160);S=np.stack([np.stack([np.interp(kk,s,c[:,j]) for j in(0,1)],-1) for c in q])
+    lay=np.zeros((H//2,W//2,3),np.float32);t=i/30
+    y=np.linspace(0,1,H,dtype=np.float32);m=np.clip((y-.50)/.22,0,1);m=m*m*(3-2*m);im=im/255;L=im.mean(2,keepdims=True)                    # dusk: the Earth falls quiet below the bright limb
+    im=255*np.power(im,1+.55*m[:,None,None])*(1-.50*m[:,None,None])
+    def strand(j,head,L,col,amp,wd):
+        for n in range(0,159 if amp>0 else 0):
+            u=(kk[n]+kk[n+1])/2;x=(head-u)/L
+            if x<-.12 or x>4:continue
+            g=(np.exp(-x*1.6) if x>0 else np.exp(-(x/.05)**2))*amp*(.35+.65*min(1,u*6))
+            if g>.004:cv2.line(tmp,tuple(int(v*8) for v in S[j,n]*.5),tuple(int(v*8) for v in S[j,n+1]*.5),tuple(float(c*g) for c in col),wd,cv2.LINE_AA,3)
+    def ring(at,age,col,sc):
+        if 0<=age<1.6:
+            v=age/1.6;r=(10+120*ez(v)**.8)*sc;g=(1-v)**1.5*.8;cv2.ellipse(tmp,tuple(int(z*4) for z in at*.5*2),(int(r*8*.5),int(r*8*.5*.42)),0,0,360,tuple(float(c*g) for c in col),2,cv2.LINE_AA,3)
+    tmp=lay;a=(i-93)/57.                                              # down: about 1.9 s
+    if 0<=a<=1.7:
+        for j in range(9):
+            w=j/8;col=np.array((90+70*w,140-20*w,255))*(1 if j==0 else .42);strand(j,ez(a)*1.0 if a<=1 else 1+(a-1)*1.2,.20,col,(1. if j==0 else .6)*min(1,a*8)*(1 if a<1 else max(0,1-(a-1)/.5)),4 if j==0 else 2)
+    ring(S[0,-1],(i-150)/30,(120,170,255),1.);b=(i-183)/57.                                       # back: one thin violet to blue pulse
+    if 0<=b<=1.5:
+        S=S[:,::-1];col=np.array((255,150,150+60*(1-min(1,b))));strand(0,ez(b) if b<=1 else 1+(b-1)*1.2,.16,col,1.*min(1,b*8)*(1 if b<1 else max(0,1-(b-1)/.4)),3);S=S[:,::-1]
+    ring(S[0,0],(i-240)/30,(255,170,170),.55)
+    big=cv2.resize(lay,(W,H),interpolation=cv2.INTER_LINEAR);g1=cv2.GaussianBlur(lay,(0,0),4);g2=cv2.GaussianBlur(lay,(0,0),14);gl=cv2.resize(g1*2.4+g2*4.5,(W,H),interpolation=cv2.INTER_LINEAR)
+    im=255-(255-im)*(1-np.clip(big/255*.95,0,1))*(1-np.clip(gl/255*.8,0,1))
+    c=[('Hello, Earth.',100,168,GOLD),('Hello, SquidSat.',190,286,(.78,.76,1))]
+    for s,i0,i1,rgb in c:
+        v=ez((i-i0)/24)*ez((i1-i)/18)
+        if v>0:im=over(im,layer(lambda k:text(k,0,330,s,'Inter',0,50,rgb,.92*v,ez((i-i0)/30),True)))
+    f=ez(i/12)*ez((N-1-i)/14);return im*f
+def frame(i):
+    if NM=='build':
+        im=load(i);n=15;u=(i-(N-n)+1)/(n+1)                          # the last half second dissolves into the opening frames, which the loop then continues from
+        a=ez((i-395)/20)*ez((N-n-2-i)/12)
+        if a>0:im=shade(im,.5*a,False);im=over(im,layer(lambda k:(text(k,0,330,'SquidSat','Inter',1,118,(1,1,1),a,ez((i-395)/26),True),text(k,0,396,'Sun Devil Satellite Laboratory','Inter',0,42,GOLD,a,ez((i-405)/26),True))))
+        return im*(1-ez(u))+load(i-(N-n))*ez(u) if u>0 else im
+    if NM=='hello':return hello(load(i),i)
+    im=load(i);t=i/30;h=HE.get(str(i),[.5,.5])
+    if NM=='ALL':
+        c=int(t//4)
+        if c<5:
+            u=t-(c*4+1.9);a=ez(u/.15)*ez((c*4+4.05-t)/.3)
+            if u>0 and a>0:im=shade(im,.7*a,False);im=over(im,layer(lambda k:title(k,['BATT','EPS05','OBC2','CONN','DANT'][c],u*1.5,a,*h,full=False)))
+        else:
+            u=t-21.6;a=ez(u/.3)*ez((23.6-t)/.3)
+            if a>0:im=shade(im,.6*a,False);im=over(im,layer(lambda k:(text(k,0,330,'SquidSat','Inter',1,118,(1,1,1),a,ez(u/.8),True),text(k,0,396,'Sun Devil Satellite Laboratory','Inter',0,42,GOLD,a,ez((u-.3)/.8),True))))
+        return im
+    u=t-J['go']-.05;a=ez((J['end']-.45-t)/.5)
+    if u>0 and a>0:im=shade(im,a*ez(u/.8),True);im=over(im,layer(lambda k:title(k,NM,u,a,*h)))
+    return im
+if ST:
+    R=[cv2.resize(np.clip(frame(i),0,255).astype(np.uint8),(432,768),interpolation=cv2.INTER_AREA) for i in ST];cv2.imwrite(OUT,np.hstack(R));sys.exit()
+tmp=OUT[:-4]+'.part.mp4';c=['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-']+(['-i',WAV] if WAV else [])+['-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-maxrate','20M','-bufsize','40M']+(['-c:a','aac','-b:a','320k','-ar','48000'] if WAV else [])+['-movflags','+faststart',tmp]
+p=subprocess.Popen(c,stdin=subprocess.PIPE);g=np.random.default_rng(3)
+for i in range(N):
+    f=frame(i);f=f+g.normal(0,1.1,(H,W,1)).astype(np.float32);p.stdin.write(np.clip(f+.5,0,255).astype(np.uint8).tobytes())    # a breath of grain keeps dark gradients from banding
+p.stdin.close();assert p.wait()==0;os.replace(tmp,OUT);print('wrote',OUT,N)

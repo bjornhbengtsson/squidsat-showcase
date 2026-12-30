@@ -101,6 +101,7 @@ class Science:
         for p,en in(((2.5,-4,43),130),((-3,-3,41),45),((0,4,42),90)):
             l=bpy.data.lights.new('Crystal light','AREA');l.energy=en;l.size=2;o=bpy.data.objects.new('Crystal light',l);s.sc.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector((0,0,40))-Vector(p)).to_track_quat('-Z','Y').to_euler()
     def show(s,shell,lumo,mid,bus,peec):
+        PA.glow(0)
         for L,v in((s.ag,shell and bus),(s.shell,shell),(s.lum,lumo),(s.mid,mid),(s.bus,bus),(s.peec,peec),(s.mpa,shell and bus),(s.mpab,0)):
             for o in L:o.hide_render=not v
         for o in s.objs.values():o.hide_render=True
@@ -148,17 +149,10 @@ class Science:
         x=np.linspace(0,3.9,160);L=p0+c+x[:,None]*dr;g=x/3.9;fl=np.exp(-max(0,u-hit)*3.2)*(u>hit)
         s.lines('Ion',L[None],pal(np.full((1,160),.02)),((g<prog)*(.95*fl)+.95*np.exp(-((g-prog)/.02)**2)*(prog<1.1)*(u>hit-.1))[None],.0045,2.2)
         ins=(L[:,2]<40.95)&(L[:,2]>39.05);w=(g*7-u*.8)%1;s.lines('Leakage',L[None],pal(np.full((1,160),.30)),(ins*dmg*(.40+.60*np.exp(-((w-.5)/.13)**2)))[None],.0062,2.0)
-    def _t_ndant(s,t,u):                           # half-wave standing wave on the patch: strong at two edges, zero across the middle
+    def _t_ndant(s,t,u):                           # the patch antenna's own copper pattern, its slots lit
         s.show(0,0,0,0,0);a=-.50+.03*u;s.look((2.9*math.sin(a),MPA_Y+.01-2.9*math.cos(a),MPA_Z+.67),(0,MPA_Y+.01,MPA_Z+.01),52,-.15)      # the same view as before, moved with the patch
         for o in s.mpa+s.mpab:o.hide_render=False
-        M=21;g=(np.arange(M)-(M-1)/2)*.0395;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];ph=math.cos(2*math.pi*.55*u-.6);E=np.sin(math.pi*Z/.84)*ph;on=ramp(u,.4,1.2);A=on*np.abs(E)**.8*.85
-        s.tiles('Patch field',np.stack([X,np.full(M*M,MPA_Y-.003),MPA_Z+Z],1),np.array([.0175,0,0]),np.array([0,0,.0175]),np.where((E>0)[:,None],PAL[0],PAL[2]),A,1.0)
-        xs=np.linspace(-.40,.40,12);q=np.linspace(0,1,40);L=[];C=[];AA=[]
-        for x in xs:
-            for sg in(1,-1):
-                for R in(.055,.10,.16):
-                    th=q*math.pi;L.append(np.stack([np.full(40,x),MPA_Y-.001-R*.95*np.sin(th),MPA_Z+sg*(.42+R*.0-R*np.cos(th)*.8)],1));C.append(np.repeat((PAL[0] if sg*ph>0 else PAL[2])[None],40,0));AA.append(on*abs(ph)*(.50 if R<.06 else .34 if R<.12 else .2)*np.sin(np.clip(q,.03,.97)*math.pi)**.3)
-        s.lines('Fringing field',L,np.array(C),np.array(AA),.0011)
+        ph=math.cos(2*math.pi*.55*u-.6);PA.glow(ramp(u,.4,1.2)*(.9+1.5*abs(ph)))      # the real slot pattern lights up and breathes at the rate the field used to swing
     def _t_next(s,t,u):                            # parallel benchmark on the FPGA; a particle passes through and the configuration holds
         s.show(1,0,1,0,0);a=math.pi+.52-.03*u;s.look((1.75*math.sin(a)*1,.24-1.75*math.cos(a),.62),(0,.24,-.06),50,-.17)
         for o in s.shell:o.hide_render=True

@@ -15,7 +15,12 @@ def material():
     t.links.new(i.outputs[0],x.inputs[0]);t.links.new(x.outputs[2],p.inputs['Base Color']);t.links.new(i.outputs[0],p.inputs['Metallic'])
     r=t.nodes.new('ShaderNodeMapRange');r.inputs[3].default_value=.55;r.inputs[4].default_value=.34;t.links.new(i.outputs[0],r.inputs[0]);t.links.new(r.outputs[0],p.inputs['Roughness'])
     b=t.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.35;b.inputs['Distance'].default_value=.002;t.links.new(i.outputs[0],b.inputs['Height']);t.links.new(b.outputs[0],p.inputs['Normal'])
+    # the slots can light up (science shot): 'MPA glow' is 0 everywhere else
+    g=t.nodes.new('ShaderNodeTexImage');g.image=bpy.data.images.load(HERE+'/tex/mpa_slots.png');g.image.colorspace_settings.name='Non-Color';g.extension='EXTEND'
+    v=t.nodes.new('ShaderNodeValue');v.name='MPA glow';v.outputs[0].default_value=0;mu=t.nodes.new('ShaderNodeMath');mu.operation='MULTIPLY';t.links.new(g.outputs[0],mu.inputs[0]);t.links.new(v.outputs[0],mu.inputs[1])
+    p.inputs['Emission Color'].default_value=(1,.62,.26,1);t.links.new(mu.outputs[0],p.inputs['Emission Strength'])
     return m
+def glow(x):bpy.data.materials['MPA patch'].node_tree.nodes['MPA glow'].outputs[0].default_value=x
 def quad(name,c,n,size=SIZE):                  # a square facing n, centred on c, its top edge towards +z
     c,n=Vector(c),Vector(n);up=Vector((0,0,1));u=up.cross(n);h=size/2
     me=bpy.data.meshes.new(name);me.from_pydata([c-u*h-up*h,c+u*h-up*h,c+u*h+up*h,c-u*h+up*h],[],[(0,1,2,3)]);uv=me.uv_layers.new()

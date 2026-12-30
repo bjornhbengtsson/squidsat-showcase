@@ -79,7 +79,8 @@ class Film:
                 m=c.matrix_basis.copy();bb=[m@Vector(q) for q in c.bound_box];z=sum(q.z for q in bb)/8;P.append((c,m,z<0,m.translation.x))
             s.b[nm]=dict(root=root,parts=P)
             if nm=='BATT':                           # 2S3P is six cells: the CAD holder carries three, so a second row of three sits under the first
-                h=max((q for q in P if q[2]),key=lambda q:max(q[0].dimensions))[0];c2=bpy.data.objects.new(h.name+' second row',h.data);bpy.data.collections[nm].objects.link(c2);c2.parent=h;c2.matrix_basis=Matrix.Translation((0,0,CELLROW));s.cells=(h,c2)      # rides with the first row, so nothing new lands
+                i=max((i for i,q in enumerate(P) if q[2]),key=lambda i:max(P[i][0].dimensions));h,m,*r=P[i];zc=sum(v[2] for v in h.bound_box)/8;FL=Matrix.Translation((0,0,zc))@Matrix.Diagonal((1,1,-1,1))@Matrix.Translation((0,0,-zc));P[i]=(h,m@FL,*r)      # the team's review: the upper holder is turned over, so the two cradles face each other
+                c2=bpy.data.objects.new(h.name+' second row',h.data);bpy.data.collections[nm].objects.link(c2);c2.parent=h;c2.matrix_basis=FL@Matrix.Translation((0,0,CELLROW));s.cells=(h,c2)      # rides with the first row, so nothing new lands
         s._style();s._extras()
         w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(0,0,0,1)
         w.cycles.sampling_method='NONE'                                                 # the sky lights almost nothing, and mapping 12K of stars cost 9 s a frame

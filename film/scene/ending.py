@@ -35,6 +35,7 @@ class Ending:
             if 'earth' in im.name:im.filepath=HERE+'/tex/earth_patch.jpg';im.reload()
         s.sat=next(o for o in bpy.data.objects if o.name.startswith('SquidSat') and o.type=='EMPTY');s.M=s.sat.matrix_world.copy()
         s.lm=LM.setup(s.sat);LM.extend(s.lm,0);s.out=False
+        import patch;patch.add_to_body(s.sat)                                    # patch antennas on the bottom unit's sides instead of solar cells
         for o in s.sat.children_recursive:
             n=o.name.lower()
             if any(k in n for k in('burn','inserts','ant ','antboard','face','door','lid -')) and 'pcb 3' not in n:o.hide_render=True
@@ -80,7 +81,6 @@ class Ending:
     def _clear(s):
         # The body shadows part of the pattern. Start each trace on whichever antenna arm gives it a path that never touches
         # SquidSat, on screen or in space; a direction with no such path is in shadow and is left out.
-        import cv2
         s.pose(67.9,line=False);M=np.array(s.sat.matrix_world);arms=[]
         hid=[o for o in s.sc.objects if o.name.startswith('Antenna') and o.type=='CURVE']
         for o in hid:o.hide_viewport=True
@@ -94,7 +94,7 @@ class Ending:
                 for x in range(W):
                     d=m[:3,:3]@np.array([(x+.5-W/2)/W*36/s.L0,-(y+.5-Hh/2)/W*36/s.L0,-1]);h=s.sc.ray_cast(dg,Vector(m[:3,3]),Vector(d).normalized(),distance=30)
                     k[y,x]=h[0]
-            masks.append(cv2.dilate(k,np.ones((5,5),np.uint8)))
+            q=np.pad(k,2);masks.append(np.max([q[i:i+Hh,j:j+W] for i in range(5) for j in range(5)],0))       # grown by 2 pixels (same as a 5x5 dilate), without needing OpenCV inside Blender
         for o in hid:o.hide_viewport=False
         cand=[(M@np.array([math.cos(a)*q,math.sin(a)*q,1.655,1]))[:3] for a in(0,1.5*math.pi) for q in(2.15,1.9,1.65,1.4,1.15)]          # the two arms on the Earth side
         keep=[]

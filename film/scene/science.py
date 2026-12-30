@@ -1,12 +1,13 @@
 # Science mission: SquidSat turns to glass and each payload runs its experiment. pose(t), t in film seconds.
 #   python3 science.py -- --stills 73.5,79.5 --pct 75 --samples 32 --out out
-# Real: positions, Luminosity layout (CAD and motion), NDANT size and band. Drawn, not simulated: fields, crystal, FPGA activity. PEEC and
+# Real: positions, Luminosity layout (CAD and motion), the patch antenna's size, band and copper pattern. Drawn, not simulated: fields, crystal, FPGA activity. PEEC and
 # Nextage have no detailed CAD, so PEEC is shown as the crystal it studies and Nextage as a plain board with its FPGA.
 import bpy,sys,os,math,argparse,numpy as np
 from mathutils import Matrix,Vector
 HERE=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,HERE)
 if '--' in sys.argv:sys.argv=[__file__]+sys.argv[sys.argv.index('--')+1:]
-import luminosity as LM
+import luminosity as LM,patch as PA
+MPA_Y,MPA_Z=-(PA.FACE+PA.LIFT),-.84                 # the patch antenna's face: outside the bottom unit, on the -y side
 def ease(x):x=min(max(x,0),1);return x*x*x*(x*(6*x-15)+10)
 def ramp(t,a,b):return ease((t-a)/(b-a))
 T=dict(open=71.0,luminosity=76.3,peec=84.6,ndant=92.4,next=99.9,home=107.4,end=113.4)       # each payload holds long enough to read its title
@@ -79,7 +80,10 @@ class Science:
     def look(s,p,q,l,sh=0,sy=0):
         s.cam.matrix_world=Matrix.Translation(p)@(Vector(q)-Vector(p)).to_track_quat('-Z','Y').to_matrix().to_4x4();s.cam.data.lens=l;s.cam.data.shift_x=sh;s.cam.data.shift_y=sy
     # ---- payload models without CAD detail
-    def _ndant(s):s.patch=s.box('NDANT patch',(0,-.247,-.05),(.84,.006,.84),s.mat('Patch copper',(.72,.36,.18),1,.34));s.mid.append(s.patch)
+    def _ndant(s):                                # the patch antenna on the outside of the bottom unit, and the panel it sits on (shown only in its own shot)
+        s.patch=PA.quad('MPA patch',(0,MPA_Y,MPA_Z),(0,-1,0));s.mpa=[s.patch];s.mpab=[s.box('MPA panel',(0,MPA_Y+.013,MPA_Z-.02),(.90,.02,.99),s.mat('MPA panel',(.012,.012,.016),.1,.32))]
+        for p,en in(((1.6,MPA_Y-3.2,MPA_Z+1.6),70),((-2.4,MPA_Y-2.2,MPA_Z+.4),22)):
+            l=bpy.data.lights.new('MPA light','AREA');l.energy=en;l.size=2;o=bpy.data.objects.new('MPA light',l);s.sc.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector((0,MPA_Y,MPA_Z))-Vector(p)).to_track_quat('-Z','Y').to_euler();s.mpab.append(o)
     def _next(s):
         s.fpga=[s.box('FPGA package',(0,.215,-.05),(.36,.035,.36),s.mat('Ceramic package',(.055,.055,.065),.2,.42)),s.box('FPGA lid',(0,.236,-.05),(.25,.008,.25),s.mat('Lid',(.03,.03,.04),.8,.28))]
         for x,z in((-.33,.24),(-.33,.08),(-.33,-.08),(-.33,-.24),(.33,.2),(.33,0),(.33,-.2)):s.fpga.append(s.box('Memory',(x,.202,z-.05),(.12,.02,.09),bpy.data.materials['Ceramic package']))
@@ -97,7 +101,7 @@ class Science:
         for p,en in(((2.5,-4,43),130),((-3,-3,41),45),((0,4,42),90)):
             l=bpy.data.lights.new('Crystal light','AREA');l.energy=en;l.size=2;o=bpy.data.objects.new('Crystal light',l);s.sc.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector((0,0,40))-Vector(p)).to_track_quat('-Z','Y').to_euler()
     def show(s,shell,lumo,mid,bus,peec):
-        for L,v in((s.ag,shell and bus),(s.shell,shell),(s.lum,lumo),(s.mid,mid),(s.bus,bus),(s.peec,peec)):
+        for L,v in((s.ag,shell and bus),(s.shell,shell),(s.lum,lumo),(s.mid,mid),(s.bus,bus),(s.peec,peec),(s.mpa,shell and bus),(s.mpab,0)):
             for o in L:o.hide_render=not v
         for o in s.objs.values():o.hide_render=True
     def pose(s,t,shot=None):                       # shot: force one, for the dissolves, which need two at once
@@ -115,7 +119,7 @@ class Science:
         P=np.array([(.30,.30,1.62),(.45,.30,1.5),(.455,.05,1.2),(.455,.0,.55),(.455,0,-.5),(.44,0,-.70),(-.30,0,-.70),(-.43,0,-.75),(-.43,0,-1.4)]);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];x=np.linspace(0,d[-1],160);L=np.stack([np.interp(x,d,P[:,k]) for k in range(3)],1);g=x/d[-1];h=(u-.3)/1.7
         if back:g=1-g;h=(back-.2)/1.9;u=4
         s.lines('Command',L[None],pal(g[None],False),(.16*((g<h)|bool(back))+.95*np.exp(-((g-h)/np.where(g>h,.012,.07))**2))[None],.0032)
-        for n,y,z,wx,wz,t0 in(('Luminosity glow',.36,1.13,.42,.42,2.2),('Nextage glow',.175,-.05,.47,.47,2.6),('NDANT glow',-.255,-.05,.47,.47,3.0)):
+        for n,y,z,wx,wz,t0 in(('Luminosity glow',.36,1.13,.42,.42,2.2),('Nextage glow',.175,-.05,.47,.47,2.6),('NDANT glow',MPA_Y-.008,MPA_Z,.47,.47,3.0)):
             f=ramp(u,t0-.1,t0+.4);e=np.array([(-wx,-wz),(wx,-wz),(wx,wz),(-wx,wz),(-wx,-wz)]);q=np.concatenate([np.linspace(e[j],e[j+1],24) for j in range(4)]);L=np.stack([q[:,0],np.full(len(q),y),z+q[:,1]],1);s.lines(n,L[None],pal(np.array([[{'Lu':.03,'Ne':.50,'ND':.25}[n[:2]]]])*np.ones((1,len(q)))),.75*f,.0026)
     def _t_luminosity(s,t,u):                      # the board slides out on its rail, then power beams across the gap and back.
         # Reconfigurable reflector: each cell's phase cancels its path length, so every path arrives in step
@@ -145,19 +149,19 @@ class Science:
         s.lines('Ion',L[None],pal(np.full((1,160),.02)),((g<prog)*(.95*fl)+.95*np.exp(-((g-prog)/.02)**2)*(prog<1.1)*(u>hit-.1))[None],.0045,2.2)
         ins=(L[:,2]<40.95)&(L[:,2]>39.05);w=(g*7-u*.8)%1;s.lines('Leakage',L[None],pal(np.full((1,160),.30)),(ins*dmg*(.40+.60*np.exp(-((w-.5)/.13)**2)))[None],.0062,2.0)
     def _t_ndant(s,t,u):                           # half-wave standing wave on the patch: strong at two edges, zero across the middle
-        s.show(1,0,1,0,0);a=-.50+.03*u;s.look((2.9*math.sin(a),-.24-2.9*math.cos(a),.62),(0,-.24,-.04),52,-.15)
-        for o in s.shell+s.fpga:o.hide_render=True
+        s.show(0,0,0,0,0);a=-.50+.03*u;s.look((2.9*math.sin(a),MPA_Y+.01-2.9*math.cos(a),MPA_Z+.67),(0,MPA_Y+.01,MPA_Z+.01),52,-.15)      # the same view as before, moved with the patch
+        for o in s.mpa+s.mpab:o.hide_render=False
         M=21;g=(np.arange(M)-(M-1)/2)*.0395;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];ph=math.cos(2*math.pi*.55*u-.6);E=np.sin(math.pi*Z/.84)*ph;on=ramp(u,.4,1.2);A=on*np.abs(E)**.8*.85
-        s.tiles('Patch field',np.stack([X,np.full(M*M,-.252),-.05+Z],1),np.array([.0175,0,0]),np.array([0,0,.0175]),np.where((E>0)[:,None],PAL[0],PAL[2]),A,1.0)
+        s.tiles('Patch field',np.stack([X,np.full(M*M,MPA_Y-.003),MPA_Z+Z],1),np.array([.0175,0,0]),np.array([0,0,.0175]),np.where((E>0)[:,None],PAL[0],PAL[2]),A,1.0)
         xs=np.linspace(-.40,.40,12);q=np.linspace(0,1,40);L=[];C=[];AA=[]
         for x in xs:
             for sg in(1,-1):
                 for R in(.055,.10,.16):
-                    th=q*math.pi;L.append(np.stack([np.full(40,x),-.250-R*.95*np.sin(th),-.05+sg*(.42+R*.0-R*np.cos(th)*.8)],1));C.append(np.repeat((PAL[0] if sg*ph>0 else PAL[2])[None],40,0));AA.append(on*abs(ph)*(.50 if R<.06 else .34 if R<.12 else .2)*np.sin(np.clip(q,.03,.97)*math.pi)**.3)
+                    th=q*math.pi;L.append(np.stack([np.full(40,x),MPA_Y-.001-R*.95*np.sin(th),MPA_Z+sg*(.42+R*.0-R*np.cos(th)*.8)],1));C.append(np.repeat((PAL[0] if sg*ph>0 else PAL[2])[None],40,0));AA.append(on*abs(ph)*(.50 if R<.06 else .34 if R<.12 else .2)*np.sin(np.clip(q,.03,.97)*math.pi)**.3)
         s.lines('Fringing field',L,np.array(C),np.array(AA),.0011)
     def _t_next(s,t,u):                            # parallel benchmark on the FPGA; a particle passes through and the configuration holds
         s.show(1,0,1,0,0);a=math.pi+.52-.03*u;s.look((1.75*math.sin(a)*1,.24-1.75*math.cos(a),.62),(0,.24,-.06),50,-.17)
-        for o in s.shell+[s.patch]:o.hide_render=True
+        for o in s.shell:o.hide_render=True
         M=16;g=(np.arange(M)-(M-1)/2)*.0148;X,Z=[q.ravel() for q in np.meshgrid(g,g,indexing='ij')];rng=np.random.RandomState(2);w=(X+Z)*3.2+rng.rand(M*M)*.18-u*.55;on=ramp(u,.3,1.1);A=on*(.16+.80*np.exp(-(((w%1)-.5)/.16)**2));P=np.stack([X,np.full(M*M,.2425),-.05+Z],1);C=pal(.12+.62*(X+Z+.23)/.46,False)
         hit=3.0;r=np.hypot(X-.03,Z-.02);f=math.exp(-max(0,u-hit)*2.6)*(u>hit);A=np.maximum(A,f*np.exp(-(r/.026)**2));C=C*(1-(f*np.exp(-(r/.026)**2))[:,None])+f*np.exp(-(r/.026)**2)[:,None]
         s.tiles('Logic fabric',P,np.array([.0060,0,0]),np.array([0,0,.0060]),C,A,1.2)

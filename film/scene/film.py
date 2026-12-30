@@ -19,6 +19,7 @@ def lerp(a,b,u):return a+(b-a)*u
 HC=(-3.8,21.7)
 HOLD=6.0                                          # seconds each finished board stays up, long enough to read its title
 BLACKPT=.026                                      # taken off the sky, so only stars are left, no dust clouds
+CELLROW=1.9                                       # cm between the two rows of 18650 cells
 PULSE=24.0                                        # mm/s the current travels along the traces
 BO=[];_t=2.2
 for _n,_b,_z,_l,_h in(('BATT',2.8,798.6,0,(-20.4,2.8)),('EPS05',2.8,807.7,16,(22.4,-3.5)),('OBC2',2.8,816.8,32,(.3,10.4)),('CONN',2.8,825.9,48,HC),('DANT',2.8,1066.6,41,(2.4,2.8))):
@@ -53,6 +54,7 @@ class Film:
             if o.animation_data:mb=o.matrix_basis.copy();o.animation_data_clear();o.matrix_basis=mb
         s.sat.matrix_world=Matrix.Scale(10,4);s.sat.hide_render=True;bpy.context.view_layer.update()
         import luminosity;luminosity.extend(luminosity.setup(s.sat),0);bpy.context.view_layer.update()
+        import patch;patch.add_to_body(s.sat);bpy.context.view_layer.update()      # patch antennas on the bottom unit's sides instead of solar cells
         s.grp={k:[] for k in('base','rails','plates','payload','panels','dpanels','hinge')}
         for o in s.sat.children_recursive:
             if o.type!='MESH':continue
@@ -76,6 +78,8 @@ class Film:
                 if nm=='OBC2' and ' BT1' in c.name and abs(c.matrix_basis.translation.x-3.11)<.02:bpy.data.objects.remove(c);continue
                 m=c.matrix_basis.copy();bb=[m@Vector(q) for q in c.bound_box];z=sum(q.z for q in bb)/8;P.append((c,m,z<0,m.translation.x))
             s.b[nm]=dict(root=root,parts=P)
+            if nm=='BATT':                           # 2S3P is six cells: the CAD holder carries three, so a second row of three sits under the first
+                h=max((q for q in P if q[2]),key=lambda q:max(q[0].dimensions))[0];c2=bpy.data.objects.new(h.name+' second row',h.data);bpy.data.collections[nm].objects.link(c2);c2.parent=h;c2.matrix_basis=Matrix.Translation((0,0,CELLROW));s.cells=(h,c2)      # rides with the first row, so nothing new lands
         s._style();s._extras()
         w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(0,0,0,1)
         w.cycles.sampling_method='NONE'                                                 # the sky lights almost nothing, and mapping 12K of stars cost 9 s a frame
@@ -209,6 +213,7 @@ class Film:
             on=ramp(t,b-.1,b+.25)*(1-ramp(t,e-.3,e+.15));w=max(ramp(t,T['wake'],T['wake']+.5)*(1-ramp(t,T['black']-.4,T['black']-.05)),.8*ramp(t,T['back']-.4,T['back']+.8)*(1-ramp(t,T['frame']-.6,T['frame'])))
             mm_,lv=s.pulse[nm+' top'];mm2,lv2=s.pulse[nm+' bottom'];mm_.default_value=mm2.default_value=max(0,t-b)*PULSE;lv.default_value=lv2.default_value=.55*max(on,w)
             s.edge[nm].hide_render=on<.02 or not vis
+            if nm=='BATT':s.cells[1].hide_render=s.cells[0].hide_render
             if on>.02:cur=(nm,on)
         # backplane swings in beside the stack
         k=1-ramp(t,T['back'],T['stack']);kk=ramp(t,T['back']-.2,T['back']+.6);bk=s.b['BACK'];x=(556.0-CEN[0])/10;z=(799.6-CEN[1])/10

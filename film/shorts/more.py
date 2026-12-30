@@ -2,6 +2,7 @@
 #   xray     a scan line turns the satellite to glass; a command wakes each payload; the scan passes back. Loops.
 #   four     Luminosity, PEEC, NDANT, Nextage, each diving into the next
 #   power    one shot, following sunlight: panel, EPS, battery, OBC, antenna, radio
+#   flip     SquidSat turning end over end by itself: real rigid-body motion from flip_physics.py, traced by its panel tips. Loops.
 #   unbuild  the finished satellite drifts apart, floats, and snaps back together. Loops.
 import sys,os,json,math
 ARG=sys.argv[1:];WHAT,OUT=ARG[0],os.path.abspath(ARG[1]);D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','scene');os.chdir(D);sys.path.insert(0,os.getcwd());sys.argv=['film.py','--look','milky']
@@ -19,7 +20,7 @@ def render(sc,p):
     if os.path.exists(p):return
     sc.render.filepath=p+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(p+'.tmp.jpg',p)
 R=lambda n:range(*([int(x) for x in ARG[4:7]] or (0,n)))
-if WHAT in('xray','four'):
+if WHAT in('xray','four','flip'):
     import types                                                # science.py swaps the shell for glass as it loads; keep the solid parts too
     X=types.ModuleType('science');X.__file__=D+'/science.py';src=open(D+'/science.py').read();k="o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(g)";assert src.count(k)==1
     exec(compile(src.replace(k,"s.__dict__.setdefault('orig',[]).append((o,o.data));"+k),X.__file__,'exec'),X.__dict__)
@@ -88,6 +89,48 @@ if WHAT=='four':
         for g in range(j*L_-8,(j+1)*L_+8):
             if not ARG[4:] and f'{k}_{g}' not in HE:continue
     if not ARG[4:]:dump('hero',HE)
+if WHAT=='flip':
+    import numpy as np
+    Z=np.load(os.path.dirname(os.path.abspath(__file__))+'/flip.npz');FQ,FPS_=Z['quat'],int(Z['fps']);NQ=len(FQ);N=450;SH=1.35       # begins 1.35 s in, so the first flip comes at 2.4 s
+    PV=sorted((o for o in bpy.data.objects if o.name.startswith('Hinge pivot')),key=lambda o:o.name);AN={}
+    for f in(250,582):sc.frame_set(f);bpy.context.view_layer.update();AN[f]=[tuple(o.rotation_axis_angle) for o in PV]
+    for i,o in enumerate(PV):o.animation_data_clear();o.rotation_mode='AXIS_ANGLE';o.rotation_axis_angle=AN[582 if i in(1,2) else 250][i]         # the two on the x axis open, the others still held down
+    S.sat.matrix_world=Matrix.Identity(4);solid(True);bpy.context.view_layer.update()
+    for o in bpy.data.objects:
+        if o.name.startswith('Science light'):o.hide_render=True
+    for o in S.ag:
+        if o.parent is None:o.parent=S.sat;o.matrix_parent_inverse=Matrix.Identity(4)
+    import board_scene as BS                                     # the real antenna board in place of the CAD stand-in
+    for o in S.sat.children_recursive:
+        if any(k in o.name.lower() for k in('ant ','antboard','lid -','burn','door')) and o.type=='MESH' and 'pcb 3' not in o.name.lower():o.hide_render=True
+    if not any(o.name.startswith('DANT') for o in S.sat.children):
+        rt,_=BS.add_board('DANT',(.0060,.0060,.0075));rt.parent=S.sat;rt.matrix_basis=Matrix.Translation((0,0,1.608))@Matrix.Scale(.1,4)@Matrix.Rotation(math.pi/2,4,'Z')
+    for m in bpy.data.materials:
+        if m.use_nodes and 'Current level' in m.node_tree.nodes:m.node_tree.nodes['Current level'].outputs[0].default_value=0
+    com=np.array(Z['com'])*10+np.array([0,0,-.02]);tips=[]
+    for i in(1,2):                                               # panel tips from the model itself
+        o=next(q for q in PV[i].children if q.name.startswith('D Solar Panel'));b=np.array([o.matrix_world@Vector(v) for v in o.bound_box]);lo=b[np.argsort(b[:,2])[:4]].mean(0);tips.append(np.array([lo[0],0,lo[2]]))
+    print('tips',tips,'com',com,flush=True)
+    def lamp(n,p,e,z,c):l=bpy.data.lights.new(n,'AREA');l.energy=e;l.size=z;l.color=c;o=bpy.data.objects.new(n,l);sc.collection.objects.link(o);o.matrix_world=Matrix.Translation(p)@(-Vector(p)).to_track_quat('-Z','Y').to_matrix().to_4x4();return o
+    dg=bpy.context.evaluated_depsgraph_get()
+    for x,y in((.2,.2),(-.3,.1),(.1,-.35),(.42,.42)):h=sc.ray_cast(dg,Vector((x,y,3)),Vector((0,0,-1)));print('top',x,y,h[4].name if h[0] else None,round(h[1].z,3),[m.name for m in h[4].data.materials][:3] if h[0] else '',flush=True)
+    va,el=math.radians(64),math.radians(9);DI=23.6;vw=Vector((math.cos(va)*math.cos(el),-math.sin(va)*math.cos(el),math.sin(el)));S.look(vw*DI,(0,0,0),62,-.018,.026);cr=S.cam.matrix_world.to_3x3()
+    lamp('Sun side',cr@Vector((-9,5,5)),1700,3.0,(1,.90,.78));lamp('Cool side',cr@Vector((8,-3,2)),620,4,(.62,.74,1));lamp('Rim',cr@Vector((5,6,-9)),1700,2.5,(.80,.86,1));lamp('Front',cr@Vector((0,1,14)),850,7,(.9,.94,1))
+    for o in bpy.data.objects:                                       # shaping lamps do not show up as mirror images in the glass; one soft panel makes the glint
+        if o.name in('Sun side','Cool side','Rim','Front'):o.visible_glossy=False
+    g_=lamp('Glint',cr@Vector((-7,7,4)),360,5,(1,.95,.88));g_.visible_diffuse=False;g2_=lamp('Glint low',cr@Vector((7,-1,9)),190,6,(.75,.84,1));g2_.visible_diffuse=False
+    def qrot(q,v):x,y,z,w=q.T;u=np.stack([x,y,z],1);c1=np.cross(u,v);return v+2*(w[:,None]*c1+np.cross(u,c1))
+    path=[qrot(FQ,np.repeat((p-com)[None],NQ,0)) for p in tips];TINT=[np.array((1.,.60,.22)),np.array((.42,.40,1.))]
+    def pose(t):
+        i=int(round((t+SH)*FPS_))%NQ;q=FQ[i];Rm=Matrix.LocRotScale(None,__import__('mathutils').Quaternion((q[3],q[0],q[1],q[2])),None);S.sat.matrix_world=Rm@Matrix.Translation(-Vector(com));bpy.context.view_layer.update()
+        env=1-ramp(t,13.2,14.9)                                  # the finished knot lets go just before the loop starts again
+        for k,P in enumerate(path):
+            n=int(max(t,1.0)*FPS_);j=(i-np.arange(0,n+1,4)[::-1])%NQ;age=np.arange(0,n+1,4)[::-1]/FPS_;born=t-age;A=.95*np.exp(-age/.16)+.55*np.exp(-age/.55)+.30*env*(born>=0)*np.clip(born/.4,0,1);A*=np.clip((max(t,1.)-age)/.25,0,1)
+            w_=np.exp(-age/.12)[:,None];C=TINT[k][None]*(1-w_)+np.array((1,.95,.88))[None]*w_;S.lines(f'Thread {k}',P[j][None],C[None],A[None],.0019,2.2)
+    sc.cycles.sample_clamp_direct=6
+    print([o.name for o in S.sat.children_recursive if not o.hide_render and o.type=='MESH' and not o.name.startswith(('Cell','Busbar','Bypass','Inter'))][:80],flush=True)
+    dump('events',dict(flips=[float(x-SH) for x in Z['flips']]))
+    for i in R(N):pose(i/30);render(sc,f'{OUT}/{i:05d}.jpg')
 if WHAT in('power','unbuild'):
     import film as M
 if WHAT=='unbuild':

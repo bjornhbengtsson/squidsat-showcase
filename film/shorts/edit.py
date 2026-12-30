@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 A=sys.argv[1:];ST=[int(x) for x in A[A.index('--still')+1:]] if '--still' in A else None;A=A[:A.index('--still')] if ST else A
 NM,D,OUT=A[:3];WAV=A[3] if len(A)>3 else None;W,H=1080,1920;GOLD=(1,.80,.58);ez=lambda u:(lambda v:v*v*(3-2*v))(min(1.,max(0.,u)))
 J=json.load(open(D+'/events.json')) if os.path.exists(D+'/events.json') else {};HE=json.load(open(D+'/hero.json')) if os.path.exists(D+'/hero.json') else {}
-N=dict(build=527,hello=294,letgo=508,xray=510,four=606,power=542,unbuild=414).get(NM) or round(J['end']*30)
+N=dict(build=527,hello=294,letgo=508,xray=510,four=606,power=542,unbuild=414,flip=450).get(NM) or round(J['end']*30)
 def load(i):
     im=cv2.imread(f'{D}/{i:05d}.jpg');im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);b=cv2.GaussianBlur(im,(0,0),1.5);return np.clip(im+.45*(im-b),0,255)
 def layer(fn):                                                        # premultiplied BGRA overlay
@@ -130,7 +130,19 @@ def letgo(i):
     im=end(im,i,374,482,y=930,lb=1190,sh=0)
     if i>=472:u=ez((i-472)/36);im=im*(1-u)+foot(i-508)*u              # and the loop carries on from here
     return im
+def flip(i):
+    p=f'{D}/{i:05d}.jpg'
+    if not os.path.exists(p):p=f'{D}/{i-i%2:05d}.jpg'                 # the rough cut has every other frame
+    im=sharp(p)
+    def line(i0,i1,L):
+        nonlocal im;a=ez((i-i0)/14)*ez((i1-i)/12)
+        if a>0:im=over(im,layer(lambda k:[text(k,0,y,s,'Inter',b,z,c,a*q,ez((i-i0-d)/22),True) for y,s,b,z,c,q,d in L]))
+    line(8,104,[(236,'Nothing is touching',1,66,(1,1,1),1,0),(312,'this satellite.',1,66,(1,1,1),1,8)])
+    line(306,432,[(236,'This is why satellites',1,62,(1,1,1),1,0),(308,'need attitude control.',1,62,(1,1,1),1,8)])
+    line(122,290,[(268,'Simulated in zero gravity, two of four panels open',0,34,GOLD,.9,0)])
+    return logo(im,ez((i-330)/20)*ez((432-i)/12),w=130,bottom=1752)
 def frame(i):
+    if NM=='flip':return flip(i)
     if NM=='letgo':return letgo(i)
     if NM=='xray':return end(lift(xray(i),ez((i-384)/44)*(1-ez((i-478)/32)),.17,60),i,398,494,y=308,lb=1662,sh=.3)
     if NM=='unbuild':return end(unb(i),i,322,408,y=310,lb=1668,sh=.3)

@@ -17,6 +17,20 @@ LENGTH=5184*K                               # the locked length: 172.8 s
 def setup(sc):                              # same Cycles settings as the first release, at the chosen size
     cy=sc.cycles;sc.render.resolution_x,sc.render.resolution_y=W,H;sc.render.resolution_percentage=PCT;cy.samples=SAMPLES;cy.use_denoising=True;sc.render.image_settings.file_format='JPEG';sc.render.image_settings.quality=96;sc.render.use_persistent_data=True
     for d in('a','e','s','r'):os.makedirs(OUT+d,exist_ok=True)
+    gpu(sc)
+def gpu(sc):                                # use an NVIDIA card when there is one (OptiX, then CUDA); otherwise the CPU, as before. SQUID_CPU=1 forces the CPU
+    if os.environ.get('SQUID_CPU'):return
+    try:
+        import bpy;p=bpy.context.preferences.addons['cycles'].preferences
+        for k in('OPTIX','CUDA'):
+            try:p.compute_device_type=k
+            except Exception:continue
+            p.refresh_devices();g=[d for d in p.devices if d.type==k]
+            if g:
+                for d in p.devices:d.use=d.type==k
+                sc.cycles.device='GPU';print('GPU',k,g[0].name);return
+        print('no NVIDIA card found: rendering on the CPU')
+    except Exception as e:print('GPU setup skipped',e)
 def render(sc,p):
     import bpy
     sc.render.filepath=p+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.replace(p+'.tmp.jpg',p)

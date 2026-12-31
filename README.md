@@ -43,10 +43,12 @@ included here.
 
 ## Film
 
+**[Watch SquidSat Mission on YouTube](https://youtu.be/N4NNtDfrl2c)** (version 2, with the team's review changes).
+
 A 2:53 film: each board assembles and powers up, the stack closes into the
 satellite, SquidSat leaves the station, deploys its antennas and panels, makes first
 contact, and the four payload experiments are shown before a last orbit.
-`film/render` has the full render and edit scripts; `film/audio` builds the sound and score.
+`film/render` has the full render and edit scripts ([how to render it at a higher resolution](film/render/HIGH_RES_HANDOFF.md)); `film/audio` builds the sound and score.
 Storyboard frames are in `film/storyboard`.
 
 In `film/scene`, `film.py` covers the assembly and `ending.py` the deployment and
@@ -67,5 +69,5 @@ Titles are drawn afterwards by `titles.py`.
 textures and parts) and `step_export.py` (PcbDoc to STEP).
 
 The light on the traces shows where nets run. It is not a circuit simulation.
-Wire paths are inferred, because the CAD has no harness. NDANT is shown as
-a plain board, because its layout does not exist yet.
+Wire paths are inferred, because the CAD has no harness. The miniature patch
+antenna (MPA) is drawn from its designer's layout of the patch.

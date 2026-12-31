@@ -39,7 +39,8 @@ included here.
 
 ## Shorts
 
-[13 vertical shorts](media/shorts/README.md) made from the same models.
+[13 vertical shorts](media/shorts/README.md) made from the same models. They were made before the team's
+review of 30 December 2026, so they show the earlier payload names and battery.
 
 ## Film
 
@@ -48,7 +49,9 @@ included here.
 A 2:53 film: each board assembles and powers up, the stack closes into the
 satellite, SquidSat leaves the station, deploys its antennas and panels, makes first
 contact, and the four payload experiments are shown before a last orbit.
-`film/render` has the full render and edit scripts ([how to render it at a higher resolution](film/render/HIGH_RES_HANDOFF.md)); `film/audio` builds the sound and score.
+`film/render` has the full render and edit scripts ([how to render it at a higher resolution](film/render/HIGH_RES_HANDOFF.md)); The finished
+sound and score are built by the scripts in the [portfolio repo](https://github.com/bjornhbengtsson/blender-portfolio/tree/main/projects/squidsat-mission/sound);
+`film/audio` holds the first sound pass, made for an earlier, shorter cut.
 Storyboard frames are in `film/storyboard`.
 
 In `film/scene`, `film.py` covers the assembly and `ending.py` the deployment and

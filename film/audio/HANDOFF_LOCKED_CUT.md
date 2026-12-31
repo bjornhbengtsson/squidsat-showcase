@@ -1,5 +1,14 @@
 # Sound for the locked SquidSat film: handoff
 
+**Done.** The soundtrack this handoff asked for is finished and lives in the
+[portfolio repo](https://github.com/bjornhbengtsson/blender-portfolio/tree/main/projects/squidsat-mission/sound). What changed since it was written:
+
+- The delivered mix is 175.0 s, not 172.8 s: the film rests 2.2 s longer on the lab's logo at the start, so every time
+  below is 2.2 s later in the finished film.
+- The picture is now version 2 (team review, 30 December 2026; see `../PICTURE_LOCK.md`). No time moved. On screen,
+  Luminosity is now "Project Pylons Wings", NDANT is "MPA (Miniature Patch Antenna)" and Nextage is "LATCH".
+  In the MPA shot the field no longer swaps ends; the patch's slots glow instead.
+
 Goal: music, sound effects and ambience for the finished picture. The picture is locked and must not change.
 
 - Length 2:52.8 = 172.800 s = 5,184 frames, 30 fps non-drop. At 48 kHz that is exactly 8,294,400 samples.

@@ -89,7 +89,8 @@ Say what works too, so it doesn't get changed by accident.
 
 ```
 film/
-  scene/        film.py, board data, satellite.blend, sky.png
+  scene/        film.py, ending.py, science.py, titles.py, board data, satellite.blend, sky.png
+  render/       the full render and the cut; HIGH_RES_HANDOFF.md
   storyboard/   numbered frames
   tools/        CAD and Altium converters
 ```
@@ -114,6 +115,8 @@ Tell me what is missing or guessed.
 - Underside parts were flipped the wrong way. Comparing with one official STEP file showed the fix.
 - Payload boards hid the wiring shot. Changing the order fixed it, not the camera.
 - Documents disagreed on where boards sit. Ask the team before polishing those shots.
+- The team's review came after the final render and cost a second full render: payload names, credits, the cell count and
+  the patch antenna's place were all wrong. Send the team every title card and one still of each model at the stills stage.
 
 ## Improve this next time
 

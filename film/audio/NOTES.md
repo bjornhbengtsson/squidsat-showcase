@@ -1,5 +1,8 @@
 # SquidSat film: sound and music
 
+**Kept for the record.** This describes the first sound pass, for an earlier 140 s cut. It is not the finished film's sound,
+which is in the [portfolio repo](https://github.com/bjornhbengtsson/blender-portfolio/tree/main/projects/squidsat-mission/sound).
+
 Rebuild everything: `python3 -I build.py` (about 1 minute on one core; needs numpy, scipy, and `kit/package`).
 `python3 -I build.py sfx` builds only the effects and `mix_sfx.wav`; `python3 -I build.py check` re-measures `out/`.
 

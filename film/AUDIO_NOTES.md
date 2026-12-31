@@ -1,5 +1,9 @@
 # Audio notes
 
+**Kept for the record.** These notes are from the first sound pass, for an earlier 140 s cut: the times below are not the
+finished film's. The finished soundtrack was made later, against the locked 172.8 s picture, and lives in the
+[portfolio repo](https://github.com/bjornhbengtsson/blender-portfolio/tree/main/projects/squidsat-mission/sound).
+
 The first pass is built by `audio/build.py`; cues and levels are in `audio/NOTES.md`. The build needs `sfx-brain-kit`
 1.0.1 from npm unpacked in `audio/kit`. It was checked by measurement only, so timbre and balance still need a listen.
 

@@ -26,4 +26,8 @@ Tap a picture to watch. All are vertical, 1080 x 1920, with sound.
 </tr>
 </table>
 
+These were made before the team's review of 30 December 2026. They show the earlier names (Luminosity, NDANT and Nextage are
+now Project Pylons Wings, MPA and LATCH), a three-cell battery where the satellite has six, and solar cells on the bottom
+unit's sides where the patch antennas are. The [film](https://youtu.be/N4NNtDfrl2c) has the corrections.
+
 These are visualisations. The light on the traces, the radio pulses, the PEEC crystal and the Nextage board are illustrative.

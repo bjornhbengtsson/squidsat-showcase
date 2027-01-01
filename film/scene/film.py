@@ -20,6 +20,7 @@ HC=(-3.8,21.7)
 HOLD=6.0                                          # seconds each finished board stays up, long enough to read its title
 BLACKPT=.026                                      # taken off the sky, so only stars are left, no dust clouds
 CELLROW=1.9                                       # cm between the two rows of 18650 cells
+CELLX=(-.96,.90,2.76)                             # cm, the three cradles across the holder
 PULSE=24.0                                        # mm/s the current travels along the traces
 BO=[];_t=2.2
 for _n,_b,_z,_l,_h in(('BATT',2.8,798.6,0,(-20.4,2.8)),('EPS05',2.8,807.7,16,(22.4,-3.5)),('OBC2',2.8,816.8,32,(.3,10.4)),('CONN',2.8,825.9,48,HC),('DANT',2.8,1066.6,41,(2.4,2.8))):
@@ -82,6 +83,7 @@ class Film:
                 i=max((i for i,q in enumerate(P) if q[2]),key=lambda i:max(P[i][0].dimensions));h,m,*r=P[i];zc=sum(v[2] for v in h.bound_box)/8;FL=Matrix.Translation((0,0,zc))@Matrix.Diagonal((1,1,-1,1))@Matrix.Translation((0,0,-zc));P[i]=(h,m@FL,*r)      # the team's review: the upper holder is turned over, so the two cradles face each other
                 c2=bpy.data.objects.new(h.name+' second row',h.data);bpy.data.collections[nm].objects.link(c2);c2.parent=h;c2.matrix_basis=FL@Matrix.Translation((0,0,CELLROW));s.cells=(h,c2)      # rides with the first row, so nothing new lands
         s._style();s._extras()
+        s._cells()
         w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');bg.inputs[0].default_value=(0,0,0,1)
         w.cycles.sampling_method='NONE'                                                 # the sky lights almost nothing, and mapping 12K of stars cost 9 s a frame
         if LOOK['sky']:
@@ -129,6 +131,15 @@ class Film:
         for p,c in((.10,(1,.36,.13,1)),(.22,(.85,.14,.24,1)),(.36,(.36,.11,.85,1))):q=E.new(p);q.color=c
         L(d,cr.inputs[0]);mx=N('ShaderNodeMix');mx.data_type='RGBA';tail=n.inputs[0].links[0].from_socket;L(M('POWER',tail,2.2),mx.inputs[0]);L(cr.outputs[0],mx.inputs[6]);mx.inputs[7].default_value=(1,.95,.90,1)
         p=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED');L(mx.outputs[2],p.inputs['Emission Color'])
+    def _cells(s):                                      # the team's second review: the 18650 cells themselves, three in each holder. They ride with the holders, so nothing new lands
+        import bmesh;bm=bmesh.new();R=Matrix.Rotation(math.pi/2,4,'X')
+        for x in CELLX:                                  # cradle centres measured from the holder's mesh: cells lie along y, 65 mm long, 18.3 mm across
+            bmesh.ops.create_cone(bm,cap_ends=True,segments=40,radius1=.915,radius2=.915,depth=6.5,matrix=Matrix.Translation((x,-3.05,1.37))@R)
+            bmesh.ops.create_cone(bm,cap_ends=True,segments=24,radius1=.28,radius2=.28,depth=.14,matrix=Matrix.Translation((x,.2+.06,1.37))@R)      # the positive button
+        for f in bm.faces:f.smooth=abs(f.normal.y)<.5;f.material_index=0 if f.smooth and max(math.hypot(v.co.x-x,v.co.z-1.37) for v in f.verts for x in CELLX if abs(v.co.x-x)<.93)>.5 else 1
+        me=bpy.data.meshes.new('18650 cells');bm.to_mesh(me);bm.free();me.materials.append(s._mat('Cell sleeve',(.06,.22,.30),0,.42));me.materials.append(s._mat('Cell cap',(.72,.72,.70),1,.32));s.cellobs=[]
+        for h in s.cells:
+            o=bpy.data.objects.new('18650 cells',me);bpy.data.collections['BATT'].objects.link(o);o.parent=h;s.cellobs.append(o)
     def _mat(s,name,c,metal=0,rough=.4,em=0):
         m=bpy.data.materials.new(name);m.use_nodes=True;p=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Metallic'].default_value=metal;p.inputs['Roughness'].default_value=rough;p.inputs['Emission Color'].default_value=(*c,1);p.inputs['Emission Strength'].default_value=em;return m
     def _extras(s):
@@ -214,7 +225,7 @@ class Film:
             on=ramp(t,b-.1,b+.25)*(1-ramp(t,e-.3,e+.15));w=max(ramp(t,T['wake'],T['wake']+.5)*(1-ramp(t,T['black']-.4,T['black']-.05)),.8*ramp(t,T['back']-.4,T['back']+.8)*(1-ramp(t,T['frame']-.6,T['frame'])))
             mm_,lv=s.pulse[nm+' top'];mm2,lv2=s.pulse[nm+' bottom'];mm_.default_value=mm2.default_value=max(0,t-b)*PULSE;lv.default_value=lv2.default_value=.55*max(on,w)
             s.edge[nm].hide_render=on<.02 or not vis
-            if nm=='BATT':s.cells[1].hide_render=s.cells[0].hide_render
+            if nm=='BATT':s.cells[1].hide_render=s.cellobs[0].hide_render=s.cellobs[1].hide_render=s.cells[0].hide_render
             if on>.02:cur=(nm,on)
         # backplane swings in beside the stack
         k=1-ramp(t,T['back'],T['stack']);kk=ramp(t,T['back']-.2,T['back']+.6);bk=s.b['BACK'];x=(556.0-CEN[0])/10;z=(799.6-CEN[1])/10

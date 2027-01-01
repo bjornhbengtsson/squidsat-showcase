@@ -16,8 +16,8 @@ TXT={'BATT':('BATTERY',['2S3P Li-ion Battery Board'],['Overcharge and overcurren
 # the team's tuning plot and CAD; configuration immunity is from Microchip's RT PolarFire product overview, DS00005395.
 # The patch antenna's realized gain is left out: the PDR's -11.85 dB is wrong (the team says about +2 to +4 dB) and no measured value is on file.
 'LUM':('PROJECT PYLONS WINGS',['Power Beaming Payload'],['First metasurface to ever do wireless','power beamforming in space'],['Tuned 23.4 to 23.9 GHz   5 degree tilt','Measures transmit to receive efficiency'],'Payload by the Luminosity Lab'),
-'PEEC':('PEEC',['Power Electronics Payload'],['How the space environment degrades SiC and','GaN switches and soft magnetic materials'],['Leakage current monitor','Magnetic core B-H and loss test'],'Payload by the Power Electronics & Energy Conversion Lab'),
-'NDANT':('MPA',['Miniature Patch Antenna'],['A non-deployable patch antenna near 433 MHz'],['8.4 x 8.4 cm   2.9 MHz bandwidth'],'Payload by Ryan La Ra'),
+'PEEC':('PEEC',['Power Electronics Payload'],['How the space environment degrades SiC and','GaN devices and soft magnetic materials'],['Leakage current monitor','Magnetic core B-H and loss test'],'Payload by the Power Electronics & Energy Conversion Lab'),
+'NDANT':('MPA',['Miniature Patch Antenna'],['A non-deployable patch antenna near 433 MHz'],['8.4 x 8.4 cm   2.9 MHz bandwidth'],'Payload by SDSL'),
 'NEXT':('LATCH',['Language-model Accelerated','Telemetry & Command Hardware'],['Runs a language model to streamline','spacecraft operations'],['Microchip RT PolarFire FPGA','Configuration immune to upsets'],'Flight computer payload donated by Nextage')}
 FONT={('Inter',1):'Inter-Bold.ttf',('Inter',0):'Inter-Regular.ttf',('Mono',0):'DejaVuSansMono.ttf'};_F={}
 def font(f,w,px):

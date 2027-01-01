@@ -11,3 +11,10 @@ lands and nothing lands at a different moment. The film is still 172.8 s; `rende
 This is version 2 of the film: https://youtu.be/N4NNtDfrl2c. Checked against the first release after rendering: 5,184 frames, and the
 black runs and cuts fall on the same frames.
 The release shot (1:12.8 to 1:26.8) is lifted unchanged from the first release (`render/release_from_film.py`).
+
+## Second team review, 1 January 2027
+
+Three more changes (see `scene/film.py`, `scene/titles.py`): the six 18650 cells now sit in the two battery holders, the PEEC card
+says "GaN devices" instead of "GaN switches", and the MPA card credits "Payload by SDSL". No time changed: the cells are fixed to
+their holders and arrive with them, so there is no new movement. This is version 3 of the film. Checked against version 2 after
+rendering: 5,184 frames, and the black runs and cuts fall on the same frames. The YouTube link above is still version 2.
